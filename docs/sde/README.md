@@ -1,4 +1,4 @@
-# Learning Map v3: Backend + GenAI Engineering
+# Learning Map v4: Backend + GenAI Engineering
 
 *Updated Dec 8, 2026. Target: higher-responsibility backend and GenAI roles. Reported experience: 1 year 10 months; preparation depth is set by the responsibilities sought. Existing self-ratings are starting estimates, not demonstrated proficiency.*
 
@@ -29,313 +29,1649 @@
 
 These are preparation expectations, not a claim that completing a syllabus guarantees a particular title or offer.
 
-# TIER A: DEPTH
+## Numbering and references
 
-## 1. DSA · baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for target loops)
+Chapters use `4`; topics use `4.1`; study units use `4.1.1`. Every numbered item has a direct link: for example, [Chapter 4](#chapter-4), [4.3 Authentication, authorization and abuse prevention](#topic-4-3), and [4.3.1 Sessions vs JWT](#topic-4-3-1). Checkboxes track individual study units.
 
-- 1.1 Foundations: Big-O time/space, amortized; Python toolkit (list/dict/set/deque/heapq/Counter/defaultdict, sorting with key, slicing)
-- 1.2 Core patterns
-  - [ ] Arrays/strings: two pointers, sliding window, prefix sums
-  - [ ] Hashing: frequency maps, two-sum family, grouping
-  - [ ] Stack/queue: monotonic stack, parentheses, BFS queue
-  - [ ] Linked lists: reverse, cycle, merge
-  - [ ] Trees: DFS/BFS, BST operations, depth/diameter
-  - [ ] Graphs: BFS/DFS, components, topological sort
-  - [ ] Binary search, including search on answer
-  - [ ] Heaps and top-K
-  - [ ] Recursion/backtracking: subsets, permutations
-  - [ ] Intro DP: 1D, knapsack-lite, LIS
-  - [ ] Greedy: intervals, scheduling
-  - [ ] Bit manipulation: XOR tricks, masks
-- 1.3 Data-structure design problems: LRU cache, LFU (concept), min-stack, rate limiter, iterator designs
-- 1.4 Interview craft: restate, examples, approach, complexity, edge cases, test; think aloud; handle being stuck (see §16.5)
-- 1.5 Machine-coding format: small system coded in 60–90 min (parking lot, splitwise, LRU)
-- 1.6 Extend the toolkit: union-find, tries, shortest paths, broader DP (2D/state transitions), sorting internals, and selected Hard problems when target interviews require them; explain correctness rather than memorize templates
+The existing chapter and topic numbers are retained; previously unnumbered material now has its own ID. Keep published IDs stable: append new siblings instead of renumbering existing ones, and preserve an old anchor with a redirect note if material moves. Unnumbered guidance and capability expectations above describe how to use the curriculum.
 
-## 2. Python Core and Async · baseline 2 · **P1**
+## Chapter index
 
-- 2.1 Language
-  - [ ] Data model: mutable/immutable, references, copy vs deepcopy; list vs tuple; dict-key hash/equality rules, hashability, and collisions
-  - [ ] Iterators, generators (`yield`), comprehensions; reading large files without loading them fully
-  - [ ] Decorators, closures, `functools.wraps`; **write-from-scratch drills**: timing, retry, caching, argument-type checking against annotations (`inspect.signature`, `typing.get_type_hints`: confirm in docs while practicing)
-  - [ ] Magic/dunder methods, dataclasses, `__slots__`; context managers
-  - [ ] Typing, Protocol, Pydantic; exceptions; packaging
-- 2.2 Runtime: GIL, memory/GC, threads vs processes vs asyncio (when each)
-- 2.3 Async
-  - [ ] Event loop, coroutines, tasks, `gather`, `TaskGroup`, timeouts, cancellation
-  - [ ] Blocking calls in async and `run_in_executor`; async DB sessions; semaphores/queues/backpressure
-  - [ ] SSE vs WebSocket vs polling vs plain HTTP: when to use each (you built SSE streaming)
-- 2.4 Testing: pytest fixtures, parametrize, mocking, `pytest-asyncio`; unit vs integration
-- 2.5 Production Python: project structure, dependency boundaries, reproducible environments, configuration, logging, resource cleanup, and sync/async client lifecycles; inspect framework/library source when behavior is unclear
-- 2.6 Concurrency correctness: shared mutable state, locks, cancellation cleanup, bounded concurrency, timeout propagation, and task leaks; distinguish runtime/build-dependent GIL behavior from application guarantees
-- 2.7 Drill: implement a bounded async ingestion worker; cancel it during processing and prove resources close and work can resume safely
+- [Chapter 1: DSA](#chapter-1)
+- [Chapter 2: Python Core and Async](#chapter-2)
+- [Chapter 3: SQL and Databases](#chapter-3)
+- [Chapter 4: Backend and Web Engineering](#chapter-4)
+- [Chapter 5: System Design (HLD + LLD)](#chapter-5)
+- [Chapter 6: Scenario Debugging, Observability, Cost and Evaluation](#chapter-6)
+- [Chapter 7: Your Projects: Stories and Metrics](#chapter-7)
+- [Chapter 8: AI / LLM Engineering](#chapter-8)
+- [Chapter 9: Data Engineering (breadth)](#chapter-9)
+- [Chapter 10: Document AI / OCR](#chapter-10)
+- [Chapter 11: Cloud and DevOps](#chapter-11)
+- [Chapter 12: Frontend (lite)](#chapter-12)
+- [Chapter 13: Operating Systems, Linux and Networking](#chapter-13)
+- [Chapter 14: Testing and Correctness Engineering](#chapter-14)
+- [Chapter 15: Performance and Capacity Engineering](#chapter-15)
+- [Chapter 16: Engineering Ownership, Codebases and Communication](#chapter-16)
+- [Chapter 17: Integrated Implementation and Recovery Exercises](#chapter-17)
 
-## 3. SQL and Databases · baseline 0–1 · **P0** (biggest resume mismatch)
+---
 
-- 3.1 SQL: SELECT/WHERE/GROUP BY/HAVING; JOINs (all types, self, anti-join); subqueries and CTEs (incl. recursive); window functions; NULL semantics; set operations
-- 3.2 Modelling: keys, constraints, normalization (1NF–3NF) and when to denormalize; many-to-many; multi-tenancy (tenant_id, schema-per-tenant, RLS); soft delete and audit columns
-- 3.3 Performance: B-tree/composite/partial/covering indexes; leftmost-prefix; EXPLAIN ANALYZE; N+1 (causes, detection, fixes); keyset vs offset pagination; connection pooling
-- 3.4 Transactions: ACID, isolation levels, row locks, SELECT FOR UPDATE, deadlocks, optimistic locking, unique constraints for race prevention
-- 3.5 Migrations: safe add/backfill/NOT NULL/rename, zero-downtime, phased migrations (your business→location-scoped migration), Alembic/Django internals
-- 3.6 Other stores: Redis (types, TTL, caching, locks, pub/sub); Redis vs Postgres for caching; SQL vs NoSQL; Supabase (what it is and is not)
-- 3.7 Analytics SQL (also feeds §9): dedupe with ROW_NUMBER, nth highest, top-N per group, gaps-and-islands, running totals, cohorts
-- 3.8 Database internals: pages and storage layout; B-tree behavior; planner statistics, selectivity and join strategies; MVCC snapshots, vacuum/bloat, WAL and crash recovery; inspect actual plans and transaction interleavings
-- 3.9 Replication and recovery: synchronous vs asynchronous replication, lag, read-after-write expectations, failover, backups and point-in-time recovery; distinguish replication from a recoverable backup
-- 3.10 Partitioning and scale: partition pruning, hot partitions, shard-key choice, cross-shard operations, rebalancing, and connection budgets across API/worker replicas
-- 3.11 Drills: reproduce a lost-update or write-skew case; compare isolation/locking fixes; optimize a query on realistically sized/skewed data; rehearse a backfill under writes; restore a backup and verify business invariants
+**TIER A: DEPTH**
 
-## 4. Backend and Web Engineering · baseline 2 (practical) · **P1**
+<a id="chapter-1"></a>
 
-- 4.1 HTTP/REST: methods, status codes, idempotency, headers, CORS; API design (versioning, pagination, errors); REST vs GraphQL vs gRPC; networking basics (TCP, DNS, TLS, HTTP/1.1 vs 2)
-- 4.2 Frameworks
-  - [ ] FastAPI: DI, Pydantic, lifespan, middleware, background tasks vs Celery
-  - [ ] Django/DRF: ORM, serializers, middleware, signals, Channels, multiple settings files
-  - [ ] FastAPI vs Django: argue both sides
-  - [ ] WSGI vs ASGI; Gunicorn/uvicorn; what "pre-fork" means; running FastAPI under Gunicorn
-- 4.3 Auth and security: sessions vs JWT, refresh tokens, OAuth2, RBAC, multi-tenant authorization, OWASP top issues, rate limiting and abuse prevention
-- 4.4 Async processing: Celery (tasks, retries, idempotency, beat vs cron), RabbitMQ (ack, redelivery, DLQ), Redis queues, Kafka (concept), Kafka vs RabbitMQ/Celery
-- 4.5 Caching: cache-aside, TTL, invalidation, stampede
-- 4.6 Integrations: webhooks (retries, signatures, duplicate handling), Twilio/LiveKit architecture (your Staffmind work)
-- 4.7 API and domain correctness: explicit invariants, state transitions, idempotency-key scope/expiry, request fingerprints, optimistic concurrency, schema compatibility, and consistent error contracts
-- 4.8 End-to-end async delivery: transactional outbox/inbox, consumer deduplication, retry ownership across layers, poison messages, replay, and reconciliation; explain why a queue guarantee does not make an external side effect exactly once
-- 4.9 Security in implementation: object-level and tenant authorization; cookie/session security, CSRF, XSS, SQL injection, SSRF, file-upload validation, webhook replay, token expiry/revocation, secret rotation, least privilege, and sensitive-log redaction
-- 4.10 Drills: concurrently retry an order request; crash a worker after an external side effect; replay a signed webhook; attempt cross-tenant reads/writes. Define expected outcomes and prove them with integration tests (§14)
+## Chapter 1: DSA
 
-## 5. System Design (HLD + LLD) · baseline 2 · **P1** (rewritten)
+Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for target loops)
 
-- 5.1 Framework
-  - [ ] Clarify functional and non-functional requirements → estimate scale → define API → data model → HLD → deep dive → bottlenecks → trade-offs → **"now it breaks" phase**
-  - [ ] Ask clarifying questions before drawing anything
-- 5.2 Back-of-envelope estimation
-  - [ ] DAU → read/write QPS, peak factor, storage per year, bandwidth, cache size
-  - [ ] Latency and size reference numbers; powers of two
-- 5.3 Building blocks, as trade-offs (not definitions)
-  - [ ] Load balancers (L4/L7, algorithms), reverse proxy, API gateway
-  - [ ] Caching layers, eviction, invalidation, CDN
-  - [ ] Replication, sharding/partitioning, indexing, consistency models, CAP
-  - [ ] Queues and streams (RabbitMQ vs Kafka vs SQS); ordering; ack/redelivery; DLQ
-  - [ ] Real-time transports (polling, SSE, WebSocket)
-  - [ ] Blob storage, search (inverted index concept), rate-limit algorithms (token bucket, leaky bucket, sliding window)
-  - [ ] ID generation, consistent hashing, Bloom filter, distributed locks
-- 5.4 Reliability patterns
-  - [ ] Idempotent consumers and idempotency keys; deduplication; webhook duplicate handling
-  - [ ] Outbox pattern; enqueue-before-commit race; closing the gap between job success and ack
-  - [ ] Retries with backoff and jitter, timeouts, circuit breaker, saga/compensation (concept)
-  - [ ] Concurrency control: unique constraints, row locks, optimistic locking (concurrent registrations)
-  - [ ] Monolith → microservices migration (strangler pattern, shared-data dependencies)
-- 5.5 Design catalogue
-  - Tier 1 (first): URL shortener · rate limiter · notification service (email/SMS with retries and dedupe) · file upload + processing pipeline · job scheduler/task queue · chat / real-time updates
-  - Tier 2: payments/wallet/fund transfer (ledger, idempotency) · booking system (double booking, seat locking) · e-commerce order flow · multi-tenant SaaS · news feed · autocomplete · unique-ID service · event/analytics ingestion
-  - Tier 3 (AI/data): enterprise assistant (RAG + security + hallucination controls) · high-volume chatbot (1M requests; consistent answers; caching) · document-intelligence pipeline · voice-agent platform · agent workflow engine · end-to-end data pipeline
-- 5.6 Low-level design and OOP
-  - [ ] SOLID, composition vs inheritance; Strategy/Factory/Observer/State
-  - [ ] Thread-safety basics; code-from-scratch drills: parking lot, LRU cache, rate limiter, splitwise ledger, BookMyShow LLD
-- 5.7 Non-functional lenses (every design ends with these): security and multi-tenancy, observability, cost, reliability/SLOs
-- 5.8 Defending your own systems: draw Staffmind, Founder's Lab, StructureIQ from memory; scale 10x; list failure modes; say what you'd change
-- 5.9 Practice protocol: 45 min timed; speak aloud; draw on paper/Excalidraw; record; compare with a reference; weekly mock
-- 5.10 Distributed-systems depth
-  - [ ] Linearizability vs serializability; eventual, causal, and session consistency; replication/quorum trade-offs and network-partition behavior
-  - [ ] Leader election and consensus fundamentals; distinguish leader election from safety of subsequent writes; trace a small consensus log example without requiring a production consensus implementation
-  - [ ] Physical vs logical clocks, ordering scope, duplicate/out-of-order events, leases and fencing tokens; why a distributed lock alone cannot make every side effect safe
-  - [ ] Trace commit/publish/consume/ack crash boundaries; define which guarantees hold at each boundary and how reconciliation repairs uncertain outcomes
-- 5.11 Architectural judgment: define business invariants and consistency boundaries; start with the smallest design that satisfies requirements; justify every queue/cache/service split with a requirement or measurement; write a migration path when constraints change
-- 5.12 Scenario precision: give scale a time unit, peak factor, payload distribution, concurrency, and read/write mix; replace vague scale claims such as "1M requests" with explicit assumptions in each exercise
+<a id="topic-1-1"></a>
 
-## 6. Scenario Debugging, Observability, Cost and Evaluation · **P0** (your most-faced interview format)
+### 1.1 Foundations
+
+- [ ] <a id="topic-1-1-1"></a> **[1.1.1](#topic-1-1-1)** Big-O time and space complexity
+- [ ] <a id="topic-1-1-2"></a> **[1.1.2](#topic-1-1-2)** Amortized complexity
+- [ ] <a id="topic-1-1-3"></a> **[1.1.3](#topic-1-1-3)** Python list, dict, set, and deque
+- [ ] <a id="topic-1-1-4"></a> **[1.1.4](#topic-1-1-4)** Python heapq, Counter, and defaultdict
+- [ ] <a id="topic-1-1-5"></a> **[1.1.5](#topic-1-1-5)** Sorting with a key function and slicing
+
+<a id="topic-1-2"></a>
+
+### 1.2 Core patterns
+
+- [ ] <a id="topic-1-2-1"></a> **[1.2.1](#topic-1-2-1)** Arrays/strings: two pointers, sliding window, prefix sums
+- [ ] <a id="topic-1-2-2"></a> **[1.2.2](#topic-1-2-2)** Hashing: frequency maps, two-sum family, grouping
+- [ ] <a id="topic-1-2-3"></a> **[1.2.3](#topic-1-2-3)** Stack/queue: monotonic stack, parentheses, BFS queue
+- [ ] <a id="topic-1-2-4"></a> **[1.2.4](#topic-1-2-4)** Linked lists: reverse, cycle, merge
+- [ ] <a id="topic-1-2-5"></a> **[1.2.5](#topic-1-2-5)** Trees: DFS/BFS, BST operations, depth/diameter
+- [ ] <a id="topic-1-2-6"></a> **[1.2.6](#topic-1-2-6)** Graphs: BFS/DFS, components, topological sort
+- [ ] <a id="topic-1-2-7"></a> **[1.2.7](#topic-1-2-7)** Binary search, including search on answer
+- [ ] <a id="topic-1-2-8"></a> **[1.2.8](#topic-1-2-8)** Heaps and top-K
+- [ ] <a id="topic-1-2-9"></a> **[1.2.9](#topic-1-2-9)** Recursion/backtracking: subsets, permutations
+- [ ] <a id="topic-1-2-10"></a> **[1.2.10](#topic-1-2-10)** Intro DP: 1D, knapsack-lite, LIS
+- [ ] <a id="topic-1-2-11"></a> **[1.2.11](#topic-1-2-11)** Greedy: intervals, scheduling
+- [ ] <a id="topic-1-2-12"></a> **[1.2.12](#topic-1-2-12)** Bit manipulation: XOR tricks, masks
+
+<a id="topic-1-3"></a>
+
+### 1.3 Data-structure design problems
+
+- [ ] <a id="topic-1-3-1"></a> **[1.3.1](#topic-1-3-1)** LRU cache
+- [ ] <a id="topic-1-3-2"></a> **[1.3.2](#topic-1-3-2)** LFU cache (concept)
+- [ ] <a id="topic-1-3-3"></a> **[1.3.3](#topic-1-3-3)** Min-stack
+- [ ] <a id="topic-1-3-4"></a> **[1.3.4](#topic-1-3-4)** Rate limiter
+- [ ] <a id="topic-1-3-5"></a> **[1.3.5](#topic-1-3-5)** Iterator designs
+
+<a id="topic-1-4"></a>
+
+### 1.4 Interview craft
+
+- [ ] <a id="topic-1-4-1"></a> **[1.4.1](#topic-1-4-1)** Restate the problem and clarify requirements
+- [ ] <a id="topic-1-4-2"></a> **[1.4.2](#topic-1-4-2)** Work through examples and choose an approach
+- [ ] <a id="topic-1-4-3"></a> **[1.4.3](#topic-1-4-3)** Explain correctness, complexity, and edge cases
+- [ ] <a id="topic-1-4-4"></a> **[1.4.4](#topic-1-4-4)** Code, test, and think aloud
+- [ ] <a id="topic-1-4-5"></a> **[1.4.5](#topic-1-4-5)** Handle being stuck (see [16.5](#topic-16-5))
+
+<a id="topic-1-5"></a>
+
+### 1.5 Machine coding
+
+- [ ] <a id="topic-1-5-1"></a> **[1.5.1](#topic-1-5-1)** Code a small system in 60–90 minutes
+- [ ] <a id="topic-1-5-2"></a> **[1.5.2](#topic-1-5-2)** Parking-lot implementation
+- [ ] <a id="topic-1-5-3"></a> **[1.5.3](#topic-1-5-3)** Splitwise implementation
+- [ ] <a id="topic-1-5-4"></a> **[1.5.4](#topic-1-5-4)** LRU-cache implementation
+
+<a id="topic-1-6"></a>
+
+### 1.6 Extended toolkit
+
+- [ ] <a id="topic-1-6-1"></a> **[1.6.1](#topic-1-6-1)** Union-find
+- [ ] <a id="topic-1-6-2"></a> **[1.6.2](#topic-1-6-2)** Tries
+- [ ] <a id="topic-1-6-3"></a> **[1.6.3](#topic-1-6-3)** Shortest paths
+- [ ] <a id="topic-1-6-4"></a> **[1.6.4](#topic-1-6-4)** Broader DP: 2D problems and state transitions
+- [ ] <a id="topic-1-6-5"></a> **[1.6.5](#topic-1-6-5)** Sorting internals
+- [ ] <a id="topic-1-6-6"></a> **[1.6.6](#topic-1-6-6)** Selected Hard problems when target interviews require them; explain correctness rather than memorize templates
+
+<a id="chapter-2"></a>
+
+## Chapter 2: Python Core and Async
+
+Metadata: baseline 2 · **P1**
+
+<a id="topic-2-1"></a>
+
+### 2.1 Python language
+
+- [ ] <a id="topic-2-1-1"></a> **[2.1.1](#topic-2-1-1)** Mutability, immutability, and references
+- [ ] <a id="topic-2-1-2"></a> **[2.1.2](#topic-2-1-2)** Shallow copy vs deepcopy
+- [ ] <a id="topic-2-1-3"></a> **[2.1.3](#topic-2-1-3)** List vs tuple
+- [ ] <a id="topic-2-1-4"></a> **[2.1.4](#topic-2-1-4)** Dict-key hash/equality rules, hashability, and collisions
+- [ ] <a id="topic-2-1-5"></a> **[2.1.5](#topic-2-1-5)** Iterators and generators (`yield`)
+- [ ] <a id="topic-2-1-6"></a> **[2.1.6](#topic-2-1-6)** Comprehensions
+- [ ] <a id="topic-2-1-7"></a> **[2.1.7](#topic-2-1-7)** Read large files without loading them fully
+- [ ] <a id="topic-2-1-8"></a> **[2.1.8](#topic-2-1-8)** Decorators and closures
+- [ ] <a id="topic-2-1-9"></a> **[2.1.9](#topic-2-1-9)** Preserve decorator metadata with `functools.wraps`
+- [ ] <a id="topic-2-1-10"></a> **[2.1.10](#topic-2-1-10)** Write timing, retry, and caching decorators from scratch
+- [ ] <a id="topic-2-1-11"></a> **[2.1.11](#topic-2-1-11)** Write an argument-type-checking decorator using annotations, `inspect.signature`, and `typing.get_type_hints`; confirm behavior in documentation
+- [ ] <a id="topic-2-1-12"></a> **[2.1.12](#topic-2-1-12)** Magic/dunder methods
+- [ ] <a id="topic-2-1-13"></a> **[2.1.13](#topic-2-1-13)** Dataclasses and `__slots__`
+- [ ] <a id="topic-2-1-14"></a> **[2.1.14](#topic-2-1-14)** Context managers
+- [ ] <a id="topic-2-1-15"></a> **[2.1.15](#topic-2-1-15)** Typing and Protocol
+- [ ] <a id="topic-2-1-16"></a> **[2.1.16](#topic-2-1-16)** Pydantic
+- [ ] <a id="topic-2-1-17"></a> **[2.1.17](#topic-2-1-17)** Exceptions
+- [ ] <a id="topic-2-1-18"></a> **[2.1.18](#topic-2-1-18)** Packaging
+
+<a id="topic-2-2"></a>
+
+### 2.2 Python runtime
+
+- [ ] <a id="topic-2-2-1"></a> **[2.2.1](#topic-2-2-1)** GIL
+- [ ] <a id="topic-2-2-2"></a> **[2.2.2](#topic-2-2-2)** Memory management and garbage collection
+- [ ] <a id="topic-2-2-3"></a> **[2.2.3](#topic-2-2-3)** Threads vs processes vs asyncio: when to use each
+
+<a id="topic-2-3"></a>
+
+### 2.3 Async programming
+
+- [ ] <a id="topic-2-3-1"></a> **[2.3.1](#topic-2-3-1)** Event loop and coroutines
+- [ ] <a id="topic-2-3-2"></a> **[2.3.2](#topic-2-3-2)** Tasks, `gather`, and `TaskGroup`
+- [ ] <a id="topic-2-3-3"></a> **[2.3.3](#topic-2-3-3)** Timeouts and cancellation
+- [ ] <a id="topic-2-3-4"></a> **[2.3.4](#topic-2-3-4)** Blocking calls in async code and `run_in_executor`
+- [ ] <a id="topic-2-3-5"></a> **[2.3.5](#topic-2-3-5)** Async database sessions
+- [ ] <a id="topic-2-3-6"></a> **[2.3.6](#topic-2-3-6)** Semaphores, queues, and backpressure
+- [ ] <a id="topic-2-3-7"></a> **[2.3.7](#topic-2-3-7)** SSE vs WebSocket vs polling vs plain HTTP; relate this to your SSE streaming work
+
+<a id="topic-2-4"></a>
+
+### 2.4 Python testing tools
+
+- [ ] <a id="topic-2-4-1"></a> **[2.4.1](#topic-2-4-1)** pytest fixtures
+- [ ] <a id="topic-2-4-2"></a> **[2.4.2](#topic-2-4-2)** Parametrized tests
+- [ ] <a id="topic-2-4-3"></a> **[2.4.3](#topic-2-4-3)** Mocking
+- [ ] <a id="topic-2-4-4"></a> **[2.4.4](#topic-2-4-4)** pytest-asyncio
+- [ ] <a id="topic-2-4-5"></a> **[2.4.5](#topic-2-4-5)** Unit vs integration tests
+
+<a id="topic-2-5"></a>
+
+### 2.5 Production Python
+
+- [ ] <a id="topic-2-5-1"></a> **[2.5.1](#topic-2-5-1)** Project structure and dependency boundaries
+- [ ] <a id="topic-2-5-2"></a> **[2.5.2](#topic-2-5-2)** Reproducible environments
+- [ ] <a id="topic-2-5-3"></a> **[2.5.3](#topic-2-5-3)** Configuration and logging
+- [ ] <a id="topic-2-5-4"></a> **[2.5.4](#topic-2-5-4)** Resource cleanup
+- [ ] <a id="topic-2-5-5"></a> **[2.5.5](#topic-2-5-5)** Sync and async client lifecycles
+- [ ] <a id="topic-2-5-6"></a> **[2.5.6](#topic-2-5-6)** Inspect framework and library source when behavior is unclear
+
+<a id="topic-2-6"></a>
+
+### 2.6 Concurrency correctness
+
+- [ ] <a id="topic-2-6-1"></a> **[2.6.1](#topic-2-6-1)** Shared mutable state and locks
+- [ ] <a id="topic-2-6-2"></a> **[2.6.2](#topic-2-6-2)** Cancellation cleanup and timeout propagation
+- [ ] <a id="topic-2-6-3"></a> **[2.6.3](#topic-2-6-3)** Bounded concurrency and task leaks
+- [ ] <a id="topic-2-6-4"></a> **[2.6.4](#topic-2-6-4)** Runtime/build-dependent GIL behavior vs application guarantees
+
+<a id="topic-2-7"></a>
+
+### 2.7 Drill
+
+- [ ] <a id="topic-2-7-1"></a> **[2.7.1](#topic-2-7-1)** implement a bounded async ingestion worker
+- [ ] <a id="topic-2-7-2"></a> **[2.7.2](#topic-2-7-2)** cancel it during processing and prove resources close and work can resume safely
+
+<a id="chapter-3"></a>
+
+## Chapter 3: SQL and Databases
+
+Metadata: baseline 0–1 · **P0** (biggest resume mismatch)
+
+<a id="topic-3-1"></a>
+
+### 3.1 SQL queries
+
+- [ ] <a id="topic-3-1-1"></a> **[3.1.1](#topic-3-1-1)** SELECT and WHERE
+- [ ] <a id="topic-3-1-2"></a> **[3.1.2](#topic-3-1-2)** GROUP BY and HAVING
+- [ ] <a id="topic-3-1-3"></a> **[3.1.3](#topic-3-1-3)** JOIN types, self-joins, and anti-joins
+- [ ] <a id="topic-3-1-4"></a> **[3.1.4](#topic-3-1-4)** Subqueries and CTEs, including recursive CTEs
+- [ ] <a id="topic-3-1-5"></a> **[3.1.5](#topic-3-1-5)** Window functions
+- [ ] <a id="topic-3-1-6"></a> **[3.1.6](#topic-3-1-6)** NULL semantics
+- [ ] <a id="topic-3-1-7"></a> **[3.1.7](#topic-3-1-7)** Set operations
+
+<a id="topic-3-2"></a>
+
+### 3.2 Data modelling
+
+- [ ] <a id="topic-3-2-1"></a> **[3.2.1](#topic-3-2-1)** Keys and constraints
+- [ ] <a id="topic-3-2-2"></a> **[3.2.2](#topic-3-2-2)** Normalization from 1NF–3NF and when to denormalize
+- [ ] <a id="topic-3-2-3"></a> **[3.2.3](#topic-3-2-3)** Many-to-many relationships
+- [ ] <a id="topic-3-2-4"></a> **[3.2.4](#topic-3-2-4)** Multi-tenancy: tenant_id, schema-per-tenant, and row-level security (RLS)
+- [ ] <a id="topic-3-2-5"></a> **[3.2.5](#topic-3-2-5)** Soft deletes and audit columns
+
+<a id="topic-3-3"></a>
+
+### 3.3 Database performance
+
+- [ ] <a id="topic-3-3-1"></a> **[3.3.1](#topic-3-3-1)** B-tree indexes
+- [ ] <a id="topic-3-3-2"></a> **[3.3.2](#topic-3-3-2)** Composite indexes and leftmost-prefix behavior
+- [ ] <a id="topic-3-3-3"></a> **[3.3.3](#topic-3-3-3)** Partial and covering indexes
+- [ ] <a id="topic-3-3-4"></a> **[3.3.4](#topic-3-3-4)** EXPLAIN ANALYZE
+- [ ] <a id="topic-3-3-5"></a> **[3.3.5](#topic-3-3-5)** N+1 queries: causes, detection, and fixes
+- [ ] <a id="topic-3-3-6"></a> **[3.3.6](#topic-3-3-6)** Keyset vs offset pagination
+- [ ] <a id="topic-3-3-7"></a> **[3.3.7](#topic-3-3-7)** Connection pooling
+
+<a id="topic-3-4"></a>
+
+### 3.4 Transactions and concurrency
+
+- [ ] <a id="topic-3-4-1"></a> **[3.4.1](#topic-3-4-1)** ACID
+- [ ] <a id="topic-3-4-2"></a> **[3.4.2](#topic-3-4-2)** Isolation levels
+- [ ] <a id="topic-3-4-3"></a> **[3.4.3](#topic-3-4-3)** Row locks and SELECT FOR UPDATE
+- [ ] <a id="topic-3-4-4"></a> **[3.4.4](#topic-3-4-4)** Deadlocks
+- [ ] <a id="topic-3-4-5"></a> **[3.4.5](#topic-3-4-5)** Optimistic locking
+- [ ] <a id="topic-3-4-6"></a> **[3.4.6](#topic-3-4-6)** Unique constraints for race prevention
+
+<a id="topic-3-5"></a>
+
+### 3.5 Schema migrations
+
+- [ ] <a id="topic-3-5-1"></a> **[3.5.1](#topic-3-5-1)** Safe add, backfill, NOT NULL, and rename operations
+- [ ] <a id="topic-3-5-2"></a> **[3.5.2](#topic-3-5-2)** Zero-downtime and phased migrations
+- [ ] <a id="topic-3-5-3"></a> **[3.5.3](#topic-3-5-3)** Defend your business-to-location-scoped migration
+- [ ] <a id="topic-3-5-4"></a> **[3.5.4](#topic-3-5-4)** Alembic and Django migration internals
+
+<a id="topic-3-6"></a>
+
+### 3.6 Other data stores
+
+- [ ] <a id="topic-3-6-1"></a> **[3.6.1](#topic-3-6-1)** Redis types, TTL, caching, locks, and pub/sub
+- [ ] <a id="topic-3-6-2"></a> **[3.6.2](#topic-3-6-2)** Redis vs Postgres for caching
+- [ ] <a id="topic-3-6-3"></a> **[3.6.3](#topic-3-6-3)** SQL vs NoSQL
+- [ ] <a id="topic-3-6-4"></a> **[3.6.4](#topic-3-6-4)** Supabase: what it is and is not
+
+<a id="topic-3-7"></a>
+
+### 3.7 Analytics SQL
+
+- [ ] <a id="topic-3-7-1"></a> **[3.7.1](#topic-3-7-1)** Deduplication with ROW_NUMBER
+- [ ] <a id="topic-3-7-2"></a> **[3.7.2](#topic-3-7-2)** Nth-highest values
+- [ ] <a id="topic-3-7-3"></a> **[3.7.3](#topic-3-7-3)** Top-N per group
+- [ ] <a id="topic-3-7-4"></a> **[3.7.4](#topic-3-7-4)** Gaps-and-islands
+- [ ] <a id="topic-3-7-5"></a> **[3.7.5](#topic-3-7-5)** Running totals
+- [ ] <a id="topic-3-7-6"></a> **[3.7.6](#topic-3-7-6)** Cohorts; connect these queries to [9](#chapter-9)
+
+<a id="topic-3-8"></a>
+
+### 3.8 Database internals
+
+- [ ] <a id="topic-3-8-1"></a> **[3.8.1](#topic-3-8-1)** Pages and storage layout
+- [ ] <a id="topic-3-8-2"></a> **[3.8.2](#topic-3-8-2)** B-tree behavior
+- [ ] <a id="topic-3-8-3"></a> **[3.8.3](#topic-3-8-3)** Planner statistics, selectivity, and join strategies
+- [ ] <a id="topic-3-8-4"></a> **[3.8.4](#topic-3-8-4)** MVCC snapshots
+- [ ] <a id="topic-3-8-5"></a> **[3.8.5](#topic-3-8-5)** Vacuum and bloat
+- [ ] <a id="topic-3-8-6"></a> **[3.8.6](#topic-3-8-6)** WAL and crash recovery
+- [ ] <a id="topic-3-8-7"></a> **[3.8.7](#topic-3-8-7)** Inspect actual plans and transaction interleavings
+
+<a id="topic-3-9"></a>
+
+### 3.9 Replication and recovery
+
+- [ ] <a id="topic-3-9-1"></a> **[3.9.1](#topic-3-9-1)** Synchronous vs asynchronous replication
+- [ ] <a id="topic-3-9-2"></a> **[3.9.2](#topic-3-9-2)** Replication lag and read-after-write expectations
+- [ ] <a id="topic-3-9-3"></a> **[3.9.3](#topic-3-9-3)** Failover
+- [ ] <a id="topic-3-9-4"></a> **[3.9.4](#topic-3-9-4)** Backups and point-in-time recovery
+- [ ] <a id="topic-3-9-5"></a> **[3.9.5](#topic-3-9-5)** Replication vs a recoverable backup
+
+<a id="topic-3-10"></a>
+
+### 3.10 Partitioning and scale
+
+- [ ] <a id="topic-3-10-1"></a> **[3.10.1](#topic-3-10-1)** Partition pruning
+- [ ] <a id="topic-3-10-2"></a> **[3.10.2](#topic-3-10-2)** Hot partitions and shard-key choice
+- [ ] <a id="topic-3-10-3"></a> **[3.10.3](#topic-3-10-3)** Cross-shard operations
+- [ ] <a id="topic-3-10-4"></a> **[3.10.4](#topic-3-10-4)** Rebalancing
+- [ ] <a id="topic-3-10-5"></a> **[3.10.5](#topic-3-10-5)** Connection budgets across API and worker replicas
+
+<a id="topic-3-11"></a>
+
+### 3.11 Drills
+
+- [ ] <a id="topic-3-11-1"></a> **[3.11.1](#topic-3-11-1)** reproduce a lost-update or write-skew case
+- [ ] <a id="topic-3-11-2"></a> **[3.11.2](#topic-3-11-2)** compare isolation/locking fixes
+- [ ] <a id="topic-3-11-3"></a> **[3.11.3](#topic-3-11-3)** optimize a query on realistically sized/skewed data
+- [ ] <a id="topic-3-11-4"></a> **[3.11.4](#topic-3-11-4)** rehearse a backfill under writes
+- [ ] <a id="topic-3-11-5"></a> **[3.11.5](#topic-3-11-5)** restore a backup and verify business invariants
+
+<a id="chapter-4"></a>
+
+## Chapter 4: Backend and Web Engineering
+
+Metadata: baseline 2 (practical) · **P1**
+
+<a id="topic-4-1"></a>
+
+### 4.1 HTTP, REST and networking
+
+- [ ] <a id="topic-4-1-1"></a> **[4.1.1](#topic-4-1-1)** HTTP methods and status codes
+- [ ] <a id="topic-4-1-2"></a> **[4.1.2](#topic-4-1-2)** HTTP idempotency
+- [ ] <a id="topic-4-1-3"></a> **[4.1.3](#topic-4-1-3)** Headers and CORS
+- [ ] <a id="topic-4-1-4"></a> **[4.1.4](#topic-4-1-4)** API versioning, pagination, and errors
+- [ ] <a id="topic-4-1-5"></a> **[4.1.5](#topic-4-1-5)** REST vs GraphQL vs gRPC
+- [ ] <a id="topic-4-1-6"></a> **[4.1.6](#topic-4-1-6)** TCP, DNS, and TLS basics
+- [ ] <a id="topic-4-1-7"></a> **[4.1.7](#topic-4-1-7)** HTTP/1.1 vs HTTP/2
+
+<a id="topic-4-2"></a>
+
+### 4.2 Backend frameworks and servers
+
+- [ ] <a id="topic-4-2-1"></a> **[4.2.1](#topic-4-2-1)** FastAPI dependency injection (DI)
+- [ ] <a id="topic-4-2-2"></a> **[4.2.2](#topic-4-2-2)** FastAPI Pydantic integration
+- [ ] <a id="topic-4-2-3"></a> **[4.2.3](#topic-4-2-3)** FastAPI lifespan and middleware
+- [ ] <a id="topic-4-2-4"></a> **[4.2.4](#topic-4-2-4)** FastAPI background tasks vs Celery
+- [ ] <a id="topic-4-2-5"></a> **[4.2.5](#topic-4-2-5)** Django/DRF ORM and serializers
+- [ ] <a id="topic-4-2-6"></a> **[4.2.6](#topic-4-2-6)** Django middleware and signals
+- [ ] <a id="topic-4-2-7"></a> **[4.2.7](#topic-4-2-7)** Django Channels and multiple settings files
+- [ ] <a id="topic-4-2-8"></a> **[4.2.8](#topic-4-2-8)** FastAPI vs Django: argue both sides
+- [ ] <a id="topic-4-2-9"></a> **[4.2.9](#topic-4-2-9)** WSGI vs ASGI
+- [ ] <a id="topic-4-2-10"></a> **[4.2.10](#topic-4-2-10)** Gunicorn, uvicorn, and pre-fork behavior
+- [ ] <a id="topic-4-2-11"></a> **[4.2.11](#topic-4-2-11)** Running FastAPI under Gunicorn
+
+<a id="topic-4-3"></a>
+
+### 4.3 Authentication, authorization and abuse prevention
+
+- [ ] <a id="topic-4-3-1"></a> **[4.3.1](#topic-4-3-1)** Sessions vs JWT
+- [ ] <a id="topic-4-3-2"></a> **[4.3.2](#topic-4-3-2)** Refresh tokens
+- [ ] <a id="topic-4-3-3"></a> **[4.3.3](#topic-4-3-3)** OAuth2
+- [ ] <a id="topic-4-3-4"></a> **[4.3.4](#topic-4-3-4)** Role-based access control (RBAC)
+- [ ] <a id="topic-4-3-5"></a> **[4.3.5](#topic-4-3-5)** Multi-tenant authorization
+- [ ] <a id="topic-4-3-6"></a> **[4.3.6](#topic-4-3-6)** OWASP top issues
+- [ ] <a id="topic-4-3-7"></a> **[4.3.7](#topic-4-3-7)** Rate limiting and abuse prevention
+
+<a id="topic-4-4"></a>
+
+### 4.4 Asynchronous processing
+
+- [ ] <a id="topic-4-4-1"></a> **[4.4.1](#topic-4-4-1)** Celery tasks, retries, and idempotency
+- [ ] <a id="topic-4-4-2"></a> **[4.4.2](#topic-4-4-2)** Celery beat vs cron
+- [ ] <a id="topic-4-4-3"></a> **[4.4.3](#topic-4-4-3)** RabbitMQ acknowledgements, redelivery, and dead-letter queues (DLQ)
+- [ ] <a id="topic-4-4-4"></a> **[4.4.4](#topic-4-4-4)** Redis queues
+- [ ] <a id="topic-4-4-5"></a> **[4.4.5](#topic-4-4-5)** Kafka concepts
+- [ ] <a id="topic-4-4-6"></a> **[4.4.6](#topic-4-4-6)** Kafka vs RabbitMQ/Celery
+
+<a id="topic-4-5"></a>
+
+### 4.5 Caching
+
+- [ ] <a id="topic-4-5-1"></a> **[4.5.1](#topic-4-5-1)** Cache-aside
+- [ ] <a id="topic-4-5-2"></a> **[4.5.2](#topic-4-5-2)** Time to live (TTL)
+- [ ] <a id="topic-4-5-3"></a> **[4.5.3](#topic-4-5-3)** Cache invalidation
+- [ ] <a id="topic-4-5-4"></a> **[4.5.4](#topic-4-5-4)** Cache stampede
+
+<a id="topic-4-6"></a>
+
+### 4.6 External integrations
+
+- [ ] <a id="topic-4-6-1"></a> **[4.6.1](#topic-4-6-1)** Webhooks: retries, signatures, and duplicate handling
+- [ ] <a id="topic-4-6-2"></a> **[4.6.2](#topic-4-6-2)** Twilio/LiveKit architecture: defend your Staffmind work
+
+<a id="topic-4-7"></a>
+
+### 4.7 API and domain correctness
+
+- [ ] <a id="topic-4-7-1"></a> **[4.7.1](#topic-4-7-1)** Explicit business invariants
+- [ ] <a id="topic-4-7-2"></a> **[4.7.2](#topic-4-7-2)** State transitions
+- [ ] <a id="topic-4-7-3"></a> **[4.7.3](#topic-4-7-3)** Idempotency-key scope and expiry
+- [ ] <a id="topic-4-7-4"></a> **[4.7.4](#topic-4-7-4)** Request fingerprints
+- [ ] <a id="topic-4-7-5"></a> **[4.7.5](#topic-4-7-5)** Optimistic concurrency
+- [ ] <a id="topic-4-7-6"></a> **[4.7.6](#topic-4-7-6)** Schema compatibility
+- [ ] <a id="topic-4-7-7"></a> **[4.7.7](#topic-4-7-7)** Consistent error contracts
+
+<a id="topic-4-8"></a>
+
+### 4.8 End-to-end asynchronous delivery
+
+- [ ] <a id="topic-4-8-1"></a> **[4.8.1](#topic-4-8-1)** Transactional outbox and inbox
+- [ ] <a id="topic-4-8-2"></a> **[4.8.2](#topic-4-8-2)** Consumer deduplication
+- [ ] <a id="topic-4-8-3"></a> **[4.8.3](#topic-4-8-3)** Retry ownership across layers
+- [ ] <a id="topic-4-8-4"></a> **[4.8.4](#topic-4-8-4)** Poison messages
+- [ ] <a id="topic-4-8-5"></a> **[4.8.5](#topic-4-8-5)** Replay and reconciliation
+- [ ] <a id="topic-4-8-6"></a> **[4.8.6](#topic-4-8-6)** Why a queue guarantee does not make an external side effect exactly once
+
+<a id="topic-4-9"></a>
+
+### 4.9 Security in implementation
+
+- [ ] <a id="topic-4-9-1"></a> **[4.9.1](#topic-4-9-1)** Object-level and tenant authorization
+- [ ] <a id="topic-4-9-2"></a> **[4.9.2](#topic-4-9-2)** Cookie and session security
+- [ ] <a id="topic-4-9-3"></a> **[4.9.3](#topic-4-9-3)** CSRF
+- [ ] <a id="topic-4-9-4"></a> **[4.9.4](#topic-4-9-4)** XSS
+- [ ] <a id="topic-4-9-5"></a> **[4.9.5](#topic-4-9-5)** SQL injection
+- [ ] <a id="topic-4-9-6"></a> **[4.9.6](#topic-4-9-6)** SSRF
+- [ ] <a id="topic-4-9-7"></a> **[4.9.7](#topic-4-9-7)** File-upload validation
+- [ ] <a id="topic-4-9-8"></a> **[4.9.8](#topic-4-9-8)** Webhook replay
+- [ ] <a id="topic-4-9-9"></a> **[4.9.9](#topic-4-9-9)** Token expiry and revocation
+- [ ] <a id="topic-4-9-10"></a> **[4.9.10](#topic-4-9-10)** Secret rotation
+- [ ] <a id="topic-4-9-11"></a> **[4.9.11](#topic-4-9-11)** Least privilege
+- [ ] <a id="topic-4-9-12"></a> **[4.9.12](#topic-4-9-12)** Sensitive-log redaction
+
+<a id="topic-4-10"></a>
+
+### 4.10 Backend correctness drills
+
+- [ ] <a id="topic-4-10-1"></a> **[4.10.1](#topic-4-10-1)** Concurrently retry an order request
+- [ ] <a id="topic-4-10-2"></a> **[4.10.2](#topic-4-10-2)** Crash a worker after an external side effect
+- [ ] <a id="topic-4-10-3"></a> **[4.10.3](#topic-4-10-3)** Replay a signed webhook
+- [ ] <a id="topic-4-10-4"></a> **[4.10.4](#topic-4-10-4)** Attempt cross-tenant reads and writes
+- [ ] <a id="topic-4-10-5"></a> **[4.10.5](#topic-4-10-5)** Define expected outcomes and prove them with integration tests ([14](#chapter-14))
+
+<a id="chapter-5"></a>
+
+## Chapter 5: System Design (HLD + LLD)
+
+Metadata: baseline 2 · **P1** (rewritten)
+
+<a id="topic-5-1"></a>
+
+### 5.1 Framework
+
+- [ ] <a id="topic-5-1-1"></a> **[5.1.1](#topic-5-1-1)** Clarify functional and non-functional requirements → estimate scale → define API → data model → HLD → deep dive → bottlenecks → trade-offs → **"now it breaks" phase**
+- [ ] <a id="topic-5-1-2"></a> **[5.1.2](#topic-5-1-2)** Ask clarifying questions before drawing anything
+
+<a id="topic-5-2"></a>
+
+### 5.2 Back-of-envelope estimation
+
+- [ ] <a id="topic-5-2-1"></a> **[5.2.1](#topic-5-2-1)** DAU → read/write QPS, peak factor, storage per year, bandwidth, cache size
+- [ ] <a id="topic-5-2-2"></a> **[5.2.2](#topic-5-2-2)** Latency and size reference numbers; powers of two
+
+<a id="topic-5-3"></a>
+
+### 5.3 System building blocks and trade-offs
+
+- [ ] <a id="topic-5-3-1"></a> **[5.3.1](#topic-5-3-1)** L4 vs L7 load balancers and balancing algorithms
+- [ ] <a id="topic-5-3-2"></a> **[5.3.2](#topic-5-3-2)** Reverse proxy
+- [ ] <a id="topic-5-3-3"></a> **[5.3.3](#topic-5-3-3)** API gateway
+- [ ] <a id="topic-5-3-4"></a> **[5.3.4](#topic-5-3-4)** Caching layers, eviction, and invalidation
+- [ ] <a id="topic-5-3-5"></a> **[5.3.5](#topic-5-3-5)** Content delivery network (CDN)
+- [ ] <a id="topic-5-3-6"></a> **[5.3.6](#topic-5-3-6)** Replication
+- [ ] <a id="topic-5-3-7"></a> **[5.3.7](#topic-5-3-7)** Sharding and partitioning
+- [ ] <a id="topic-5-3-8"></a> **[5.3.8](#topic-5-3-8)** Indexing
+- [ ] <a id="topic-5-3-9"></a> **[5.3.9](#topic-5-3-9)** Consistency models and CAP
+- [ ] <a id="topic-5-3-10"></a> **[5.3.10](#topic-5-3-10)** RabbitMQ vs Kafka vs SQS
+- [ ] <a id="topic-5-3-11"></a> **[5.3.11](#topic-5-3-11)** Queue/stream ordering, acknowledgement, redelivery, and DLQ
+- [ ] <a id="topic-5-3-12"></a> **[5.3.12](#topic-5-3-12)** Polling, SSE, and WebSocket
+- [ ] <a id="topic-5-3-13"></a> **[5.3.13](#topic-5-3-13)** Blob storage
+- [ ] <a id="topic-5-3-14"></a> **[5.3.14](#topic-5-3-14)** Inverted-index search (concept)
+- [ ] <a id="topic-5-3-15"></a> **[5.3.15](#topic-5-3-15)** Token bucket rate limiting
+- [ ] <a id="topic-5-3-16"></a> **[5.3.16](#topic-5-3-16)** Leaky bucket rate limiting
+- [ ] <a id="topic-5-3-17"></a> **[5.3.17](#topic-5-3-17)** Sliding-window rate limiting
+- [ ] <a id="topic-5-3-18"></a> **[5.3.18](#topic-5-3-18)** ID generation
+- [ ] <a id="topic-5-3-19"></a> **[5.3.19](#topic-5-3-19)** Consistent hashing
+- [ ] <a id="topic-5-3-20"></a> **[5.3.20](#topic-5-3-20)** Bloom filter
+- [ ] <a id="topic-5-3-21"></a> **[5.3.21](#topic-5-3-21)** Distributed locks
+
+<a id="topic-5-4"></a>
+
+### 5.4 Reliability patterns
+
+- [ ] <a id="topic-5-4-1"></a> **[5.4.1](#topic-5-4-1)** Idempotent consumers and idempotency keys
+- [ ] <a id="topic-5-4-2"></a> **[5.4.2](#topic-5-4-2)** Deduplication and webhook duplicate handling
+- [ ] <a id="topic-5-4-3"></a> **[5.4.3](#topic-5-4-3)** Outbox pattern and enqueue-before-commit race
+- [ ] <a id="topic-5-4-4"></a> **[5.4.4](#topic-5-4-4)** Closing the gap between job success and acknowledgement
+- [ ] <a id="topic-5-4-5"></a> **[5.4.5](#topic-5-4-5)** Retries with backoff and jitter
+- [ ] <a id="topic-5-4-6"></a> **[5.4.6](#topic-5-4-6)** Timeouts
+- [ ] <a id="topic-5-4-7"></a> **[5.4.7](#topic-5-4-7)** Circuit breaker
+- [ ] <a id="topic-5-4-8"></a> **[5.4.8](#topic-5-4-8)** Saga and compensation (concept)
+- [ ] <a id="topic-5-4-9"></a> **[5.4.9](#topic-5-4-9)** Unique constraints, row locks, and optimistic locking for concurrent registrations
+- [ ] <a id="topic-5-4-10"></a> **[5.4.10](#topic-5-4-10)** Monolith-to-microservices migration: strangler pattern and shared-data dependencies
+
+<a id="topic-5-5"></a>
+
+### 5.5 Design catalogue
+
+- [ ] <a id="topic-5-5-1"></a> **[5.5.1](#topic-5-5-1)** Tier 1 (first): URL shortener
+- [ ] <a id="topic-5-5-2"></a> **[5.5.2](#topic-5-5-2)** Tier 1 (first): rate limiter
+- [ ] <a id="topic-5-5-3"></a> **[5.5.3](#topic-5-5-3)** Tier 1 (first): notification service (email/SMS with retries and dedupe)
+- [ ] <a id="topic-5-5-4"></a> **[5.5.4](#topic-5-5-4)** Tier 1 (first): file upload + processing pipeline
+- [ ] <a id="topic-5-5-5"></a> **[5.5.5](#topic-5-5-5)** Tier 1 (first): job scheduler/task queue
+- [ ] <a id="topic-5-5-6"></a> **[5.5.6](#topic-5-5-6)** Tier 1 (first): chat / real-time updates
+- [ ] <a id="topic-5-5-7"></a> **[5.5.7](#topic-5-5-7)** Tier 2: payments/wallet/fund transfer (ledger, idempotency)
+- [ ] <a id="topic-5-5-8"></a> **[5.5.8](#topic-5-5-8)** Tier 2: booking system (double booking, seat locking)
+- [ ] <a id="topic-5-5-9"></a> **[5.5.9](#topic-5-5-9)** Tier 2: e-commerce order flow
+- [ ] <a id="topic-5-5-10"></a> **[5.5.10](#topic-5-5-10)** Tier 2: multi-tenant SaaS
+- [ ] <a id="topic-5-5-11"></a> **[5.5.11](#topic-5-5-11)** Tier 2: news feed
+- [ ] <a id="topic-5-5-12"></a> **[5.5.12](#topic-5-5-12)** Tier 2: autocomplete
+- [ ] <a id="topic-5-5-13"></a> **[5.5.13](#topic-5-5-13)** Tier 2: unique-ID service
+- [ ] <a id="topic-5-5-14"></a> **[5.5.14](#topic-5-5-14)** Tier 2: event/analytics ingestion
+- [ ] <a id="topic-5-5-15"></a> **[5.5.15](#topic-5-5-15)** Tier 3 (AI/data): enterprise assistant (RAG + security + hallucination controls)
+- [ ] <a id="topic-5-5-16"></a> **[5.5.16](#topic-5-5-16)** Tier 3 (AI/data): high-volume chatbot (1M requests; consistent answers; caching)
+- [ ] <a id="topic-5-5-17"></a> **[5.5.17](#topic-5-5-17)** Tier 3 (AI/data): document-intelligence pipeline
+- [ ] <a id="topic-5-5-18"></a> **[5.5.18](#topic-5-5-18)** Tier 3 (AI/data): voice-agent platform
+- [ ] <a id="topic-5-5-19"></a> **[5.5.19](#topic-5-5-19)** Tier 3 (AI/data): agent workflow engine
+- [ ] <a id="topic-5-5-20"></a> **[5.5.20](#topic-5-5-20)** Tier 3 (AI/data): end-to-end data pipeline
+
+<a id="topic-5-6"></a>
+
+### 5.6 Low-level design and OOP
+
+- [ ] <a id="topic-5-6-1"></a> **[5.6.1](#topic-5-6-1)** SOLID
+- [ ] <a id="topic-5-6-2"></a> **[5.6.2](#topic-5-6-2)** Composition vs inheritance
+- [ ] <a id="topic-5-6-3"></a> **[5.6.3](#topic-5-6-3)** Strategy pattern
+- [ ] <a id="topic-5-6-4"></a> **[5.6.4](#topic-5-6-4)** Factory pattern
+- [ ] <a id="topic-5-6-5"></a> **[5.6.5](#topic-5-6-5)** Observer pattern
+- [ ] <a id="topic-5-6-6"></a> **[5.6.6](#topic-5-6-6)** State pattern
+- [ ] <a id="topic-5-6-7"></a> **[5.6.7](#topic-5-6-7)** Thread-safety basics
+- [ ] <a id="topic-5-6-8"></a> **[5.6.8](#topic-5-6-8)** Code a parking lot from scratch
+- [ ] <a id="topic-5-6-9"></a> **[5.6.9](#topic-5-6-9)** Code an LRU cache from scratch
+- [ ] <a id="topic-5-6-10"></a> **[5.6.10](#topic-5-6-10)** Code a rate limiter from scratch
+- [ ] <a id="topic-5-6-11"></a> **[5.6.11](#topic-5-6-11)** Code a Splitwise ledger from scratch
+- [ ] <a id="topic-5-6-12"></a> **[5.6.12](#topic-5-6-12)** Code BookMyShow LLD from scratch
+
+<a id="topic-5-7"></a>
+
+### 5.7 Non-functional design lenses
+
+- [ ] <a id="topic-5-7-1"></a> **[5.7.1](#topic-5-7-1)** End every design with security and multi-tenancy considerations
+- [ ] <a id="topic-5-7-2"></a> **[5.7.2](#topic-5-7-2)** Observability
+- [ ] <a id="topic-5-7-3"></a> **[5.7.3](#topic-5-7-3)** Cost
+- [ ] <a id="topic-5-7-4"></a> **[5.7.4](#topic-5-7-4)** Reliability and SLOs
+
+<a id="topic-5-8"></a>
+
+### 5.8 Defending your own systems
+
+- [ ] <a id="topic-5-8-1"></a> **[5.8.1](#topic-5-8-1)** Draw Staffmind from memory
+- [ ] <a id="topic-5-8-2"></a> **[5.8.2](#topic-5-8-2)** Draw Founder's Lab from memory
+- [ ] <a id="topic-5-8-3"></a> **[5.8.3](#topic-5-8-3)** Draw StructureIQ from memory
+- [ ] <a id="topic-5-8-4"></a> **[5.8.4](#topic-5-8-4)** Scale each system 10x
+- [ ] <a id="topic-5-8-5"></a> **[5.8.5](#topic-5-8-5)** List failure modes and explain what you would change
+
+<a id="topic-5-9"></a>
+
+### 5.9 Practice protocol
+
+- [ ] <a id="topic-5-9-1"></a> **[5.9.1](#topic-5-9-1)** 45 min timed
+- [ ] <a id="topic-5-9-2"></a> **[5.9.2](#topic-5-9-2)** speak aloud
+- [ ] <a id="topic-5-9-3"></a> **[5.9.3](#topic-5-9-3)** draw on paper/Excalidraw
+- [ ] <a id="topic-5-9-4"></a> **[5.9.4](#topic-5-9-4)** record
+- [ ] <a id="topic-5-9-5"></a> **[5.9.5](#topic-5-9-5)** compare with a reference
+- [ ] <a id="topic-5-9-6"></a> **[5.9.6](#topic-5-9-6)** weekly mock
+
+<a id="topic-5-10"></a>
+
+### 5.10 Distributed-systems depth
+
+- [ ] <a id="topic-5-10-1"></a> **[5.10.1](#topic-5-10-1)** Linearizability vs serializability
+- [ ] <a id="topic-5-10-2"></a> **[5.10.2](#topic-5-10-2)** Eventual, causal, and session consistency
+- [ ] <a id="topic-5-10-3"></a> **[5.10.3](#topic-5-10-3)** Replication/quorum trade-offs and network-partition behavior
+- [ ] <a id="topic-5-10-4"></a> **[5.10.4](#topic-5-10-4)** Leader election and consensus fundamentals
+- [ ] <a id="topic-5-10-5"></a> **[5.10.5](#topic-5-10-5)** Distinguish leader election from safety of subsequent writes
+- [ ] <a id="topic-5-10-6"></a> **[5.10.6](#topic-5-10-6)** Trace a small consensus log example without requiring a production consensus implementation
+- [ ] <a id="topic-5-10-7"></a> **[5.10.7](#topic-5-10-7)** Physical vs logical clocks
+- [ ] <a id="topic-5-10-8"></a> **[5.10.8](#topic-5-10-8)** Ordering scope and duplicate/out-of-order events
+- [ ] <a id="topic-5-10-9"></a> **[5.10.9](#topic-5-10-9)** Leases and fencing tokens
+- [ ] <a id="topic-5-10-10"></a> **[5.10.10](#topic-5-10-10)** Why a distributed lock alone cannot make every side effect safe
+- [ ] <a id="topic-5-10-11"></a> **[5.10.11](#topic-5-10-11)** Trace commit, publish, consume, and acknowledgement crash boundaries
+- [ ] <a id="topic-5-10-12"></a> **[5.10.12](#topic-5-10-12)** Define guarantees at each boundary and how reconciliation repairs uncertain outcomes
+
+<a id="topic-5-11"></a>
+
+### 5.11 Architectural judgment
+
+- [ ] <a id="topic-5-11-1"></a> **[5.11.1](#topic-5-11-1)** define business invariants and consistency boundaries
+- [ ] <a id="topic-5-11-2"></a> **[5.11.2](#topic-5-11-2)** start with the smallest design that satisfies requirements
+- [ ] <a id="topic-5-11-3"></a> **[5.11.3](#topic-5-11-3)** justify every queue/cache/service split with a requirement or measurement
+- [ ] <a id="topic-5-11-4"></a> **[5.11.4](#topic-5-11-4)** write a migration path when constraints change
+
+<a id="topic-5-12"></a>
+
+### 5.12 Scenario precision
+
+- [ ] <a id="topic-5-12-1"></a> **[5.12.1](#topic-5-12-1)** give scale a time unit, peak factor, payload distribution, concurrency, and read/write mix
+- [ ] <a id="topic-5-12-2"></a> **[5.12.2](#topic-5-12-2)** replace vague scale claims such as "1M requests" with explicit assumptions in each exercise
+
+<a id="chapter-6"></a>
+
+## Chapter 6: Scenario Debugging, Observability, Cost and Evaluation
+
+Metadata: **P0** (your most-faced interview format)
 
 *Code-level API debugging is already strong; this section is about **diagnosing out loud from a symptom with no code**.*
 
-- 6.1 Answer shape (use for every scenario)
-  - [ ] Classify (availability / latency / cost / quality) → scope (who, what, since when) → what changed → a first check that splits the problem → ranked hypotheses → mitigate (rollback, flag, scale) → verify → root-cause fix → prevent (tests, alerts, runbook) → communicate
-  - [ ] Rule-out questions: each check eliminates a class of cause
-  - [ ] Measure percentiles (p50/p95/p99), not averages
-- 6.2 Twist drills: after each answer, change one fact (destructive migration, 3 a.m., no rollback possible, flat error rate) and answer again
-- 6.3 Scenario card bank (card = symptom, first check, hypotheses, mitigation, fix, prevention)
-  - Backend/system: emails queued but not delivered · same email twice · p99 300 ms → 4 s after deploy · enqueue-before-commit · webhook retries · DB CPU 96% · pool exhaustion · memory growth · third-party outage · cache stampede · deadlocks · migration locking a table · ack gap · concurrent registration race · Celery beat running twice · disk/log growth · safe rollback
-  - AI: RAG right chunks, wrong answer · RAG missing information · agent loops · planner agent makes cost 10x · hallucination in production · LLM latency spike · prompt-injection incident · eval regression after prompt/model change · 429 rate limits · context overflow · stale vector index · inconsistent answers to similar questions · tool-call/schema failures
-  - Your own: the 3-day rescue (9 root causes), N+1, 167-page memory failure, hallucinated variants
-- 6.4 RAG/agent debugging template
-  - [ ] Look at the retrieved chunks first; split retrieval vs generation
-  - [ ] Low context recall → retrieval (chunking, top-k, reranking, filters, stale index, multi-hop)
-  - [ ] Recall fine, faithfulness low → generation (context position, noise, conflicting chunks, weak grounding prompt, model priors)
-  - [ ] Both fine → check the reference answer or the judge; human review
-  - [ ] Add the failing case to a regression set
-- 6.5 Observability: logs/metrics/traces and correlation; structured logging; histograms and percentiles; **cardinality cost**; RED vs USE; golden signals; tracing and sampling; OpenTelemetry; SLI/SLO/error budget; burn-rate alerts; runbooks; health checks; Python stack (logging/structlog, Prometheus, OTel, Sentry, Grafana/Loki)
-- 6.6 Evaluation: offline vs online; retrieval metrics (context recall/precision, MRR); generation metrics (faithfulness, completeness, relevance); agent metrics (task success, tool accuracy, steps); LLM-as-judge limits (calibrate against humans; one automated score can miss many failures); gating prompt/model changes; drift
-- 6.7 Cost: backend (compute, DB, egress, log/metric volume, rightsizing, caching) and LLM (measure tokens in/out per call → cost per workflow; prompt caching, model routing, context trimming, reranking, semantic caching, batch APIs, agent step/token caps; trade-offs; check live pricing)
-- 6.8 Drills: instrument one FastAPI/Django app and one RAG/LangGraph app; break things on purpose; public postmortems repo (4 entries); 90-second spoken scripts for "debug a slow API", "how would you monitor X", "cut LLM cost", "evaluate this RAG app"
-- 6.9 Evaluation as experimentation
-  - [ ] Define user tasks and failure categories; construct representative, versioned datasets with answerable, unanswerable, conflicting, stale, adversarial, and permission-sensitive examples
-  - [ ] Separate development/tuning and held-out sets; prevent source/answer leakage; document annotation rules, disagreements, and dataset limitations
-  - [ ] Compare a baseline and one controlled change; inspect per-category errors, sample size, variability, and confidence intervals rather than only an aggregate score
-  - [ ] Calibrate automated judges against human labels; test judge bias and disagreement; define quality/security/cost/latency release gates and rollback conditions
-  - [ ] Evaluate retrieval, generation, tool selection, tool arguments, side effects, and whole-task success separately; connect production feedback to reviewed regression cases
-- 6.10 Operational drills: model-provider outage, partial stream failure, retry storm, growing queue age, permission/index mismatch, and poisoned source content; mitigate within defined service budgets and verify recovery
-- 6.11 Cost accounting: include ingestion/re-indexing, embeddings, rerankers, failed/retried calls, tools, storage and idle capacity; report cost per successful task alongside quality and tail latency
+<a id="topic-6-1"></a>
 
-## 7. Your Projects: Stories and Metrics · **P0**
+### 6.1 Answer shape (use for every scenario)
 
-- 7.1 Metrics ledger (one table): claim · exact number · how measured · baseline · your role · evidence · answer if challenged
-  - [ ] 9 root causes (list all) · 11 s → 2.1 s · 50+ migrations / 30+ tables · 167 pages vs \~50 · hallucinated variants → schema + allowlist
-  - [ ] **Add the numbers interviewers asked for:** which model and why (OpenAI vs local), cost per prompt/page, whether two models were used
-- 7.2 Per project (Staffmind, Founder's Lab, StructureIQ, VoiceOpsAI, rescue): 60-sec / 3-min / deep-dive; architecture from memory; decisions + rejected alternatives; what you'd change
-  - [ ] Confirm project names and which are on the resume (VoiceOpsAI, StructureIQ vs "StructuredIQ")
-- 7.3 Behavioural bank: introduce yourself; service vs product company; team structure; why leaving; why this company; strengths/weaknesses; conflict; failure; ownership; deadline pressure
-- 7.4 "Current CTC" and salary talking points (honest, forward-looking)
-- 7.5 Ownership evidence: one design proposal, a meaningful code-review example, a compatibility/migration decision, an incident/recovery account, and an example of simplifying scope while preserving requirements
-- 7.6 Keep evidence honest: separate personal experiments from production work, team outcomes from your contribution, and estimates from measurements; anonymize private systems and use synthetic data in public demonstrations
+- [ ] <a id="topic-6-1-1"></a> **[6.1.1](#topic-6-1-1)** Classify (availability / latency / cost / quality) → scope (who, what, since when) → what changed → a first check that splits the problem → ranked hypotheses → mitigate (rollback, flag, scale) → verify → root-cause fix → prevent (tests, alerts, runbook) → communicate
+- [ ] <a id="topic-6-1-2"></a> **[6.1.2](#topic-6-1-2)** Rule-out questions: each check eliminates a class of cause
+- [ ] <a id="topic-6-1-3"></a> **[6.1.3](#topic-6-1-3)** Measure percentiles (p50/p95/p99), not averages
 
----
+<a id="topic-6-2"></a>
 
-## 8. AI / LLM Engineering · baseline 2 · **P0/P1** · Tier A depth
+### 6.2 Twist drills
+
+- [ ] <a id="topic-6-2-1"></a> **[6.2.1](#topic-6-2-1)** After answering, change one fact and answer again
+- [ ] <a id="topic-6-2-2"></a> **[6.2.2](#topic-6-2-2)** Destructive migration
+- [ ] <a id="topic-6-2-3"></a> **[6.2.3](#topic-6-2-3)** Incident at 3 a.m.
+- [ ] <a id="topic-6-2-4"></a> **[6.2.4](#topic-6-2-4)** No rollback possible
+- [ ] <a id="topic-6-2-5"></a> **[6.2.5](#topic-6-2-5)** Flat error rate despite the symptom
+
+<a id="topic-6-3"></a>
+
+### 6.3 Scenario card bank (card = symptom, first check, hypotheses, mitigation, fix, prevention)
+
+- [ ] <a id="topic-6-3-1"></a> **[6.3.1](#topic-6-3-1)** Backend/system: emails queued but not delivered
+- [ ] <a id="topic-6-3-2"></a> **[6.3.2](#topic-6-3-2)** Backend/system: same email twice
+- [ ] <a id="topic-6-3-3"></a> **[6.3.3](#topic-6-3-3)** Backend/system: p99 300 ms → 4 s after deploy
+- [ ] <a id="topic-6-3-4"></a> **[6.3.4](#topic-6-3-4)** Backend/system: enqueue-before-commit
+- [ ] <a id="topic-6-3-5"></a> **[6.3.5](#topic-6-3-5)** Backend/system: webhook retries
+- [ ] <a id="topic-6-3-6"></a> **[6.3.6](#topic-6-3-6)** Backend/system: DB CPU 96%
+- [ ] <a id="topic-6-3-7"></a> **[6.3.7](#topic-6-3-7)** Backend/system: pool exhaustion
+- [ ] <a id="topic-6-3-8"></a> **[6.3.8](#topic-6-3-8)** Backend/system: memory growth
+- [ ] <a id="topic-6-3-9"></a> **[6.3.9](#topic-6-3-9)** Backend/system: third-party outage
+- [ ] <a id="topic-6-3-10"></a> **[6.3.10](#topic-6-3-10)** Backend/system: cache stampede
+- [ ] <a id="topic-6-3-11"></a> **[6.3.11](#topic-6-3-11)** Backend/system: deadlocks
+- [ ] <a id="topic-6-3-12"></a> **[6.3.12](#topic-6-3-12)** Backend/system: migration locking a table
+- [ ] <a id="topic-6-3-13"></a> **[6.3.13](#topic-6-3-13)** Backend/system: ack gap
+- [ ] <a id="topic-6-3-14"></a> **[6.3.14](#topic-6-3-14)** Backend/system: concurrent registration race
+- [ ] <a id="topic-6-3-15"></a> **[6.3.15](#topic-6-3-15)** Backend/system: Celery beat running twice
+- [ ] <a id="topic-6-3-16"></a> **[6.3.16](#topic-6-3-16)** Backend/system: disk/log growth
+- [ ] <a id="topic-6-3-17"></a> **[6.3.17](#topic-6-3-17)** Backend/system: safe rollback
+- [ ] <a id="topic-6-3-18"></a> **[6.3.18](#topic-6-3-18)** AI: RAG right chunks, wrong answer
+- [ ] <a id="topic-6-3-19"></a> **[6.3.19](#topic-6-3-19)** AI: RAG missing information
+- [ ] <a id="topic-6-3-20"></a> **[6.3.20](#topic-6-3-20)** AI: agent loops
+- [ ] <a id="topic-6-3-21"></a> **[6.3.21](#topic-6-3-21)** AI: planner agent makes cost 10x
+- [ ] <a id="topic-6-3-22"></a> **[6.3.22](#topic-6-3-22)** AI: hallucination in production
+- [ ] <a id="topic-6-3-23"></a> **[6.3.23](#topic-6-3-23)** AI: LLM latency spike
+- [ ] <a id="topic-6-3-24"></a> **[6.3.24](#topic-6-3-24)** AI: prompt-injection incident
+- [ ] <a id="topic-6-3-25"></a> **[6.3.25](#topic-6-3-25)** AI: eval regression after prompt/model change
+- [ ] <a id="topic-6-3-26"></a> **[6.3.26](#topic-6-3-26)** AI: 429 rate limits
+- [ ] <a id="topic-6-3-27"></a> **[6.3.27](#topic-6-3-27)** AI: context overflow
+- [ ] <a id="topic-6-3-28"></a> **[6.3.28](#topic-6-3-28)** AI: stale vector index
+- [ ] <a id="topic-6-3-29"></a> **[6.3.29](#topic-6-3-29)** AI: inconsistent answers to similar questions
+- [ ] <a id="topic-6-3-30"></a> **[6.3.30](#topic-6-3-30)** AI: tool-call/schema failures
+- [ ] <a id="topic-6-3-31"></a> **[6.3.31](#topic-6-3-31)** Your own: the 3-day rescue (9 root causes), N+1, 167-page memory failure, hallucinated variants
+
+<a id="topic-6-4"></a>
+
+### 6.4 RAG/agent debugging template
+
+- [ ] <a id="topic-6-4-1"></a> **[6.4.1](#topic-6-4-1)** Look at the retrieved chunks first; split retrieval vs generation
+- [ ] <a id="topic-6-4-2"></a> **[6.4.2](#topic-6-4-2)** Low context recall → retrieval (chunking, top-k, reranking, filters, stale index, multi-hop)
+- [ ] <a id="topic-6-4-3"></a> **[6.4.3](#topic-6-4-3)** Recall fine, faithfulness low → generation (context position, noise, conflicting chunks, weak grounding prompt, model priors)
+- [ ] <a id="topic-6-4-4"></a> **[6.4.4](#topic-6-4-4)** Both fine → check the reference answer or the judge; human review
+- [ ] <a id="topic-6-4-5"></a> **[6.4.5](#topic-6-4-5)** Add the failing case to a regression set
+
+<a id="topic-6-5"></a>
+
+### 6.5 Observability
+
+- [ ] <a id="topic-6-5-1"></a> **[6.5.1](#topic-6-5-1)** Logs, metrics, traces, and correlation
+- [ ] <a id="topic-6-5-2"></a> **[6.5.2](#topic-6-5-2)** Structured logging
+- [ ] <a id="topic-6-5-3"></a> **[6.5.3](#topic-6-5-3)** Histograms and percentiles
+- [ ] <a id="topic-6-5-4"></a> **[6.5.4](#topic-6-5-4)** Cardinality cost
+- [ ] <a id="topic-6-5-5"></a> **[6.5.5](#topic-6-5-5)** RED vs USE
+- [ ] <a id="topic-6-5-6"></a> **[6.5.6](#topic-6-5-6)** Golden signals
+- [ ] <a id="topic-6-5-7"></a> **[6.5.7](#topic-6-5-7)** Tracing and sampling
+- [ ] <a id="topic-6-5-8"></a> **[6.5.8](#topic-6-5-8)** OpenTelemetry
+- [ ] <a id="topic-6-5-9"></a> **[6.5.9](#topic-6-5-9)** SLI, SLO, and error budget
+- [ ] <a id="topic-6-5-10"></a> **[6.5.10](#topic-6-5-10)** Burn-rate alerts
+- [ ] <a id="topic-6-5-11"></a> **[6.5.11](#topic-6-5-11)** Runbooks
+- [ ] <a id="topic-6-5-12"></a> **[6.5.12](#topic-6-5-12)** Health checks
+- [ ] <a id="topic-6-5-13"></a> **[6.5.13](#topic-6-5-13)** Python stack: logging/structlog, Prometheus, OTel, Sentry, Grafana/Loki
+
+<a id="topic-6-6"></a>
+
+### 6.6 Evaluation fundamentals
+
+- [ ] <a id="topic-6-6-1"></a> **[6.6.1](#topic-6-6-1)** Offline vs online evaluation
+- [ ] <a id="topic-6-6-2"></a> **[6.6.2](#topic-6-6-2)** Retrieval metrics: context recall/precision and MRR
+- [ ] <a id="topic-6-6-3"></a> **[6.6.3](#topic-6-6-3)** Generation metrics: faithfulness, completeness, and relevance
+- [ ] <a id="topic-6-6-4"></a> **[6.6.4](#topic-6-6-4)** Agent metrics: task success, tool accuracy, and steps
+- [ ] <a id="topic-6-6-5"></a> **[6.6.5](#topic-6-6-5)** LLM-as-judge limits: calibrate against humans; one automated score can miss many failures
+- [ ] <a id="topic-6-6-6"></a> **[6.6.6](#topic-6-6-6)** Gating prompt and model changes
+- [ ] <a id="topic-6-6-7"></a> **[6.6.7](#topic-6-6-7)** Drift
+
+<a id="topic-6-7"></a>
+
+### 6.7 Backend and LLM cost optimization
+
+- [ ] <a id="topic-6-7-1"></a> **[6.7.1](#topic-6-7-1)** Backend cost: compute, DB, egress, log/metric volume
+- [ ] <a id="topic-6-7-2"></a> **[6.7.2](#topic-6-7-2)** Rightsizing and caching
+- [ ] <a id="topic-6-7-3"></a> **[6.7.3](#topic-6-7-3)** Measure input/output tokens per call and cost per workflow
+- [ ] <a id="topic-6-7-4"></a> **[6.7.4](#topic-6-7-4)** Prompt caching
+- [ ] <a id="topic-6-7-5"></a> **[6.7.5](#topic-6-7-5)** Model routing
+- [ ] <a id="topic-6-7-6"></a> **[6.7.6](#topic-6-7-6)** Context trimming and reranking
+- [ ] <a id="topic-6-7-7"></a> **[6.7.7](#topic-6-7-7)** Semantic caching
+- [ ] <a id="topic-6-7-8"></a> **[6.7.8](#topic-6-7-8)** Batch APIs
+- [ ] <a id="topic-6-7-9"></a> **[6.7.9](#topic-6-7-9)** Agent step and token caps
+- [ ] <a id="topic-6-7-10"></a> **[6.7.10](#topic-6-7-10)** Explain optimization trade-offs and check live pricing
+
+<a id="topic-6-8"></a>
+
+### 6.8 Observability and debugging drills
+
+- [ ] <a id="topic-6-8-1"></a> **[6.8.1](#topic-6-8-1)** Instrument one FastAPI or Django app
+- [ ] <a id="topic-6-8-2"></a> **[6.8.2](#topic-6-8-2)** Instrument one RAG or LangGraph app
+- [ ] <a id="topic-6-8-3"></a> **[6.8.3](#topic-6-8-3)** Break things on purpose in the exercise environment
+- [ ] <a id="topic-6-8-4"></a> **[6.8.4](#topic-6-8-4)** Create a public postmortems repository with 4 entries
+- [ ] <a id="topic-6-8-5"></a> **[6.8.5](#topic-6-8-5)** Practice a 90-second spoken script: debug a slow API
+- [ ] <a id="topic-6-8-6"></a> **[6.8.6](#topic-6-8-6)** Practice a 90-second spoken script: how would you monitor X
+- [ ] <a id="topic-6-8-7"></a> **[6.8.7](#topic-6-8-7)** Practice a 90-second spoken script: cut LLM cost
+- [ ] <a id="topic-6-8-8"></a> **[6.8.8](#topic-6-8-8)** Practice a 90-second spoken script: evaluate this RAG app
+
+<a id="topic-6-9"></a>
+
+### 6.9 Evaluation as experimentation
+
+- [ ] <a id="topic-6-9-1"></a> **[6.9.1](#topic-6-9-1)** Define user tasks and failure categories; construct representative, versioned datasets with answerable, unanswerable, conflicting, stale, adversarial, and permission-sensitive examples
+- [ ] <a id="topic-6-9-2"></a> **[6.9.2](#topic-6-9-2)** Separate development/tuning and held-out sets; prevent source/answer leakage; document annotation rules, disagreements, and dataset limitations
+- [ ] <a id="topic-6-9-3"></a> **[6.9.3](#topic-6-9-3)** Compare a baseline and one controlled change; inspect per-category errors, sample size, variability, and confidence intervals rather than only an aggregate score
+- [ ] <a id="topic-6-9-4"></a> **[6.9.4](#topic-6-9-4)** Calibrate automated judges against human labels; test judge bias and disagreement; define quality/security/cost/latency release gates and rollback conditions
+- [ ] <a id="topic-6-9-5"></a> **[6.9.5](#topic-6-9-5)** Evaluate retrieval, generation, tool selection, tool arguments, side effects, and whole-task success separately; connect production feedback to reviewed regression cases
+
+<a id="topic-6-10"></a>
+
+### 6.10 Operational drills
+
+- [ ] <a id="topic-6-10-1"></a> **[6.10.1](#topic-6-10-1)** Model-provider outage
+- [ ] <a id="topic-6-10-2"></a> **[6.10.2](#topic-6-10-2)** Partial stream failure
+- [ ] <a id="topic-6-10-3"></a> **[6.10.3](#topic-6-10-3)** Retry storm
+- [ ] <a id="topic-6-10-4"></a> **[6.10.4](#topic-6-10-4)** Growing queue age
+- [ ] <a id="topic-6-10-5"></a> **[6.10.5](#topic-6-10-5)** Permission/index mismatch
+- [ ] <a id="topic-6-10-6"></a> **[6.10.6](#topic-6-10-6)** Poisoned source content
+- [ ] <a id="topic-6-10-7"></a> **[6.10.7](#topic-6-10-7)** Mitigate within defined service budgets and verify recovery
+
+<a id="topic-6-11"></a>
+
+### 6.11 Cost accounting
+
+- [ ] <a id="topic-6-11-1"></a> **[6.11.1](#topic-6-11-1)** include ingestion/re-indexing, embeddings, rerankers, failed/retried calls, tools, storage and idle capacity
+- [ ] <a id="topic-6-11-2"></a> **[6.11.2](#topic-6-11-2)** report cost per successful task alongside quality and tail latency
+
+<a id="chapter-7"></a>
+
+## Chapter 7: Your Projects: Stories and Metrics
+
+Metadata: **P0**
+
+<a id="topic-7-1"></a>
+
+### 7.1 Metrics ledger
+
+- [ ] <a id="topic-7-1-1"></a> **[7.1.1](#topic-7-1-1)** Maintain one table: claim, exact number, how measured, baseline, your role, evidence, and answer if challenged
+- [ ] <a id="topic-7-1-2"></a> **[7.1.2](#topic-7-1-2)** List all 9 root causes from the rescue
+- [ ] <a id="topic-7-1-3"></a> **[7.1.3](#topic-7-1-3)** Defend the 11 s → 2.1 s improvement
+- [ ] <a id="topic-7-1-4"></a> **[7.1.4](#topic-7-1-4)** Defend 50+ migrations across 30+ tables
+- [ ] <a id="topic-7-1-5"></a> **[7.1.5](#topic-7-1-5)** Explain the 167-page vs approximately 50-page result
+- [ ] <a id="topic-7-1-6"></a> **[7.1.6](#topic-7-1-6)** Explain hallucinated variants and the schema plus allowlist fix
+- [ ] <a id="topic-7-1-7"></a> **[7.1.7](#topic-7-1-7)** Record which model and why: OpenAI vs local
+- [ ] <a id="topic-7-1-8"></a> **[7.1.8](#topic-7-1-8)** Record cost per prompt and per page
+- [ ] <a id="topic-7-1-9"></a> **[7.1.9](#topic-7-1-9)** Explain whether two models were used
+
+<a id="topic-7-2"></a>
+
+### 7.2 Project explanations
+
+- [ ] <a id="topic-7-2-1"></a> **[7.2.1](#topic-7-2-1)** Prepare Staffmind: 60-second, 3-minute, and deep-dive explanations
+- [ ] <a id="topic-7-2-2"></a> **[7.2.2](#topic-7-2-2)** Prepare Founder's Lab: 60-second, 3-minute, and deep-dive explanations
+- [ ] <a id="topic-7-2-3"></a> **[7.2.3](#topic-7-2-3)** Prepare StructureIQ: 60-second, 3-minute, and deep-dive explanations
+- [ ] <a id="topic-7-2-4"></a> **[7.2.4](#topic-7-2-4)** Prepare VoiceOpsAI: 60-second, 3-minute, and deep-dive explanations
+- [ ] <a id="topic-7-2-5"></a> **[7.2.5](#topic-7-2-5)** Prepare the rescue: 60-second, 3-minute, and deep-dive explanations
+- [ ] <a id="topic-7-2-6"></a> **[7.2.6](#topic-7-2-6)** Draw architecture from memory; explain decisions, rejected alternatives, and what you would change
+- [ ] <a id="topic-7-2-7"></a> **[7.2.7](#topic-7-2-7)** Confirm project names and resume inclusion, including StructureIQ vs StructuredIQ
+
+<a id="topic-7-3"></a>
+
+### 7.3 Behavioural bank
+
+- [ ] <a id="topic-7-3-1"></a> **[7.3.1](#topic-7-3-1)** introduce yourself
+- [ ] <a id="topic-7-3-2"></a> **[7.3.2](#topic-7-3-2)** service vs product company
+- [ ] <a id="topic-7-3-3"></a> **[7.3.3](#topic-7-3-3)** team structure
+- [ ] <a id="topic-7-3-4"></a> **[7.3.4](#topic-7-3-4)** why leaving
+- [ ] <a id="topic-7-3-5"></a> **[7.3.5](#topic-7-3-5)** why this company
+- [ ] <a id="topic-7-3-6"></a> **[7.3.6](#topic-7-3-6)** strengths/weaknesses
+- [ ] <a id="topic-7-3-7"></a> **[7.3.7](#topic-7-3-7)** conflict
+- [ ] <a id="topic-7-3-8"></a> **[7.3.8](#topic-7-3-8)** failure
+- [ ] <a id="topic-7-3-9"></a> **[7.3.9](#topic-7-3-9)** ownership
+- [ ] <a id="topic-7-3-10"></a> **[7.3.10](#topic-7-3-10)** deadline pressure
+
+<a id="topic-7-4"></a>
+
+### 7.4 Salary talking points
+
+- [ ] <a id="topic-7-4-1"></a> **[7.4.1](#topic-7-4-1)** Explain current CTC honestly
+- [ ] <a id="topic-7-4-2"></a> **[7.4.2](#topic-7-4-2)** Use forward-looking salary talking points
+
+<a id="topic-7-5"></a>
+
+### 7.5 Ownership evidence
+
+- [ ] <a id="topic-7-5-1"></a> **[7.5.1](#topic-7-5-1)** One design proposal
+- [ ] <a id="topic-7-5-2"></a> **[7.5.2](#topic-7-5-2)** One meaningful code-review example
+- [ ] <a id="topic-7-5-3"></a> **[7.5.3](#topic-7-5-3)** One compatibility or migration decision
+- [ ] <a id="topic-7-5-4"></a> **[7.5.4](#topic-7-5-4)** One incident and recovery account
+- [ ] <a id="topic-7-5-5"></a> **[7.5.5](#topic-7-5-5)** One example of simplifying scope while preserving requirements
+
+<a id="topic-7-6"></a>
+
+### 7.6 Keep evidence honest
+
+- [ ] <a id="topic-7-6-1"></a> **[7.6.1](#topic-7-6-1)** separate personal experiments from production work, team outcomes from your contribution, and estimates from measurements
+- [ ] <a id="topic-7-6-2"></a> **[7.6.2](#topic-7-6-2)** anonymize private systems and use synthetic data in public demonstrations
+
+<a id="chapter-8"></a>
+
+## Chapter 8: AI / LLM Engineering
+
+Metadata: baseline 2 · **P0/P1** · Tier A depth
 
 *GenAI is a core target discipline. Required depth includes implementation, measurement, failure investigation, and security; resume claims receive particular scrutiny.*
+*Evaluation, cost and debugging for AI live in [6](#chapter-6).*
 
-- 8.1 LLM basics: tokens, context window, temperature/top-p, embeddings, hallucination, structured output, function/tool calling, cost/latency
-- 8.2 RAG: ingestion and chunk strategies; mixed content (tables, images, audio) and keeping chunks semantically coherent; embeddings and cosine similarity; vector stores (pgvector vs Pinecone; "SQL vs NoSQL vector DB"); hybrid search; reranking; query rewriting; 10M+ document index architecture (partitioning, tiered/hierarchical indexes); RAG vs fine-tuning vs long context; when not to use RAG
-- 8.3 Agents and orchestration: workflow vs agent; ReAct/plan-and-execute/router; LangGraph (state, checkpointing, human-in-the-loop, streaming); tool design; guardrails; loop and budget limits; multi-provider/agent routing and fallback
-- 8.4 MCP (concept): what it is; MCP vs plain HTTP calls vs agent tools; how the agent picks a tool (from tool descriptions in context); security (tool poisoning as indirect prompt injection, allowlists, version pinning, isolating privileged tools from tools that read untrusted content)
-- 8.5 Memory in agents: short-term vs long-term types and where each is used (verify taxonomy at study time)
-- 8.6 Prompting and safety: prompting techniques; prompt injection and prevention; PII; output validation; consistent answers at scale (caching, determinism); regulated domains (e.g., healthcare) as concept; agent payments flow (concept)
-- 8.7 Real-time voice: STT → LLM → TTS latency budget, interruptions (your Staffmind/LiveKit work)
-- 8.8 Take-home readiness: small agent/RAG app in 1–2 days with tests, README, evals
-- 8.9 Model and mathematical foundations
-  - [ ] Vectors/tensors, dot products, norms, probability, conditional probability, entropy/cross-entropy, gradients, and basic statistical estimation; connect each to retrieval, model training, or evaluation
-  - [ ] Train/validation/test splits, leakage, overfitting, precision/recall, supervised learning, and optimization; implement a small baseline and interpret its failures
-  - [ ] Tokenization; transformer attention, positional information, prefill vs decode, KV cache; pretraining vs instruction tuning vs preference optimization; explain mechanisms and limitations
-  - [ ] Implement cosine similarity and a small attention example; use a tensor library to inspect shapes, gradients, and a simple training loop
-- 8.10 Retrieval and index internals
-  - [ ] Lexical retrieval/BM25 vs dense retrieval; hybrid fusion; bi-encoder vs cross-encoder; embedding normalization and similarity choice
-  - [ ] Exact vs approximate nearest-neighbor search; HNSW/IVF concepts; recall, memory, build/update cost, and metadata-filter interactions; benchmark against exact retrieval on a sample
-  - [ ] Stable document/chunk IDs, provenance and citations, incremental ingestion, deduplication, deletions, ACL changes, index freshness, and embedding-version migration with rollback
-  - [ ] Evaluate chunking, query rewriting, top-k, and reranking through controlled comparisons; use query categories and per-tenant permission tests
-- 8.11 Durable agent execution
-  - [ ] Typed/versioned state, checkpoint boundaries, deterministic application logic around nondeterministic model outputs, resumability, cancellation, and time/step/token budgets
-  - [ ] Tool contracts, argument validation, authorization in application code, idempotent side effects, compensation, and reconciliation after uncertain outcomes
-  - [ ] Approval binding to the exact proposed action; resume after interruption without silently changing the approved arguments; isolate parallel tool failures and control shared state
-  - [ ] Trace and replay execution with sensitive-data handling; define terminal success/failure states; compare the agent against a simpler fixed workflow
-- 8.12 Adaptation and inference
-  - [ ] Prompting vs retrieval vs supervised fine-tuning; dataset quality, task fit, evaluation, and maintenance cost; LoRA/QLoRA and quantization concepts
-  - [ ] Run a small fine-tuning experiment on a suitable accessible model; compare held-out task performance, failure cases, latency, and cost against the base-model baseline
-  - [ ] GPU/CPU memory budgets, weights vs KV-cache memory, precision, batching, throughput vs latency, and concurrency; profile a small local model when resources permit and document hardware limits
-  - [ ] Provider abstraction, request deadlines, rate limits, backoff, model/version changes, schema compatibility, and quality-aware fallback; verify assumptions for the chosen provider/runtime
-- 8.13 GenAI security and data lifecycle
-  - [ ] Treat retrieved documents and tool results as untrusted input; separate instructions from data and enforce permissions independently of model behavior
-  - [ ] Tenant isolation across retrieval, caches, checkpoints, memory, traces, and tools; cache keys must include relevant authorization and version scope
-  - [ ] Memory write policy, provenance, user correction/deletion, retention, and poisoning resistance; propagate revocations/deletions through derived data
-  - [ ] Test cross-tenant leakage, prompt injection, malicious tool responses, unsafe tool arguments, and sensitive-output/log leakage; document residual limitations
-- 8.14 Voice and multimodal depth for claimed work: streaming STT/LLM/TTS, endpointing, interruption/cancellation, partial transcripts, session recovery, and latency/error budgets; image/page preprocessing, structured extraction, provenance, and human review
-- 8.15 Required evidence: build the GenAI system in §17.2; defend model/retrieval/orchestration choices using versioned experiments, failure cases, and operational measurements
-- *Evaluation, cost and debugging for AI live in §6.*
+<a id="topic-8-1"></a>
+
+### 8.1 LLM fundamentals
+
+- [ ] <a id="topic-8-1-1"></a> **[8.1.1](#topic-8-1-1)** Tokens
+- [ ] <a id="topic-8-1-2"></a> **[8.1.2](#topic-8-1-2)** Context window
+- [ ] <a id="topic-8-1-3"></a> **[8.1.3](#topic-8-1-3)** Temperature and top-p
+- [ ] <a id="topic-8-1-4"></a> **[8.1.4](#topic-8-1-4)** Embeddings
+- [ ] <a id="topic-8-1-5"></a> **[8.1.5](#topic-8-1-5)** Hallucination
+- [ ] <a id="topic-8-1-6"></a> **[8.1.6](#topic-8-1-6)** Structured output
+- [ ] <a id="topic-8-1-7"></a> **[8.1.7](#topic-8-1-7)** Function and tool calling
+- [ ] <a id="topic-8-1-8"></a> **[8.1.8](#topic-8-1-8)** Cost and latency
+
+<a id="topic-8-2"></a>
+
+### 8.2 RAG architecture
+
+- [ ] <a id="topic-8-2-1"></a> **[8.2.1](#topic-8-2-1)** Ingestion and chunk strategies
+- [ ] <a id="topic-8-2-2"></a> **[8.2.2](#topic-8-2-2)** Semantically coherent chunks for mixed tables, images, and audio
+- [ ] <a id="topic-8-2-3"></a> **[8.2.3](#topic-8-2-3)** Embeddings and cosine similarity
+- [ ] <a id="topic-8-2-4"></a> **[8.2.4](#topic-8-2-4)** Vector stores: pgvector vs Pinecone and SQL vs NoSQL vector databases
+- [ ] <a id="topic-8-2-5"></a> **[8.2.5](#topic-8-2-5)** Hybrid search
+- [ ] <a id="topic-8-2-6"></a> **[8.2.6](#topic-8-2-6)** Reranking
+- [ ] <a id="topic-8-2-7"></a> **[8.2.7](#topic-8-2-7)** Query rewriting
+- [ ] <a id="topic-8-2-8"></a> **[8.2.8](#topic-8-2-8)** 10M+ document indexes: partitioning, tiered and hierarchical indexes
+- [ ] <a id="topic-8-2-9"></a> **[8.2.9](#topic-8-2-9)** RAG vs fine-tuning vs long context
+- [ ] <a id="topic-8-2-10"></a> **[8.2.10](#topic-8-2-10)** When not to use RAG
+
+<a id="topic-8-3"></a>
+
+### 8.3 Agents and orchestration
+
+- [ ] <a id="topic-8-3-1"></a> **[8.3.1](#topic-8-3-1)** Workflow vs agent
+- [ ] <a id="topic-8-3-2"></a> **[8.3.2](#topic-8-3-2)** ReAct
+- [ ] <a id="topic-8-3-3"></a> **[8.3.3](#topic-8-3-3)** Plan-and-execute
+- [ ] <a id="topic-8-3-4"></a> **[8.3.4](#topic-8-3-4)** Router architectures
+- [ ] <a id="topic-8-3-5"></a> **[8.3.5](#topic-8-3-5)** LangGraph state and checkpointing
+- [ ] <a id="topic-8-3-6"></a> **[8.3.6](#topic-8-3-6)** LangGraph human-in-the-loop and streaming
+- [ ] <a id="topic-8-3-7"></a> **[8.3.7](#topic-8-3-7)** Tool design
+- [ ] <a id="topic-8-3-8"></a> **[8.3.8](#topic-8-3-8)** Guardrails
+- [ ] <a id="topic-8-3-9"></a> **[8.3.9](#topic-8-3-9)** Loop and budget limits
+- [ ] <a id="topic-8-3-10"></a> **[8.3.10](#topic-8-3-10)** Multi-provider and agent routing
+- [ ] <a id="topic-8-3-11"></a> **[8.3.11](#topic-8-3-11)** Fallback
+
+<a id="topic-8-4"></a>
+
+### 8.4 Model Context Protocol (MCP)
+
+- [ ] <a id="topic-8-4-1"></a> **[8.4.1](#topic-8-4-1)** What MCP is (concept)
+- [ ] <a id="topic-8-4-2"></a> **[8.4.2](#topic-8-4-2)** MCP vs plain HTTP calls vs agent tools
+- [ ] <a id="topic-8-4-3"></a> **[8.4.3](#topic-8-4-3)** How an agent picks a tool from descriptions in context
+- [ ] <a id="topic-8-4-4"></a> **[8.4.4](#topic-8-4-4)** Tool poisoning as indirect prompt injection
+- [ ] <a id="topic-8-4-5"></a> **[8.4.5](#topic-8-4-5)** Tool allowlists and version pinning
+- [ ] <a id="topic-8-4-6"></a> **[8.4.6](#topic-8-4-6)** Isolate privileged tools from tools that read untrusted content
+
+<a id="topic-8-5"></a>
+
+### 8.5 Agent memory
+
+- [ ] <a id="topic-8-5-1"></a> **[8.5.1](#topic-8-5-1)** Short-term memory: types and uses
+- [ ] <a id="topic-8-5-2"></a> **[8.5.2](#topic-8-5-2)** Long-term memory: types and uses
+- [ ] <a id="topic-8-5-3"></a> **[8.5.3](#topic-8-5-3)** Verify the memory taxonomy at study time
+
+<a id="topic-8-6"></a>
+
+### 8.6 Prompting and safety
+
+- [ ] <a id="topic-8-6-1"></a> **[8.6.1](#topic-8-6-1)** Prompting techniques
+- [ ] <a id="topic-8-6-2"></a> **[8.6.2](#topic-8-6-2)** Prompt injection and prevention
+- [ ] <a id="topic-8-6-3"></a> **[8.6.3](#topic-8-6-3)** Personally identifiable information (PII)
+- [ ] <a id="topic-8-6-4"></a> **[8.6.4](#topic-8-6-4)** Output validation
+- [ ] <a id="topic-8-6-5"></a> **[8.6.5](#topic-8-6-5)** Consistent answers at scale: caching and determinism
+- [ ] <a id="topic-8-6-6"></a> **[8.6.6](#topic-8-6-6)** Regulated domains such as healthcare (concept)
+- [ ] <a id="topic-8-6-7"></a> **[8.6.7](#topic-8-6-7)** Agent payments flow (concept)
+
+<a id="topic-8-7"></a>
+
+### 8.7 Real-time voice
+
+- [ ] <a id="topic-8-7-1"></a> **[8.7.1](#topic-8-7-1)** STT → LLM → TTS latency budget
+- [ ] <a id="topic-8-7-2"></a> **[8.7.2](#topic-8-7-2)** Interruptions; relate these to your Staffmind/LiveKit work
+
+<a id="topic-8-8"></a>
+
+### 8.8 Take-home readiness
+
+- [ ] <a id="topic-8-8-1"></a> **[8.8.1](#topic-8-8-1)** Build a small agent or RAG app in 1–2 days
+- [ ] <a id="topic-8-8-2"></a> **[8.8.2](#topic-8-8-2)** Include tests, README, and evaluations
+
+<a id="topic-8-9"></a>
+
+### 8.9 Model and mathematical foundations
+
+- [ ] <a id="topic-8-9-1"></a> **[8.9.1](#topic-8-9-1)** Vectors, tensors, dot products, and norms
+- [ ] <a id="topic-8-9-2"></a> **[8.9.2](#topic-8-9-2)** Probability and conditional probability
+- [ ] <a id="topic-8-9-3"></a> **[8.9.3](#topic-8-9-3)** Entropy and cross-entropy
+- [ ] <a id="topic-8-9-4"></a> **[8.9.4](#topic-8-9-4)** Gradients and basic statistical estimation
+- [ ] <a id="topic-8-9-5"></a> **[8.9.5](#topic-8-9-5)** Connect the mathematics to retrieval, model training, and evaluation
+- [ ] <a id="topic-8-9-6"></a> **[8.9.6](#topic-8-9-6)** Train/validation/test splits and leakage
+- [ ] <a id="topic-8-9-7"></a> **[8.9.7](#topic-8-9-7)** Overfitting and precision/recall
+- [ ] <a id="topic-8-9-8"></a> **[8.9.8](#topic-8-9-8)** Supervised learning and optimization
+- [ ] <a id="topic-8-9-9"></a> **[8.9.9](#topic-8-9-9)** Implement a small baseline and interpret its failures
+- [ ] <a id="topic-8-9-10"></a> **[8.9.10](#topic-8-9-10)** Tokenization
+- [ ] <a id="topic-8-9-11"></a> **[8.9.11](#topic-8-9-11)** Transformer attention and positional information
+- [ ] <a id="topic-8-9-12"></a> **[8.9.12](#topic-8-9-12)** Prefill vs decode and KV cache
+- [ ] <a id="topic-8-9-13"></a> **[8.9.13](#topic-8-9-13)** Pretraining vs instruction tuning vs preference optimization: mechanisms and limitations
+- [ ] <a id="topic-8-9-14"></a> **[8.9.14](#topic-8-9-14)** Implement cosine similarity and a small attention example
+- [ ] <a id="topic-8-9-15"></a> **[8.9.15](#topic-8-9-15)** Inspect shapes, gradients, and a simple training loop with a tensor library
+
+<a id="topic-8-10"></a>
+
+### 8.10 Retrieval and index internals
+
+- [ ] <a id="topic-8-10-1"></a> **[8.10.1](#topic-8-10-1)** Lexical retrieval and BM25 vs dense retrieval
+- [ ] <a id="topic-8-10-2"></a> **[8.10.2](#topic-8-10-2)** Hybrid fusion
+- [ ] <a id="topic-8-10-3"></a> **[8.10.3](#topic-8-10-3)** Bi-encoder vs cross-encoder
+- [ ] <a id="topic-8-10-4"></a> **[8.10.4](#topic-8-10-4)** Embedding normalization and similarity choice
+- [ ] <a id="topic-8-10-5"></a> **[8.10.5](#topic-8-10-5)** Exact vs approximate nearest-neighbor search
+- [ ] <a id="topic-8-10-6"></a> **[8.10.6](#topic-8-10-6)** HNSW and IVF concepts
+- [ ] <a id="topic-8-10-7"></a> **[8.10.7](#topic-8-10-7)** Index recall, memory, build/update cost, and metadata-filter interactions
+- [ ] <a id="topic-8-10-8"></a> **[8.10.8](#topic-8-10-8)** Benchmark approximate retrieval against exact retrieval on a sample
+- [ ] <a id="topic-8-10-9"></a> **[8.10.9](#topic-8-10-9)** Stable document/chunk IDs, provenance, and citations
+- [ ] <a id="topic-8-10-10"></a> **[8.10.10](#topic-8-10-10)** Incremental ingestion and deduplication
+- [ ] <a id="topic-8-10-11"></a> **[8.10.11](#topic-8-10-11)** Deletions, ACL changes, and index freshness
+- [ ] <a id="topic-8-10-12"></a> **[8.10.12](#topic-8-10-12)** Embedding-version migration with rollback
+- [ ] <a id="topic-8-10-13"></a> **[8.10.13](#topic-8-10-13)** Compare chunking, query rewriting, top-k, and reranking using controlled experiments
+- [ ] <a id="topic-8-10-14"></a> **[8.10.14](#topic-8-10-14)** Evaluate by query category and test per-tenant permissions
+
+<a id="topic-8-11"></a>
+
+### 8.11 Durable agent execution
+
+- [ ] <a id="topic-8-11-1"></a> **[8.11.1](#topic-8-11-1)** Typed and versioned state
+- [ ] <a id="topic-8-11-2"></a> **[8.11.2](#topic-8-11-2)** Checkpoint boundaries
+- [ ] <a id="topic-8-11-3"></a> **[8.11.3](#topic-8-11-3)** Deterministic application logic around nondeterministic model outputs
+- [ ] <a id="topic-8-11-4"></a> **[8.11.4](#topic-8-11-4)** Resumability and cancellation
+- [ ] <a id="topic-8-11-5"></a> **[8.11.5](#topic-8-11-5)** Time, step, and token budgets
+- [ ] <a id="topic-8-11-6"></a> **[8.11.6](#topic-8-11-6)** Tool contracts and argument validation
+- [ ] <a id="topic-8-11-7"></a> **[8.11.7](#topic-8-11-7)** Authorization in application code
+- [ ] <a id="topic-8-11-8"></a> **[8.11.8](#topic-8-11-8)** Idempotent side effects
+- [ ] <a id="topic-8-11-9"></a> **[8.11.9](#topic-8-11-9)** Compensation and reconciliation after uncertain outcomes
+- [ ] <a id="topic-8-11-10"></a> **[8.11.10](#topic-8-11-10)** Bind approval to the exact proposed action
+- [ ] <a id="topic-8-11-11"></a> **[8.11.11](#topic-8-11-11)** Resume interruptions without silently changing approved arguments
+- [ ] <a id="topic-8-11-12"></a> **[8.11.12](#topic-8-11-12)** Isolate parallel tool failures and control shared state
+- [ ] <a id="topic-8-11-13"></a> **[8.11.13](#topic-8-11-13)** Trace and replay execution with sensitive-data handling
+- [ ] <a id="topic-8-11-14"></a> **[8.11.14](#topic-8-11-14)** Define terminal success and failure states
+- [ ] <a id="topic-8-11-15"></a> **[8.11.15](#topic-8-11-15)** Compare the agent with a simpler fixed workflow
+
+<a id="topic-8-12"></a>
+
+### 8.12 Adaptation and inference
+
+- [ ] <a id="topic-8-12-1"></a> **[8.12.1](#topic-8-12-1)** Prompting vs retrieval vs supervised fine-tuning
+- [ ] <a id="topic-8-12-2"></a> **[8.12.2](#topic-8-12-2)** Dataset quality, task fit, evaluation, and maintenance cost
+- [ ] <a id="topic-8-12-3"></a> **[8.12.3](#topic-8-12-3)** LoRA and QLoRA concepts
+- [ ] <a id="topic-8-12-4"></a> **[8.12.4](#topic-8-12-4)** Quantization concepts
+- [ ] <a id="topic-8-12-5"></a> **[8.12.5](#topic-8-12-5)** Run a small fine-tuning experiment on a suitable accessible model
+- [ ] <a id="topic-8-12-6"></a> **[8.12.6](#topic-8-12-6)** Compare held-out task performance, failures, latency, and cost against the base model
+- [ ] <a id="topic-8-12-7"></a> **[8.12.7](#topic-8-12-7)** GPU/CPU memory budgets: weights vs KV-cache memory
+- [ ] <a id="topic-8-12-8"></a> **[8.12.8](#topic-8-12-8)** Precision and batching
+- [ ] <a id="topic-8-12-9"></a> **[8.12.9](#topic-8-12-9)** Throughput vs latency and concurrency
+- [ ] <a id="topic-8-12-10"></a> **[8.12.10](#topic-8-12-10)** Profile a small local model when resources permit; document hardware limits
+- [ ] <a id="topic-8-12-11"></a> **[8.12.11](#topic-8-12-11)** Provider abstraction and request deadlines
+- [ ] <a id="topic-8-12-12"></a> **[8.12.12](#topic-8-12-12)** Rate limits and backoff
+- [ ] <a id="topic-8-12-13"></a> **[8.12.13](#topic-8-12-13)** Model/version changes and schema compatibility
+- [ ] <a id="topic-8-12-14"></a> **[8.12.14](#topic-8-12-14)** Quality-aware fallback
+- [ ] <a id="topic-8-12-15"></a> **[8.12.15](#topic-8-12-15)** Verify assumptions for the chosen provider and runtime
+
+<a id="topic-8-13"></a>
+
+### 8.13 GenAI security and data lifecycle
+
+- [ ] <a id="topic-8-13-1"></a> **[8.13.1](#topic-8-13-1)** Treat retrieved documents and tool results as untrusted input
+- [ ] <a id="topic-8-13-2"></a> **[8.13.2](#topic-8-13-2)** Separate instructions from data and enforce permissions independently of model behavior
+- [ ] <a id="topic-8-13-3"></a> **[8.13.3](#topic-8-13-3)** Tenant isolation across retrieval, caches, checkpoints, memory, traces, and tools
+- [ ] <a id="topic-8-13-4"></a> **[8.13.4](#topic-8-13-4)** Cache keys include relevant authorization and version scope
+- [ ] <a id="topic-8-13-5"></a> **[8.13.5](#topic-8-13-5)** Memory write policy and provenance
+- [ ] <a id="topic-8-13-6"></a> **[8.13.6](#topic-8-13-6)** User correction/deletion and retention
+- [ ] <a id="topic-8-13-7"></a> **[8.13.7](#topic-8-13-7)** Memory poisoning resistance
+- [ ] <a id="topic-8-13-8"></a> **[8.13.8](#topic-8-13-8)** Propagate revocations and deletions through derived data
+- [ ] <a id="topic-8-13-9"></a> **[8.13.9](#topic-8-13-9)** Test cross-tenant leakage
+- [ ] <a id="topic-8-13-10"></a> **[8.13.10](#topic-8-13-10)** Test prompt injection and malicious tool responses
+- [ ] <a id="topic-8-13-11"></a> **[8.13.11](#topic-8-13-11)** Test unsafe tool arguments
+- [ ] <a id="topic-8-13-12"></a> **[8.13.12](#topic-8-13-12)** Test sensitive-output and log leakage
+- [ ] <a id="topic-8-13-13"></a> **[8.13.13](#topic-8-13-13)** Document residual limitations
+
+<a id="topic-8-14"></a>
+
+### 8.14 Voice and multimodal depth for claimed work
+
+- [ ] <a id="topic-8-14-1"></a> **[8.14.1](#topic-8-14-1)** Streaming STT, LLM, and TTS
+- [ ] <a id="topic-8-14-2"></a> **[8.14.2](#topic-8-14-2)** Endpointing
+- [ ] <a id="topic-8-14-3"></a> **[8.14.3](#topic-8-14-3)** Interruption and cancellation
+- [ ] <a id="topic-8-14-4"></a> **[8.14.4](#topic-8-14-4)** Partial transcripts
+- [ ] <a id="topic-8-14-5"></a> **[8.14.5](#topic-8-14-5)** Session recovery
+- [ ] <a id="topic-8-14-6"></a> **[8.14.6](#topic-8-14-6)** Latency and error budgets
+- [ ] <a id="topic-8-14-7"></a> **[8.14.7](#topic-8-14-7)** Image/page preprocessing
+- [ ] <a id="topic-8-14-8"></a> **[8.14.8](#topic-8-14-8)** Structured extraction and provenance
+- [ ] <a id="topic-8-14-9"></a> **[8.14.9](#topic-8-14-9)** Human review
+
+<a id="topic-8-15"></a>
+
+### 8.15 Required evidence
+
+- [ ] <a id="topic-8-15-1"></a> **[8.15.1](#topic-8-15-1)** build the GenAI system in [17.2](#topic-17-2)
+- [ ] <a id="topic-8-15-2"></a> **[8.15.2](#topic-8-15-2)** defend model/retrieval/orchestration choices using versioned experiments, failure cases, and operational measurements
 
 ---
 
-# SUPPORTING DOMAINS (depth stated per section)
+**SUPPORTING DOMAINS (depth stated per section)**
 
-## 9. Data Engineering (breadth) · **P2** (many "Python Developer" postings are pipeline-flavoured)
+<a id="chapter-9"></a>
 
-- [ ] Lifecycle; OLTP vs OLAP; batch vs streaming; ETL vs ELT; lake/warehouse/lakehouse; medallion
-- [ ] Modelling: star/snowflake, facts/dimensions, grain, SCD types
-- [ ] Python for data: pandas, generators, file formats (CSV/JSON vs Parquet/Avro), validation (Pydantic, pandera concept)
-- [ ] Spark concepts: driver/executor, lazy evaluation, shuffle, partitioning, broadcast joins, skew, small files
-- [ ] Airflow: DAGs, idempotent tasks, retries, backfills; dbt (concept)
-- [ ] Reliability: late-arriving data, exactly-once vs at-least-once, schema evolution, data-quality checks, CDC (concept)
-- [ ] Kafka basics; cloud data stack equivalents (AWS/Azure/GCP)
-- [ ] Optional small evidence project: source → Parquet → transform → warehouse with Airflow, tests, README
+## Chapter 9: Data Engineering (breadth)
 
-## 10. Document AI / OCR · **P1/P2** (depth for StructureIQ claims; breadth for unfamiliar engines)
+Metadata: **P2** (many "Python Developer" postings are pipeline-flavoured)
 
-- [ ] Three approaches: classical OCR + rules; OCR + layout + LLM structuring; vision-language model direct
-- [ ] Preprocessing (deskew, denoise, DPI); engines (Tesseract, PaddleOCR, cloud services); tables and key-field extraction
-- [ ] Metrics: CER/WER, layout IoU, table TEDS; why generative parsers break classic metrics
-- [ ] Confidence scoring and human review; cost per page; engine choice by budget/accuracy/latency; large-document handling (lazy loading, queues)
+<a id="topic-9-1"></a>
 
-## 11. Cloud and DevOps · **P1/P2** (Tier A delivery depth in one stack; breadth across alternatives)
+### 9.1 Data lifecycle and architectures
 
-- [ ] Docker (images, layers, compose, multi-stage); why containers
-- [ ] AWS essentials (EC2, S3, RDS, IAM, CloudWatch); Azure equivalents (blob storage, container services: verify service names at study time)
-- [ ] Nginx/reverse proxy, TLS; Gunicorn/uvicorn; CI/CD basics; Linux and Git fluency
-- [ ] Monitoring stack: Prometheus, Grafana, Loki; where logs are stored
-- [ ] Reproducible CI: lint/type checks, meaningful tests, migration checks, dependency/image scanning, artifact versioning, and promotion between environments
-- [ ] Configuration/secrets lifecycle, least-privilege service identities, networking boundaries, deployment permissions, and infrastructure-as-code fundamentals
-- [ ] Rolling/canary or blue-green deployment, feature flags, backward compatibility across mixed versions, readiness vs liveness, graceful shutdown and queue draining; rehearse rollback and roll-forward
-- [ ] Backup retention and restore; recovery point/time objectives (RPO/RTO); restore into a clean environment and verify application-level consistency
-- [ ] Container resource requests/limits, cgroups, OOM behavior, persistent storage, and autoscaling signals; Kubernetes deployment/service/probe/rollout fundamentals, with hands-on depth when the target environment requires it
-- [ ] Deliver the §17 systems on one coherent stack; document service boundaries, deployment, runbooks, recovery, and measured cost. Paid infrastructure is optional; a reproducible local environment can demonstrate failure/recovery behavior
+- [ ] <a id="topic-9-1-1"></a> **[9.1.1](#topic-9-1-1)** Data lifecycle
+- [ ] <a id="topic-9-1-2"></a> **[9.1.2](#topic-9-1-2)** OLTP vs OLAP
+- [ ] <a id="topic-9-1-3"></a> **[9.1.3](#topic-9-1-3)** Batch vs streaming
+- [ ] <a id="topic-9-1-4"></a> **[9.1.4](#topic-9-1-4)** ETL vs ELT
+- [ ] <a id="topic-9-1-5"></a> **[9.1.5](#topic-9-1-5)** Lake, warehouse, and lakehouse
+- [ ] <a id="topic-9-1-6"></a> **[9.1.6](#topic-9-1-6)** Medallion architecture
 
-## 12. Frontend (lite) · **P2** (React and Next.js are on your resume)
+<a id="topic-9-2"></a>
 
-- [ ] JavaScript: var/let/const, closures, callbacks, promises, async/await, event loop
-- [ ] React: state vs props, hooks, `useState`, `useEffect`, `useMemo`/`useCallback`, fetching data from a server
-- [ ] Next.js rendering basics; calling backend APIs; Tailwind (basic)
+### 9.2 Analytical data modelling
+
+- [ ] <a id="topic-9-2-1"></a> **[9.2.1](#topic-9-2-1)** Star vs snowflake schemas
+- [ ] <a id="topic-9-2-2"></a> **[9.2.2](#topic-9-2-2)** Facts, dimensions, and grain
+- [ ] <a id="topic-9-2-3"></a> **[9.2.3](#topic-9-2-3)** Slowly changing dimensions (SCD types)
+
+<a id="topic-9-3"></a>
+
+### 9.3 Python and data formats
+
+- [ ] <a id="topic-9-3-1"></a> **[9.3.1](#topic-9-3-1)** pandas
+- [ ] <a id="topic-9-3-2"></a> **[9.3.2](#topic-9-3-2)** Generators
+- [ ] <a id="topic-9-3-3"></a> **[9.3.3](#topic-9-3-3)** CSV and JSON vs Parquet and Avro
+- [ ] <a id="topic-9-3-4"></a> **[9.3.4](#topic-9-3-4)** Validation with Pydantic and pandera (concept)
+
+<a id="topic-9-4"></a>
+
+### 9.4 Spark concepts
+
+- [ ] <a id="topic-9-4-1"></a> **[9.4.1](#topic-9-4-1)** Driver and executor
+- [ ] <a id="topic-9-4-2"></a> **[9.4.2](#topic-9-4-2)** Lazy evaluation
+- [ ] <a id="topic-9-4-3"></a> **[9.4.3](#topic-9-4-3)** Shuffle
+- [ ] <a id="topic-9-4-4"></a> **[9.4.4](#topic-9-4-4)** Partitioning
+- [ ] <a id="topic-9-4-5"></a> **[9.4.5](#topic-9-4-5)** Broadcast joins
+- [ ] <a id="topic-9-4-6"></a> **[9.4.6](#topic-9-4-6)** Skew
+- [ ] <a id="topic-9-4-7"></a> **[9.4.7](#topic-9-4-7)** Small files
+
+<a id="topic-9-5"></a>
+
+### 9.5 Pipeline orchestration
+
+- [ ] <a id="topic-9-5-1"></a> **[9.5.1](#topic-9-5-1)** Airflow DAGs
+- [ ] <a id="topic-9-5-2"></a> **[9.5.2](#topic-9-5-2)** Idempotent tasks and retries
+- [ ] <a id="topic-9-5-3"></a> **[9.5.3](#topic-9-5-3)** Backfills
+- [ ] <a id="topic-9-5-4"></a> **[9.5.4](#topic-9-5-4)** dbt (concept)
+
+<a id="topic-9-6"></a>
+
+### 9.6 Data-pipeline reliability
+
+- [ ] <a id="topic-9-6-1"></a> **[9.6.1](#topic-9-6-1)** Late-arriving data
+- [ ] <a id="topic-9-6-2"></a> **[9.6.2](#topic-9-6-2)** Exactly-once vs at-least-once processing
+- [ ] <a id="topic-9-6-3"></a> **[9.6.3](#topic-9-6-3)** Schema evolution
+- [ ] <a id="topic-9-6-4"></a> **[9.6.4](#topic-9-6-4)** Data-quality checks
+- [ ] <a id="topic-9-6-5"></a> **[9.6.5](#topic-9-6-5)** Change data capture (CDC concept)
+
+<a id="topic-9-7"></a>
+
+### 9.7 Streaming and cloud ecosystems
+
+- [ ] <a id="topic-9-7-1"></a> **[9.7.1](#topic-9-7-1)** Kafka basics
+- [ ] <a id="topic-9-7-2"></a> **[9.7.2](#topic-9-7-2)** Cloud data stack equivalents across AWS, Azure, and GCP
+
+<a id="topic-9-8"></a>
+
+### 9.8 Optional data-engineering evidence project
+
+- [ ] <a id="topic-9-8-1"></a> **[9.8.1](#topic-9-8-1)** Build source → Parquet → transform → warehouse with Airflow
+- [ ] <a id="topic-9-8-2"></a> **[9.8.2](#topic-9-8-2)** Include tests and a README
+
+<a id="chapter-10"></a>
+
+## Chapter 10: Document AI / OCR
+
+Metadata: **P1/P2** (depth for StructureIQ claims; breadth for unfamiliar engines)
+
+<a id="topic-10-1"></a>
+
+### 10.1 Document-processing approaches
+
+- [ ] <a id="topic-10-1-1"></a> **[10.1.1](#topic-10-1-1)** Classical OCR plus rules
+- [ ] <a id="topic-10-1-2"></a> **[10.1.2](#topic-10-1-2)** OCR plus layout plus LLM structuring
+- [ ] <a id="topic-10-1-3"></a> **[10.1.3](#topic-10-1-3)** Direct vision-language model processing
+
+<a id="topic-10-2"></a>
+
+### 10.2 Preprocessing, engines and extraction
+
+- [ ] <a id="topic-10-2-1"></a> **[10.2.1](#topic-10-2-1)** Deskew, denoise, and DPI
+- [ ] <a id="topic-10-2-2"></a> **[10.2.2](#topic-10-2-2)** Tesseract
+- [ ] <a id="topic-10-2-3"></a> **[10.2.3](#topic-10-2-3)** PaddleOCR
+- [ ] <a id="topic-10-2-4"></a> **[10.2.4](#topic-10-2-4)** Cloud OCR services
+- [ ] <a id="topic-10-2-5"></a> **[10.2.5](#topic-10-2-5)** Table and key-field extraction
+
+<a id="topic-10-3"></a>
+
+### 10.3 Document AI metrics
+
+- [ ] <a id="topic-10-3-1"></a> **[10.3.1](#topic-10-3-1)** Character error rate (CER) and word error rate (WER)
+- [ ] <a id="topic-10-3-2"></a> **[10.3.2](#topic-10-3-2)** Layout intersection over union (IoU)
+- [ ] <a id="topic-10-3-3"></a> **[10.3.3](#topic-10-3-3)** Table TEDS
+- [ ] <a id="topic-10-3-4"></a> **[10.3.4](#topic-10-3-4)** Why generative parsers break classic metrics
+
+<a id="topic-10-4"></a>
+
+### 10.4 Document AI production decisions
+
+- [ ] <a id="topic-10-4-1"></a> **[10.4.1](#topic-10-4-1)** Confidence scoring and human review
+- [ ] <a id="topic-10-4-2"></a> **[10.4.2](#topic-10-4-2)** Cost per page
+- [ ] <a id="topic-10-4-3"></a> **[10.4.3](#topic-10-4-3)** Engine choice by budget, accuracy, and latency
+- [ ] <a id="topic-10-4-4"></a> **[10.4.4](#topic-10-4-4)** Large-document handling with lazy loading and queues
+
+<a id="chapter-11"></a>
+
+## Chapter 11: Cloud and DevOps
+
+Metadata: **P1/P2** (Tier A delivery depth in one stack; breadth across alternatives)
+
+<a id="topic-11-1"></a>
+
+### 11.1 Containers
+
+- [ ] <a id="topic-11-1-1"></a> **[11.1.1](#topic-11-1-1)** Why containers
+- [ ] <a id="topic-11-1-2"></a> **[11.1.2](#topic-11-1-2)** Docker images and layers
+- [ ] <a id="topic-11-1-3"></a> **[11.1.3](#topic-11-1-3)** Docker Compose
+- [ ] <a id="topic-11-1-4"></a> **[11.1.4](#topic-11-1-4)** Multi-stage builds
+
+<a id="topic-11-2"></a>
+
+### 11.2 Cloud essentials
+
+- [ ] <a id="topic-11-2-1"></a> **[11.2.1](#topic-11-2-1)** AWS EC2
+- [ ] <a id="topic-11-2-2"></a> **[11.2.2](#topic-11-2-2)** AWS S3
+- [ ] <a id="topic-11-2-3"></a> **[11.2.3](#topic-11-2-3)** AWS RDS
+- [ ] <a id="topic-11-2-4"></a> **[11.2.4](#topic-11-2-4)** AWS IAM
+- [ ] <a id="topic-11-2-5"></a> **[11.2.5](#topic-11-2-5)** AWS CloudWatch
+- [ ] <a id="topic-11-2-6"></a> **[11.2.6](#topic-11-2-6)** Azure equivalents: blob storage and container services; verify service names at study time
+
+<a id="topic-11-3"></a>
+
+### 11.3 Application hosting and engineering tools
+
+- [ ] <a id="topic-11-3-1"></a> **[11.3.1](#topic-11-3-1)** Nginx and reverse proxies
+- [ ] <a id="topic-11-3-2"></a> **[11.3.2](#topic-11-3-2)** TLS
+- [ ] <a id="topic-11-3-3"></a> **[11.3.3](#topic-11-3-3)** Gunicorn and uvicorn
+- [ ] <a id="topic-11-3-4"></a> **[11.3.4](#topic-11-3-4)** CI/CD basics
+- [ ] <a id="topic-11-3-5"></a> **[11.3.5](#topic-11-3-5)** Linux and Git fluency
+
+<a id="topic-11-4"></a>
+
+### 11.4 Monitoring stack
+
+- [ ] <a id="topic-11-4-1"></a> **[11.4.1](#topic-11-4-1)** Prometheus
+- [ ] <a id="topic-11-4-2"></a> **[11.4.2](#topic-11-4-2)** Grafana
+- [ ] <a id="topic-11-4-3"></a> **[11.4.3](#topic-11-4-3)** Loki
+- [ ] <a id="topic-11-4-4"></a> **[11.4.4](#topic-11-4-4)** Where logs are stored
+
+<a id="topic-11-5"></a>
+
+### 11.5 Reproducible continuous integration
+
+- [ ] <a id="topic-11-5-1"></a> **[11.5.1](#topic-11-5-1)** Lint and type checks
+- [ ] <a id="topic-11-5-2"></a> **[11.5.2](#topic-11-5-2)** Meaningful tests and migration checks
+- [ ] <a id="topic-11-5-3"></a> **[11.5.3](#topic-11-5-3)** Dependency and image scanning
+- [ ] <a id="topic-11-5-4"></a> **[11.5.4](#topic-11-5-4)** Artifact versioning
+- [ ] <a id="topic-11-5-5"></a> **[11.5.5](#topic-11-5-5)** Promotion between environments
+
+<a id="topic-11-6"></a>
+
+### 11.6 Infrastructure and secrets
+
+- [ ] <a id="topic-11-6-1"></a> **[11.6.1](#topic-11-6-1)** Configuration and secrets lifecycle
+- [ ] <a id="topic-11-6-2"></a> **[11.6.2](#topic-11-6-2)** Least-privilege service identities
+- [ ] <a id="topic-11-6-3"></a> **[11.6.3](#topic-11-6-3)** Networking boundaries
+- [ ] <a id="topic-11-6-4"></a> **[11.6.4](#topic-11-6-4)** Deployment permissions
+- [ ] <a id="topic-11-6-5"></a> **[11.6.5](#topic-11-6-5)** Infrastructure-as-code fundamentals
+
+<a id="topic-11-7"></a>
+
+### 11.7 Safe deployment and recovery
+
+- [ ] <a id="topic-11-7-1"></a> **[11.7.1](#topic-11-7-1)** Rolling/canary vs blue-green deployment
+- [ ] <a id="topic-11-7-2"></a> **[11.7.2](#topic-11-7-2)** Feature flags
+- [ ] <a id="topic-11-7-3"></a> **[11.7.3](#topic-11-7-3)** Backward compatibility across mixed versions
+- [ ] <a id="topic-11-7-4"></a> **[11.7.4](#topic-11-7-4)** Readiness vs liveness
+- [ ] <a id="topic-11-7-5"></a> **[11.7.5](#topic-11-7-5)** Graceful shutdown and queue draining
+- [ ] <a id="topic-11-7-6"></a> **[11.7.6](#topic-11-7-6)** Rehearse rollback and roll-forward
+
+<a id="topic-11-8"></a>
+
+### 11.8 Backups and restore
+
+- [ ] <a id="topic-11-8-1"></a> **[11.8.1](#topic-11-8-1)** Backup retention and restore
+- [ ] <a id="topic-11-8-2"></a> **[11.8.2](#topic-11-8-2)** Recovery point objective (RPO)
+- [ ] <a id="topic-11-8-3"></a> **[11.8.3](#topic-11-8-3)** Recovery time objective (RTO)
+- [ ] <a id="topic-11-8-4"></a> **[11.8.4](#topic-11-8-4)** Restore into a clean environment
+- [ ] <a id="topic-11-8-5"></a> **[11.8.5](#topic-11-8-5)** Verify application-level consistency
+
+<a id="topic-11-9"></a>
+
+### 11.9 Container resources and orchestration
+
+- [ ] <a id="topic-11-9-1"></a> **[11.9.1](#topic-11-9-1)** Container resource requests and limits
+- [ ] <a id="topic-11-9-2"></a> **[11.9.2](#topic-11-9-2)** cgroups and OOM behavior
+- [ ] <a id="topic-11-9-3"></a> **[11.9.3](#topic-11-9-3)** Persistent storage
+- [ ] <a id="topic-11-9-4"></a> **[11.9.4](#topic-11-9-4)** Autoscaling signals
+- [ ] <a id="topic-11-9-5"></a> **[11.9.5](#topic-11-9-5)** Kubernetes deployments, services, probes, and rollouts
+- [ ] <a id="topic-11-9-6"></a> **[11.9.6](#topic-11-9-6)** Hands-on Kubernetes depth when the target environment requires it
+
+<a id="topic-11-10"></a>
+
+### 11.10 Deployment evidence
+
+- [ ] <a id="topic-11-10-1"></a> **[11.10.1](#topic-11-10-1)** Deliver the [17](#chapter-17) systems on one coherent stack
+- [ ] <a id="topic-11-10-2"></a> **[11.10.2](#topic-11-10-2)** Document service boundaries, deployment, runbooks, recovery, and measured cost
+- [ ] <a id="topic-11-10-3"></a> **[11.10.3](#topic-11-10-3)** Paid infrastructure is optional; a reproducible local environment can demonstrate failure and recovery
+
+<a id="chapter-12"></a>
+
+## Chapter 12: Frontend (lite)
+
+Metadata: **P2** (React and Next.js are on your resume)
+
+<a id="topic-12-1"></a>
+
+### 12.1 JavaScript fundamentals
+
+- [ ] <a id="topic-12-1-1"></a> **[12.1.1](#topic-12-1-1)** var, let, and const
+- [ ] <a id="topic-12-1-2"></a> **[12.1.2](#topic-12-1-2)** Closures
+- [ ] <a id="topic-12-1-3"></a> **[12.1.3](#topic-12-1-3)** Callbacks
+- [ ] <a id="topic-12-1-4"></a> **[12.1.4](#topic-12-1-4)** Promises
+- [ ] <a id="topic-12-1-5"></a> **[12.1.5](#topic-12-1-5)** async/await
+- [ ] <a id="topic-12-1-6"></a> **[12.1.6](#topic-12-1-6)** JavaScript event loop
+
+<a id="topic-12-2"></a>
+
+### 12.2 React fundamentals
+
+- [ ] <a id="topic-12-2-1"></a> **[12.2.1](#topic-12-2-1)** State vs props
+- [ ] <a id="topic-12-2-2"></a> **[12.2.2](#topic-12-2-2)** Hooks
+- [ ] <a id="topic-12-2-3"></a> **[12.2.3](#topic-12-2-3)** useState
+- [ ] <a id="topic-12-2-4"></a> **[12.2.4](#topic-12-2-4)** useEffect
+- [ ] <a id="topic-12-2-5"></a> **[12.2.5](#topic-12-2-5)** useMemo and useCallback
+- [ ] <a id="topic-12-2-6"></a> **[12.2.6](#topic-12-2-6)** Fetching data from a server
+
+<a id="topic-12-3"></a>
+
+### 12.3 Next.js and frontend integration
+
+- [ ] <a id="topic-12-3-1"></a> **[12.3.1](#topic-12-3-1)** Next.js rendering basics
+- [ ] <a id="topic-12-3-2"></a> **[12.3.2](#topic-12-3-2)** Calling backend APIs
+- [ ] <a id="topic-12-3-3"></a> **[12.3.3](#topic-12-3-3)** Basic Tailwind
 
 ---
 
-# ENGINEERING FOUNDATIONS AND OWNERSHIP — TIER A DEPTH
+**ENGINEERING FOUNDATIONS AND OWNERSHIP — TIER A DEPTH**
 
-## 13. Operating Systems, Linux and Networking · **P1**
+<a id="chapter-13"></a>
 
-- 13.1 Processes and concurrency: process/thread lifecycle, scheduling, context switches, race conditions, mutexes/semaphores, deadlock conditions, and inter-process communication
-- 13.2 Memory and I/O: stack/heap, virtual memory, paging, RSS vs allocated memory, OOM, file descriptors, sockets, buffered I/O, blocking/nonblocking I/O, and readiness multiplexing
-- 13.3 Linux operation: permissions, signals, process termination, resource limits, disk/inode exhaustion, and container namespaces/cgroups; use `ps`, `top`, `free`, `df`, `du`, `lsof`, and `ss` as hypotheses require
-- 13.4 Networking depth: DNS caching/TTL, TCP establishment/retransmission/flow control, connection reuse, TLS handshake/certificates, proxies, HTTP multiplexing, and layered timeouts; distinguish connection, read, and total-request deadlines
-- 13.5 Drills: investigate a refused connection, DNS failure, exhausted descriptor limit, slow downstream, OOM kill, and shutdown during a request; use `curl`, process/socket inspection, logs and traces to narrow the cause
+## Chapter 13: Operating Systems, Linux and Networking
 
-## 14. Testing and Correctness Engineering · **P1**
+Metadata: **P1**
 
-- 14.1 Test design: choose unit, integration, API, contract, end-to-end, and load tests by the risk being checked; define observable behavior and avoid tests that only mirror implementation
-- 14.2 Real dependencies: database-backed tests with migrations/constraints/transactions, queue-worker integration, authorization matrices, deterministic setup/cleanup, and isolated parallel execution
-- 14.3 Failure/concurrency tests: duplicate requests, competing writes, delayed/out-of-order events, crash boundaries, cancellation, partial failure, dependency outages, and replay
-- 14.4 Mocking boundaries: distinguish stubs/mocks/fakes; use real dependencies where semantics matter; detect flaky timing assumptions and test cleanup/resource leaks
-- 14.5 Property-based/state-machine testing: express invariants such as no negative inventory, no duplicate charge, and balanced ledger entries; generate operation sequences and explain counterexamples
-- 14.6 GenAI test layers: deterministic orchestration/authorization/schema checks, provider contract tests, dataset-based quality evaluation, and adversarial tests; track stochastic variability separately from application correctness
-- 14.7 Drills: prove concurrent retries create one logical order; expose a tenant-authorization bug; verify a worker crash does not lose accepted work or silently duplicate an external action; state unresolved external guarantees explicitly
+<a id="topic-13-1"></a>
 
-## 15. Performance and Capacity Engineering · **P1**
+### 13.1 Processes and concurrency
 
-- 15.1 Measurement: define workload, payload distribution, concurrency, arrival rate, warm/cold state, environment, and service objective before benchmarking; distinguish throughput, response time, and queue wait
-- 15.2 Profiling: CPU vs wall-clock time, allocation/memory growth, event-loop blocking, database plans, connection pools, downstream spans, and serialization overhead; profile before optimizing
-- 15.3 Load behavior: Little's law under its assumptions, utilization and queueing, saturation, bottleneck migration, retry amplification, coordinated omission, and overload protection
-- 15.4 Capacity controls: bounded queues/concurrency, backpressure, admission control, per-tenant fairness/quotas, load shedding, and autoscaling limits; show behavior when dependencies cannot keep up
-- 15.5 GenAI performance: time to first token, inter-token latency, total task latency, retrieval/reranker/tool time, token throughput, concurrent sessions, and cancellation waste; evaluate quality and cost with performance
-- 15.6 Drill: publish a reproducible baseline, locate one bottleneck, make one justified change, and compare throughput, p95/p99, error rate, resource use, quality, and cost; identify the next saturation point
+- [ ] <a id="topic-13-1-1"></a> **[13.1.1](#topic-13-1-1)** Process and thread lifecycle
+- [ ] <a id="topic-13-1-2"></a> **[13.1.2](#topic-13-1-2)** Scheduling and context switches
+- [ ] <a id="topic-13-1-3"></a> **[13.1.3](#topic-13-1-3)** Race conditions
+- [ ] <a id="topic-13-1-4"></a> **[13.1.4](#topic-13-1-4)** Mutexes and semaphores
+- [ ] <a id="topic-13-1-5"></a> **[13.1.5](#topic-13-1-5)** Deadlock conditions
+- [ ] <a id="topic-13-1-6"></a> **[13.1.6](#topic-13-1-6)** Inter-process communication
 
-## 16. Engineering Ownership, Codebases and Communication · **P0/P1**
+<a id="topic-13-2"></a>
 
-- 16.1 Unfamiliar codebase: set up an existing project, trace a request/job through its layers, inspect history and tests, reproduce a bug, and make a narrow compatibility-preserving fix
-- 16.2 Maintainable design: cohesive modules, domain boundaries, dependency direction, explicit interfaces, error handling, and incremental refactoring; distinguish useful abstraction from speculative generality
-- 16.3 Design proposals: clarify the user problem, requirements/invariants, assumptions, options, decision, rollout/migration, observability, cost, risks, and unresolved questions; explain why a simpler option is sufficient or insufficient
-- 16.4 Collaboration: readable PRs, substantive code review, API/schema contracts, version compatibility, Git conflicts/reverts/bisect, dependency upgrades, and communicating blockers early
-- 16.5 Speaking and interview reasoning: concise headline → reasoning/evidence → trade-off; ask clarifying questions, think aloud, recover from a blank, and distinguish what you know from what you would investigate; use recorded explanations and realistic mocks to identify conditions affecting fluency
-- 16.6 Ownership under ambiguity: decompose a feature, identify risky assumptions/dependencies, estimate with uncertainty, negotiate scope, and communicate incident status with impact, mitigation, and next update
-- 16.7 Drill: deliver a feature in an unfamiliar repository with a short design note, targeted tests, migration/compatibility reasoning, reviewable diff, deployment/recovery instructions, and an explanation for another engineer
+### 13.2 Memory and I/O
 
-## 17. Integrated Implementation and Recovery Exercises · **P1**
+- [ ] <a id="topic-13-2-1"></a> **[13.2.1](#topic-13-2-1)** Stack and heap
+- [ ] <a id="topic-13-2-2"></a> **[13.2.2](#topic-13-2-2)** Virtual memory and paging
+- [ ] <a id="topic-13-2-3"></a> **[13.2.3](#topic-13-2-3)** RSS vs allocated memory
+- [ ] <a id="topic-13-2-4"></a> **[13.2.4](#topic-13-2-4)** Out-of-memory behavior
+- [ ] <a id="topic-13-2-5"></a> **[13.2.5](#topic-13-2-5)** File descriptors and sockets
+- [ ] <a id="topic-13-2-6"></a> **[13.2.6](#topic-13-2-6)** Buffered I/O
+- [ ] <a id="topic-13-2-7"></a> **[13.2.7](#topic-13-2-7)** Blocking vs nonblocking I/O
+- [ ] <a id="topic-13-2-8"></a> **[13.2.8](#topic-13-2-8)** Readiness multiplexing
+
+<a id="topic-13-3"></a>
+
+### 13.3 Linux operation
+
+- [ ] <a id="topic-13-3-1"></a> **[13.3.1](#topic-13-3-1)** Permissions
+- [ ] <a id="topic-13-3-2"></a> **[13.3.2](#topic-13-3-2)** Signals and process termination
+- [ ] <a id="topic-13-3-3"></a> **[13.3.3](#topic-13-3-3)** Resource limits
+- [ ] <a id="topic-13-3-4"></a> **[13.3.4](#topic-13-3-4)** Disk and inode exhaustion
+- [ ] <a id="topic-13-3-5"></a> **[13.3.5](#topic-13-3-5)** Container namespaces and cgroups
+- [ ] <a id="topic-13-3-6"></a> **[13.3.6](#topic-13-3-6)** Use ps, top, free, df, du, lsof, and ss as hypotheses require
+
+<a id="topic-13-4"></a>
+
+### 13.4 Networking depth
+
+- [ ] <a id="topic-13-4-1"></a> **[13.4.1](#topic-13-4-1)** DNS caching and TTL
+- [ ] <a id="topic-13-4-2"></a> **[13.4.2](#topic-13-4-2)** TCP establishment, retransmission, and flow control
+- [ ] <a id="topic-13-4-3"></a> **[13.4.3](#topic-13-4-3)** Connection reuse
+- [ ] <a id="topic-13-4-4"></a> **[13.4.4](#topic-13-4-4)** TLS handshake and certificates
+- [ ] <a id="topic-13-4-5"></a> **[13.4.5](#topic-13-4-5)** Proxies
+- [ ] <a id="topic-13-4-6"></a> **[13.4.6](#topic-13-4-6)** HTTP multiplexing
+- [ ] <a id="topic-13-4-7"></a> **[13.4.7](#topic-13-4-7)** Layered timeouts: connection, read, and total-request deadlines
+
+<a id="topic-13-5"></a>
+
+### 13.5 OS and networking drills
+
+- [ ] <a id="topic-13-5-1"></a> **[13.5.1](#topic-13-5-1)** Investigate a refused connection
+- [ ] <a id="topic-13-5-2"></a> **[13.5.2](#topic-13-5-2)** Investigate DNS failure
+- [ ] <a id="topic-13-5-3"></a> **[13.5.3](#topic-13-5-3)** Investigate exhausted file-descriptor limits
+- [ ] <a id="topic-13-5-4"></a> **[13.5.4](#topic-13-5-4)** Investigate a slow downstream
+- [ ] <a id="topic-13-5-5"></a> **[13.5.5](#topic-13-5-5)** Investigate an OOM kill
+- [ ] <a id="topic-13-5-6"></a> **[13.5.6](#topic-13-5-6)** Investigate shutdown during a request
+- [ ] <a id="topic-13-5-7"></a> **[13.5.7](#topic-13-5-7)** Use curl, process/socket inspection, logs, and traces to narrow the cause
+
+<a id="chapter-14"></a>
+
+## Chapter 14: Testing and Correctness Engineering
+
+Metadata: **P1**
+
+<a id="topic-14-1"></a>
+
+### 14.1 Test design
+
+- [ ] <a id="topic-14-1-1"></a> **[14.1.1](#topic-14-1-1)** Choose unit, integration, API, contract, end-to-end, and load tests by the risk being checked
+- [ ] <a id="topic-14-1-2"></a> **[14.1.2](#topic-14-1-2)** Define observable behavior
+- [ ] <a id="topic-14-1-3"></a> **[14.1.3](#topic-14-1-3)** Avoid tests that only mirror implementation
+
+<a id="topic-14-2"></a>
+
+### 14.2 Tests with real dependencies
+
+- [ ] <a id="topic-14-2-1"></a> **[14.2.1](#topic-14-2-1)** Database-backed tests with migrations, constraints, and transactions
+- [ ] <a id="topic-14-2-2"></a> **[14.2.2](#topic-14-2-2)** Queue-worker integration tests
+- [ ] <a id="topic-14-2-3"></a> **[14.2.3](#topic-14-2-3)** Authorization matrices
+- [ ] <a id="topic-14-2-4"></a> **[14.2.4](#topic-14-2-4)** Deterministic setup and cleanup
+- [ ] <a id="topic-14-2-5"></a> **[14.2.5](#topic-14-2-5)** Isolated parallel test execution
+
+<a id="topic-14-3"></a>
+
+### 14.3 Failure and concurrency tests
+
+- [ ] <a id="topic-14-3-1"></a> **[14.3.1](#topic-14-3-1)** Duplicate requests and competing writes
+- [ ] <a id="topic-14-3-2"></a> **[14.3.2](#topic-14-3-2)** Delayed and out-of-order events
+- [ ] <a id="topic-14-3-3"></a> **[14.3.3](#topic-14-3-3)** Crash boundaries
+- [ ] <a id="topic-14-3-4"></a> **[14.3.4](#topic-14-3-4)** Cancellation
+- [ ] <a id="topic-14-3-5"></a> **[14.3.5](#topic-14-3-5)** Partial failures and dependency outages
+- [ ] <a id="topic-14-3-6"></a> **[14.3.6](#topic-14-3-6)** Replay
+
+<a id="topic-14-4"></a>
+
+### 14.4 Mocking boundaries and reliability
+
+- [ ] <a id="topic-14-4-1"></a> **[14.4.1](#topic-14-4-1)** Stubs vs mocks vs fakes
+- [ ] <a id="topic-14-4-2"></a> **[14.4.2](#topic-14-4-2)** Use real dependencies where semantics matter
+- [ ] <a id="topic-14-4-3"></a> **[14.4.3](#topic-14-4-3)** Detect flaky timing assumptions
+- [ ] <a id="topic-14-4-4"></a> **[14.4.4](#topic-14-4-4)** Test cleanup and resource leaks
+
+<a id="topic-14-5"></a>
+
+### 14.5 Property-based and state-machine testing
+
+- [ ] <a id="topic-14-5-1"></a> **[14.5.1](#topic-14-5-1)** Express no-negative-inventory invariants
+- [ ] <a id="topic-14-5-2"></a> **[14.5.2](#topic-14-5-2)** Express no-duplicate-charge invariants
+- [ ] <a id="topic-14-5-3"></a> **[14.5.3](#topic-14-5-3)** Express balanced-ledger invariants
+- [ ] <a id="topic-14-5-4"></a> **[14.5.4](#topic-14-5-4)** Generate operation sequences
+- [ ] <a id="topic-14-5-5"></a> **[14.5.5](#topic-14-5-5)** Explain counterexamples
+
+<a id="topic-14-6"></a>
+
+### 14.6 GenAI test layers
+
+- [ ] <a id="topic-14-6-1"></a> **[14.6.1](#topic-14-6-1)** Deterministic orchestration, authorization, and schema checks
+- [ ] <a id="topic-14-6-2"></a> **[14.6.2](#topic-14-6-2)** Provider contract tests
+- [ ] <a id="topic-14-6-3"></a> **[14.6.3](#topic-14-6-3)** Dataset-based quality evaluation
+- [ ] <a id="topic-14-6-4"></a> **[14.6.4](#topic-14-6-4)** Adversarial tests
+- [ ] <a id="topic-14-6-5"></a> **[14.6.5](#topic-14-6-5)** Track stochastic variability separately from application correctness
+
+<a id="topic-14-7"></a>
+
+### 14.7 Drills
+
+- [ ] <a id="topic-14-7-1"></a> **[14.7.1](#topic-14-7-1)** prove concurrent retries create one logical order
+- [ ] <a id="topic-14-7-2"></a> **[14.7.2](#topic-14-7-2)** expose a tenant-authorization bug
+- [ ] <a id="topic-14-7-3"></a> **[14.7.3](#topic-14-7-3)** verify a worker crash does not lose accepted work or silently duplicate an external action
+- [ ] <a id="topic-14-7-4"></a> **[14.7.4](#topic-14-7-4)** state unresolved external guarantees explicitly
+
+<a id="chapter-15"></a>
+
+## Chapter 15: Performance and Capacity Engineering
+
+Metadata: **P1**
+
+<a id="topic-15-1"></a>
+
+### 15.1 Performance measurement
+
+- [ ] <a id="topic-15-1-1"></a> **[15.1.1](#topic-15-1-1)** Define workload, payload distribution, concurrency, and arrival rate
+- [ ] <a id="topic-15-1-2"></a> **[15.1.2](#topic-15-1-2)** Define warm/cold state, environment, and service objective before benchmarking
+- [ ] <a id="topic-15-1-3"></a> **[15.1.3](#topic-15-1-3)** Distinguish throughput, response time, and queue wait
+
+<a id="topic-15-2"></a>
+
+### 15.2 Profiling
+
+- [ ] <a id="topic-15-2-1"></a> **[15.2.1](#topic-15-2-1)** CPU vs wall-clock time
+- [ ] <a id="topic-15-2-2"></a> **[15.2.2](#topic-15-2-2)** Allocation and memory growth
+- [ ] <a id="topic-15-2-3"></a> **[15.2.3](#topic-15-2-3)** Event-loop blocking
+- [ ] <a id="topic-15-2-4"></a> **[15.2.4](#topic-15-2-4)** Database query plans
+- [ ] <a id="topic-15-2-5"></a> **[15.2.5](#topic-15-2-5)** Connection pools
+- [ ] <a id="topic-15-2-6"></a> **[15.2.6](#topic-15-2-6)** Downstream spans
+- [ ] <a id="topic-15-2-7"></a> **[15.2.7](#topic-15-2-7)** Serialization overhead
+- [ ] <a id="topic-15-2-8"></a> **[15.2.8](#topic-15-2-8)** Profile before optimizing
+
+<a id="topic-15-3"></a>
+
+### 15.3 Load behavior
+
+- [ ] <a id="topic-15-3-1"></a> **[15.3.1](#topic-15-3-1)** Little's law under its assumptions
+- [ ] <a id="topic-15-3-2"></a> **[15.3.2](#topic-15-3-2)** Utilization and queueing
+- [ ] <a id="topic-15-3-3"></a> **[15.3.3](#topic-15-3-3)** Saturation
+- [ ] <a id="topic-15-3-4"></a> **[15.3.4](#topic-15-3-4)** Bottleneck migration
+- [ ] <a id="topic-15-3-5"></a> **[15.3.5](#topic-15-3-5)** Retry amplification
+- [ ] <a id="topic-15-3-6"></a> **[15.3.6](#topic-15-3-6)** Coordinated omission
+- [ ] <a id="topic-15-3-7"></a> **[15.3.7](#topic-15-3-7)** Overload protection
+
+<a id="topic-15-4"></a>
+
+### 15.4 Capacity controls
+
+- [ ] <a id="topic-15-4-1"></a> **[15.4.1](#topic-15-4-1)** Bounded queues and concurrency
+- [ ] <a id="topic-15-4-2"></a> **[15.4.2](#topic-15-4-2)** Backpressure
+- [ ] <a id="topic-15-4-3"></a> **[15.4.3](#topic-15-4-3)** Admission control
+- [ ] <a id="topic-15-4-4"></a> **[15.4.4](#topic-15-4-4)** Per-tenant fairness and quotas
+- [ ] <a id="topic-15-4-5"></a> **[15.4.5](#topic-15-4-5)** Load shedding
+- [ ] <a id="topic-15-4-6"></a> **[15.4.6](#topic-15-4-6)** Autoscaling limits
+- [ ] <a id="topic-15-4-7"></a> **[15.4.7](#topic-15-4-7)** Show behavior when dependencies cannot keep up
+
+<a id="topic-15-5"></a>
+
+### 15.5 GenAI performance
+
+- [ ] <a id="topic-15-5-1"></a> **[15.5.1](#topic-15-5-1)** Time to first token
+- [ ] <a id="topic-15-5-2"></a> **[15.5.2](#topic-15-5-2)** Inter-token latency
+- [ ] <a id="topic-15-5-3"></a> **[15.5.3](#topic-15-5-3)** Total task latency
+- [ ] <a id="topic-15-5-4"></a> **[15.5.4](#topic-15-5-4)** Retrieval, reranker, and tool time
+- [ ] <a id="topic-15-5-5"></a> **[15.5.5](#topic-15-5-5)** Token throughput
+- [ ] <a id="topic-15-5-6"></a> **[15.5.6](#topic-15-5-6)** Concurrent sessions
+- [ ] <a id="topic-15-5-7"></a> **[15.5.7](#topic-15-5-7)** Cancellation waste
+- [ ] <a id="topic-15-5-8"></a> **[15.5.8](#topic-15-5-8)** Evaluate quality and cost with performance
+
+<a id="topic-15-6"></a>
+
+### 15.6 Drill
+
+- [ ] <a id="topic-15-6-1"></a> **[15.6.1](#topic-15-6-1)** publish a reproducible baseline, locate one bottleneck, make one justified change, and compare throughput, p95/p99, error rate, resource use, quality, and cost
+- [ ] <a id="topic-15-6-2"></a> **[15.6.2](#topic-15-6-2)** identify the next saturation point
+
+<a id="chapter-16"></a>
+
+## Chapter 16: Engineering Ownership, Codebases and Communication
+
+Metadata: **P0/P1**
+
+<a id="topic-16-1"></a>
+
+### 16.1 Working in an unfamiliar codebase
+
+- [ ] <a id="topic-16-1-1"></a> **[16.1.1](#topic-16-1-1)** Set up an existing project
+- [ ] <a id="topic-16-1-2"></a> **[16.1.2](#topic-16-1-2)** Trace a request or job through its layers
+- [ ] <a id="topic-16-1-3"></a> **[16.1.3](#topic-16-1-3)** Inspect history and tests
+- [ ] <a id="topic-16-1-4"></a> **[16.1.4](#topic-16-1-4)** Reproduce a bug
+- [ ] <a id="topic-16-1-5"></a> **[16.1.5](#topic-16-1-5)** Make a narrow compatibility-preserving fix
+
+<a id="topic-16-2"></a>
+
+### 16.2 Maintainable design
+
+- [ ] <a id="topic-16-2-1"></a> **[16.2.1](#topic-16-2-1)** Cohesive modules and domain boundaries
+- [ ] <a id="topic-16-2-2"></a> **[16.2.2](#topic-16-2-2)** Dependency direction
+- [ ] <a id="topic-16-2-3"></a> **[16.2.3](#topic-16-2-3)** Explicit interfaces
+- [ ] <a id="topic-16-2-4"></a> **[16.2.4](#topic-16-2-4)** Error handling
+- [ ] <a id="topic-16-2-5"></a> **[16.2.5](#topic-16-2-5)** Incremental refactoring
+- [ ] <a id="topic-16-2-6"></a> **[16.2.6](#topic-16-2-6)** Useful abstraction vs speculative generality
+
+<a id="topic-16-3"></a>
+
+### 16.3 Design proposals
+
+- [ ] <a id="topic-16-3-1"></a> **[16.3.1](#topic-16-3-1)** User problem, requirements, and invariants
+- [ ] <a id="topic-16-3-2"></a> **[16.3.2](#topic-16-3-2)** Assumptions and options
+- [ ] <a id="topic-16-3-3"></a> **[16.3.3](#topic-16-3-3)** Decision and rationale
+- [ ] <a id="topic-16-3-4"></a> **[16.3.4](#topic-16-3-4)** Rollout and migration
+- [ ] <a id="topic-16-3-5"></a> **[16.3.5](#topic-16-3-5)** Observability and cost
+- [ ] <a id="topic-16-3-6"></a> **[16.3.6](#topic-16-3-6)** Risks and unresolved questions
+- [ ] <a id="topic-16-3-7"></a> **[16.3.7](#topic-16-3-7)** Why a simpler option is sufficient or insufficient
+
+<a id="topic-16-4"></a>
+
+### 16.4 Collaboration
+
+- [ ] <a id="topic-16-4-1"></a> **[16.4.1](#topic-16-4-1)** Readable pull requests
+- [ ] <a id="topic-16-4-2"></a> **[16.4.2](#topic-16-4-2)** Substantive code review
+- [ ] <a id="topic-16-4-3"></a> **[16.4.3](#topic-16-4-3)** API and schema contracts
+- [ ] <a id="topic-16-4-4"></a> **[16.4.4](#topic-16-4-4)** Version compatibility
+- [ ] <a id="topic-16-4-5"></a> **[16.4.5](#topic-16-4-5)** Git conflicts, reverts, and bisect
+- [ ] <a id="topic-16-4-6"></a> **[16.4.6](#topic-16-4-6)** Dependency upgrades
+- [ ] <a id="topic-16-4-7"></a> **[16.4.7](#topic-16-4-7)** Communicate blockers early
+
+<a id="topic-16-5"></a>
+
+### 16.5 Speaking and interview reasoning
+
+- [ ] <a id="topic-16-5-1"></a> **[16.5.1](#topic-16-5-1)** Concise headline → reasoning/evidence → trade-off
+- [ ] <a id="topic-16-5-2"></a> **[16.5.2](#topic-16-5-2)** Ask clarifying questions
+- [ ] <a id="topic-16-5-3"></a> **[16.5.3](#topic-16-5-3)** Think aloud
+- [ ] <a id="topic-16-5-4"></a> **[16.5.4](#topic-16-5-4)** Recover from a blank
+- [ ] <a id="topic-16-5-5"></a> **[16.5.5](#topic-16-5-5)** Distinguish what you know from what you would investigate
+- [ ] <a id="topic-16-5-6"></a> **[16.5.6](#topic-16-5-6)** Use recorded explanations and realistic mocks to identify conditions affecting fluency
+
+<a id="topic-16-6"></a>
+
+### 16.6 Ownership under ambiguity
+
+- [ ] <a id="topic-16-6-1"></a> **[16.6.1](#topic-16-6-1)** Decompose a feature
+- [ ] <a id="topic-16-6-2"></a> **[16.6.2](#topic-16-6-2)** Identify risky assumptions and dependencies
+- [ ] <a id="topic-16-6-3"></a> **[16.6.3](#topic-16-6-3)** Estimate with uncertainty
+- [ ] <a id="topic-16-6-4"></a> **[16.6.4](#topic-16-6-4)** Negotiate scope
+- [ ] <a id="topic-16-6-5"></a> **[16.6.5](#topic-16-6-5)** Communicate incident status: impact, mitigation, and next update
+
+<a id="topic-16-7"></a>
+
+### 16.7 Feature-delivery drill in an unfamiliar repository
+
+- [ ] <a id="topic-16-7-1"></a> **[16.7.1](#topic-16-7-1)** Write a short design note
+- [ ] <a id="topic-16-7-2"></a> **[16.7.2](#topic-16-7-2)** Implement the feature with targeted tests
+- [ ] <a id="topic-16-7-3"></a> **[16.7.3](#topic-16-7-3)** Explain migration and compatibility decisions
+- [ ] <a id="topic-16-7-4"></a> **[16.7.4](#topic-16-7-4)** Produce a reviewable diff
+- [ ] <a id="topic-16-7-5"></a> **[16.7.5](#topic-16-7-5)** Provide deployment and recovery instructions
+- [ ] <a id="topic-16-7-6"></a> **[16.7.6](#topic-16-7-6)** Explain the change to another engineer
+
+<a id="chapter-17"></a>
+
+## Chapter 17: Integrated Implementation and Recovery Exercises
+
+Metadata: **P1**
 
 *These connect the topics above. Extend existing suitable projects instead of building unrelated demos for every tool. Use reproducible environments and synthetic/anonymized data; never intentionally disrupt a live service for a drill.*
 
+<a id="topic-17-1"></a>
+
 ### 17.1 Backend system: multi-tenant asynchronous processing
 
-- [ ] Define a concrete domain (orders, bookings, notifications, or document jobs), business invariants, workload, API contract, state transitions, and service objectives
-- [ ] Implement authentication/tenant authorization, relational schema/migrations, idempotent APIs, transactional job publication, workers, retries, deduplication, replay, and reconciliation
-- [ ] Add real-database/worker integration tests, concurrency/failure tests, structured logs, metrics, traces, load tests, and a reproducible deployment
-- [ ] Crash after commit but before publish, and after a side effect but before ack; introduce a slow dependency, duplicate delivery, tenant-access attempt, and a schema change under traffic
-- [ ] Mitigate and recover; execute rollback or roll-forward and restore a backup into a clean environment; verify invariants and quantify any loss/duplication within the stated guarantees
-- [ ] Keep architecture/decision notes, benchmark conditions/results, runbook, recovery evidence, and one postmortem
+- [ ] <a id="topic-17-1-1"></a> **[17.1.1](#topic-17-1-1)** Define a concrete domain (orders, bookings, notifications, or document jobs), business invariants, workload, API contract, state transitions, and service objectives
+- [ ] <a id="topic-17-1-2"></a> **[17.1.2](#topic-17-1-2)** Implement authentication/tenant authorization, relational schema/migrations, idempotent APIs, transactional job publication, workers, retries, deduplication, replay, and reconciliation
+- [ ] <a id="topic-17-1-3"></a> **[17.1.3](#topic-17-1-3)** Add real-database/worker integration tests, concurrency/failure tests, structured logs, metrics, traces, load tests, and a reproducible deployment
+- [ ] <a id="topic-17-1-4"></a> **[17.1.4](#topic-17-1-4)** Crash after commit but before publish, and after a side effect but before ack; introduce a slow dependency, duplicate delivery, tenant-access attempt, and a schema change under traffic
+- [ ] <a id="topic-17-1-5"></a> **[17.1.5](#topic-17-1-5)** Mitigate and recover; execute rollback or roll-forward and restore a backup into a clean environment; verify invariants and quantify any loss/duplication within the stated guarantees
+- [ ] <a id="topic-17-1-6"></a> **[17.1.6](#topic-17-1-6)** Keep architecture/decision notes, benchmark conditions/results, runbook, recovery evidence, and one postmortem
+
+<a id="topic-17-2"></a>
 
 ### 17.2 GenAI system: permission-aware retrieval plus durable actions
 
-- [ ] Build document ingestion and a retrieval baseline with provenance/citations, incremental updates/deletions, tenant/document ACLs, and explicit unanswerable-question behavior
-- [ ] Compare lexical/dense/hybrid retrieval and reranking on a versioned dataset; tune on development examples and report held-out retrieval, answer-quality, permission, latency, and cost results
-- [ ] Add one justified tool workflow with typed state, validated/authorized tools, persisted execution, bounded retries/budgets, and approval for a consequential action
-- [ ] Interrupt and resume execution; change document permissions; simulate stale indexes, provider outage, malformed tool arguments, malicious retrieved instructions, and partial streams
-- [ ] Demonstrate that revocation is enforced even before re-indexing completes, tool retries preserve defined side-effect guarantees, and caches/checkpoints/traces respect tenant boundaries
-- [ ] Compare the agent with a fixed workflow; publish failure analysis, trade-offs, limitations, operating instructions, and measured cost per successful task
+- [ ] <a id="topic-17-2-1"></a> **[17.2.1](#topic-17-2-1)** Build document ingestion and a retrieval baseline with provenance/citations, incremental updates/deletions, tenant/document ACLs, and explicit unanswerable-question behavior
+- [ ] <a id="topic-17-2-2"></a> **[17.2.2](#topic-17-2-2)** Compare lexical/dense/hybrid retrieval and reranking on a versioned dataset; tune on development examples and report held-out retrieval, answer-quality, permission, latency, and cost results
+- [ ] <a id="topic-17-2-3"></a> **[17.2.3](#topic-17-2-3)** Add one justified tool workflow with typed state, validated/authorized tools, persisted execution, bounded retries/budgets, and approval for a consequential action
+- [ ] <a id="topic-17-2-4"></a> **[17.2.4](#topic-17-2-4)** Interrupt and resume execution; change document permissions; simulate stale indexes, provider outage, malformed tool arguments, malicious retrieved instructions, and partial streams
+- [ ] <a id="topic-17-2-5"></a> **[17.2.5](#topic-17-2-5)** Demonstrate that revocation is enforced even before re-indexing completes, tool retries preserve defined side-effect guarantees, and caches/checkpoints/traces respect tenant boundaries
+- [ ] <a id="topic-17-2-6"></a> **[17.2.6](#topic-17-2-6)** Compare the agent with a fixed workflow; publish failure analysis, trade-offs, limitations, operating instructions, and measured cost per successful task
+
+<a id="topic-17-3"></a>
 
 ### 17.3 Evidence shared across both exercises
 
-- [ ] README with reproducible setup, pinned environment, architecture, threat model, API/schema contracts, and explicit assumptions
-- [ ] CI plus meaningful tests/evaluations; design decisions and alternatives; deployment/recovery instructions; reproducible performance/quality reports with data provenance
-- [ ] Explain the system without notes, change one requirement live, identify what breaks first at higher load, and defend what you would simplify or redesign
-- [ ] Label demonstrations and simulated scale honestly; a local load test or prototype is evidence of that experiment, not production operating experience
-
+- [ ] <a id="topic-17-3-1"></a> **[17.3.1](#topic-17-3-1)** README with reproducible setup, pinned environment, architecture, threat model, API/schema contracts, and explicit assumptions
+- [ ] <a id="topic-17-3-2"></a> **[17.3.2](#topic-17-3-2)** CI plus meaningful tests/evaluations; design decisions and alternatives; deployment/recovery instructions; reproducible performance/quality reports with data provenance
+- [ ] <a id="topic-17-3-3"></a> **[17.3.3](#topic-17-3-3)** Explain the system without notes, change one requirement live, identify what breaks first at higher load, and defend what you would simplify or redesign
+- [ ] <a id="topic-17-3-4"></a> **[17.3.4](#topic-17-3-4)** Label demonstrations and simulated scale honestly; a local load test or prototype is evidence of that experiment, not production operating experience
