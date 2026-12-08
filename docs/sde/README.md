@@ -96,10 +96,10 @@ Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for t
 
 ### 1.3 Data-structure design problems
 
-- [ ] <a id="topic-1-3-1"></a> **[1.3.1](#topic-1-3-1)** LRU cache
-- [ ] <a id="topic-1-3-2"></a> **[1.3.2](#topic-1-3-2)** LFU cache (concept)
-- [ ] <a id="topic-1-3-3"></a> **[1.3.3](#topic-1-3-3)** Min-stack
-- [ ] <a id="topic-1-3-4"></a> **[1.3.4](#topic-1-3-4)** Rate limiter
+- [ ] <a id="topic-1-3-1"></a> **[1.3.1](#topic-1-3-1)** [LRU cache](QA-1.3.1-lru-cache.md#topic-1-3-1)
+- [ ] <a id="topic-1-3-2"></a> **[1.3.2](#topic-1-3-2)** [LFU cache (concept)](QA-1.3.2-lfu-cache.md#topic-1-3-2)
+- [ ] <a id="topic-1-3-3"></a> **[1.3.3](#topic-1-3-3)** [Min-stack](QA-1.3.3-min-stack.md#topic-1-3-3)
+- [ ] <a id="topic-1-3-4"></a> **[1.3.4](#topic-1-3-4)** [Rate limiter](QA-1.3.4-rate-limiter.md#topic-1-3-4)
 - [ ] <a id="topic-1-3-5"></a> **[1.3.5](#topic-1-3-5)** Iterator designs
 
 <a id="topic-1-4"></a>
