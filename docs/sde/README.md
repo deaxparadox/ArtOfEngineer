@@ -87,10 +87,10 @@ Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for t
 - [ ] <a id="topic-1-2-6"></a> **[1.2.6](#topic-1-2-6)** [Graphs: BFS/DFS, components, topological sort](QA-1.2.6-graphs.md#topic-1-2-6)
 - [ ] <a id="topic-1-2-7"></a> **[1.2.7](#topic-1-2-7)** [Binary search, including search on answer](QA-1.2.7-binary-search.md#topic-1-2-7)
 - [ ] <a id="topic-1-2-8"></a> **[1.2.8](#topic-1-2-8)** [Heaps and top-K](QA-1.2.8-heaps-and-top-k.md#topic-1-2-8)
-- [ ] <a id="topic-1-2-9"></a> **[1.2.9](#topic-1-2-9)** Recursion/backtracking: subsets, permutations
-- [ ] <a id="topic-1-2-10"></a> **[1.2.10](#topic-1-2-10)** Intro DP: 1D, knapsack-lite, LIS
-- [ ] <a id="topic-1-2-11"></a> **[1.2.11](#topic-1-2-11)** Greedy: intervals, scheduling
-- [ ] <a id="topic-1-2-12"></a> **[1.2.12](#topic-1-2-12)** Bit manipulation: XOR tricks, masks
+- [ ] <a id="topic-1-2-9"></a> **[1.2.9](#topic-1-2-9)** [Recursion/backtracking: subsets, permutations](QA-1.2.9-recursion-and-backtracking.md#topic-1-2-9)
+- [ ] <a id="topic-1-2-10"></a> **[1.2.10](#topic-1-2-10)** [Intro DP: 1D, knapsack-lite, LIS](QA-1.2.10-intro-dynamic-programming.md#topic-1-2-10)
+- [ ] <a id="topic-1-2-11"></a> **[1.2.11](#topic-1-2-11)** [Greedy: intervals, scheduling](QA-1.2.11-greedy-intervals-and-scheduling.md#topic-1-2-11)
+- [ ] <a id="topic-1-2-12"></a> **[1.2.12](#topic-1-2-12)** [Bit manipulation: XOR tricks, masks](QA-1.2.12-bit-manipulation.md#topic-1-2-12)
 
 <a id="topic-1-3"></a>
 
