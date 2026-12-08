@@ -67,26 +67,26 @@ Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for t
 
 <a id="topic-1-1"></a>
 
-### 1.1 Foundations
+### 1.1 [Foundations](QA-1.1-foundations.md)
 
-- [ ] <a id="topic-1-1-1"></a> **[1.1.1](#topic-1-1-1)** Big-O time and space complexity
-- [ ] <a id="topic-1-1-2"></a> **[1.1.2](#topic-1-1-2)** Amortized complexity
-- [ ] <a id="topic-1-1-3"></a> **[1.1.3](#topic-1-1-3)** Python list, dict, set, and deque
-- [ ] <a id="topic-1-1-4"></a> **[1.1.4](#topic-1-1-4)** Python heapq, Counter, and defaultdict
-- [ ] <a id="topic-1-1-5"></a> **[1.1.5](#topic-1-1-5)** Sorting with a key function and slicing
+- [ ] <a id="topic-1-1-1"></a> **[1.1.1](#topic-1-1-1)** [Big-O time and space complexity](QA-1.1-foundations.md#topic-1-1-1)
+- [ ] <a id="topic-1-1-2"></a> **[1.1.2](#topic-1-1-2)** [Amortized complexity](QA-1.1-foundations.md#topic-1-1-2)
+- [ ] <a id="topic-1-1-3"></a> **[1.1.3](#topic-1-1-3)** [Python list, dict, set, and deque](QA-1.1-foundations.md#topic-1-1-3)
+- [ ] <a id="topic-1-1-4"></a> **[1.1.4](#topic-1-1-4)** [Python heapq, Counter, and defaultdict](QA-1.1-foundations.md#topic-1-1-4)
+- [ ] <a id="topic-1-1-5"></a> **[1.1.5](#topic-1-1-5)** [Sorting with a key function and slicing](QA-1.1-foundations.md#topic-1-1-5)
 
 <a id="topic-1-2"></a>
 
 ### 1.2 Core patterns
 
-- [ ] <a id="topic-1-2-1"></a> **[1.2.1](#topic-1-2-1)** Arrays/strings: two pointers, sliding window, prefix sums
-- [ ] <a id="topic-1-2-2"></a> **[1.2.2](#topic-1-2-2)** Hashing: frequency maps, two-sum family, grouping
-- [ ] <a id="topic-1-2-3"></a> **[1.2.3](#topic-1-2-3)** Stack/queue: monotonic stack, parentheses, BFS queue
-- [ ] <a id="topic-1-2-4"></a> **[1.2.4](#topic-1-2-4)** Linked lists: reverse, cycle, merge
-- [ ] <a id="topic-1-2-5"></a> **[1.2.5](#topic-1-2-5)** Trees: DFS/BFS, BST operations, depth/diameter
-- [ ] <a id="topic-1-2-6"></a> **[1.2.6](#topic-1-2-6)** Graphs: BFS/DFS, components, topological sort
-- [ ] <a id="topic-1-2-7"></a> **[1.2.7](#topic-1-2-7)** Binary search, including search on answer
-- [ ] <a id="topic-1-2-8"></a> **[1.2.8](#topic-1-2-8)** Heaps and top-K
+- [ ] <a id="topic-1-2-1"></a> **[1.2.1](#topic-1-2-1)** [Arrays/strings: two pointers, sliding window, prefix sums](QA-1.2.1-arrays-and-strings.md#topic-1-2-1)
+- [ ] <a id="topic-1-2-2"></a> **[1.2.2](#topic-1-2-2)** [Hashing: frequency maps, two-sum family, grouping](QA-1.2.2-hashing.md#topic-1-2-2)
+- [ ] <a id="topic-1-2-3"></a> **[1.2.3](#topic-1-2-3)** [Stack/queue: monotonic stack, parentheses, BFS queue](QA-1.2.3-stacks-and-queues.md#topic-1-2-3)
+- [ ] <a id="topic-1-2-4"></a> **[1.2.4](#topic-1-2-4)** [Linked lists: reverse, cycle, merge](QA-1.2.4-linked-lists.md#topic-1-2-4)
+- [ ] <a id="topic-1-2-5"></a> **[1.2.5](#topic-1-2-5)** [Trees: DFS/BFS, BST operations, depth/diameter](QA-1.2.5-trees.md#topic-1-2-5)
+- [ ] <a id="topic-1-2-6"></a> **[1.2.6](#topic-1-2-6)** [Graphs: BFS/DFS, components, topological sort](QA-1.2.6-graphs.md#topic-1-2-6)
+- [ ] <a id="topic-1-2-7"></a> **[1.2.7](#topic-1-2-7)** [Binary search, including search on answer](QA-1.2.7-binary-search.md#topic-1-2-7)
+- [ ] <a id="topic-1-2-8"></a> **[1.2.8](#topic-1-2-8)** [Heaps and top-K](QA-1.2.8-heaps-and-top-k.md#topic-1-2-8)
 - [ ] <a id="topic-1-2-9"></a> **[1.2.9](#topic-1-2-9)** Recursion/backtracking: subsets, permutations
 - [ ] <a id="topic-1-2-10"></a> **[1.2.10](#topic-1-2-10)** Intro DP: 1D, knapsack-lite, LIS
 - [ ] <a id="topic-1-2-11"></a> **[1.2.11](#topic-1-2-11)** Greedy: intervals, scheduling
