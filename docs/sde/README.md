@@ -130,7 +130,7 @@ Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for t
 - [ ] <a id="topic-1-6-3"></a> **[1.6.3](#topic-1-6-3)** [Shortest paths](QA-1.6.3-shortest-paths.md#topic-1-6-3)
 - [ ] <a id="topic-1-6-4"></a> **[1.6.4](#topic-1-6-4)** [Broader DP: 2D problems and state transitions](QA-1.6.4-broader-dynamic-programming.md#topic-1-6-4)
 - [ ] <a id="topic-1-6-5"></a> **[1.6.5](#topic-1-6-5)** [Sorting internals](QA-1.6.5-sorting-internals.md#topic-1-6-5)
-- [ ] <a id="topic-1-6-6"></a> **[1.6.6](#topic-1-6-6)** Selected Hard problems when target interviews require them; explain correctness rather than memorize templates
+- [ ] <a id="topic-1-6-6"></a> **[1.6.6](#topic-1-6-6)** [Selected Hard problems when target interviews require them; explain correctness rather than memorize templates](QA-1.6.6-selected-hard-problems.md#topic-1-6-6)
 
 <a id="chapter-2"></a>
 
@@ -142,14 +142,14 @@ Metadata: baseline 2 · **P1**
 
 ### 2.1 Python language
 
-- [ ] <a id="topic-2-1-1"></a> **[2.1.1](#topic-2-1-1)** Mutability, immutability, and references
-- [ ] <a id="topic-2-1-2"></a> **[2.1.2](#topic-2-1-2)** Shallow copy vs deepcopy
-- [ ] <a id="topic-2-1-3"></a> **[2.1.3](#topic-2-1-3)** List vs tuple
-- [ ] <a id="topic-2-1-4"></a> **[2.1.4](#topic-2-1-4)** Dict-key hash/equality rules, hashability, and collisions
-- [ ] <a id="topic-2-1-5"></a> **[2.1.5](#topic-2-1-5)** Iterators and generators (`yield`)
-- [ ] <a id="topic-2-1-6"></a> **[2.1.6](#topic-2-1-6)** Comprehensions
-- [ ] <a id="topic-2-1-7"></a> **[2.1.7](#topic-2-1-7)** Read large files without loading them fully
-- [ ] <a id="topic-2-1-8"></a> **[2.1.8](#topic-2-1-8)** Decorators and closures
+- [ ] <a id="topic-2-1-1"></a> **[2.1.1](#topic-2-1-1)** [Mutability, immutability, and references](QA-2.1.1-mutability-immutability-and-references.md#topic-2-1-1)
+- [ ] <a id="topic-2-1-2"></a> **[2.1.2](#topic-2-1-2)** [Shallow copy vs deepcopy](QA-2.1.2-shallow-copy-vs-deepcopy.md#topic-2-1-2)
+- [ ] <a id="topic-2-1-3"></a> **[2.1.3](#topic-2-1-3)** [List vs tuple](QA-2.1.3-list-vs-tuple.md#topic-2-1-3)
+- [ ] <a id="topic-2-1-4"></a> **[2.1.4](#topic-2-1-4)** [Dict-key hash/equality rules, hashability, and collisions](QA-2.1.4-dict-key-hash-equality-and-collisions.md#topic-2-1-4)
+- [ ] <a id="topic-2-1-5"></a> **[2.1.5](#topic-2-1-5)** [Iterators and generators (`yield`)](QA-2.1.5-iterators-and-generators.md#topic-2-1-5)
+- [ ] <a id="topic-2-1-6"></a> **[2.1.6](#topic-2-1-6)** [Comprehensions](QA-2.1.6-comprehensions.md#topic-2-1-6)
+- [ ] <a id="topic-2-1-7"></a> **[2.1.7](#topic-2-1-7)** [Read large files without loading them fully](QA-2.1.7-read-large-files-without-loading-them-fully.md#topic-2-1-7)
+- [ ] <a id="topic-2-1-8"></a> **[2.1.8](#topic-2-1-8)** [Decorators and closures](QA-2.1.8-decorators-and-closures.md#topic-2-1-8)
 - [ ] <a id="topic-2-1-9"></a> **[2.1.9](#topic-2-1-9)** Preserve decorator metadata with `functools.wraps`
 - [ ] <a id="topic-2-1-10"></a> **[2.1.10](#topic-2-1-10)** Write timing, retry, and caching decorators from scratch
 - [ ] <a id="topic-2-1-11"></a> **[2.1.11](#topic-2-1-11)** Write an argument-type-checking decorator using annotations, `inspect.signature`, and `typing.get_type_hints`; confirm behavior in documentation
