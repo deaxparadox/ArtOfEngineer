@@ -150,7 +150,7 @@ Metadata: baseline 2 · **P1**
 - [ ] <a id="topic-2-1-6"></a> **[2.1.6](#topic-2-1-6)** [Comprehensions](QA-2.1.6-comprehensions.md#topic-2-1-6)
 - [ ] <a id="topic-2-1-7"></a> **[2.1.7](#topic-2-1-7)** [Read large files without loading them fully](QA-2.1.7-read-large-files-without-loading-them-fully.md#topic-2-1-7)
 - [ ] <a id="topic-2-1-8"></a> **[2.1.8](#topic-2-1-8)** [Decorators and closures](QA-2.1.8-decorators-and-closures.md#topic-2-1-8)
-- [ ] <a id="topic-2-1-9"></a> **[2.1.9](#topic-2-1-9)** Preserve decorator metadata with `functools.wraps`
+- [ ] <a id="topic-2-1-9"></a> **[2.1.9](#topic-2-1-9)** [Preserve decorator metadata with `functools.wraps`](QA-2.1.9-preserve-decorator-metadata-with-functools-wraps.md#topic-2-1-9)
 - [ ] <a id="topic-2-1-10"></a> **[2.1.10](#topic-2-1-10)** Write timing, retry, and caching decorators from scratch
 - [ ] <a id="topic-2-1-11"></a> **[2.1.11](#topic-2-1-11)** Write an argument-type-checking decorator using annotations, `inspect.signature`, and `typing.get_type_hints`; confirm behavior in documentation
 - [ ] <a id="topic-2-1-12"></a> **[2.1.12](#topic-2-1-12)** Magic/dunder methods
