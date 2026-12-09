@@ -107,29 +107,29 @@ Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for t
 ### 1.4 Interview craft
 
 - [ ] <a id="topic-1-4-1"></a> **[1.4.1](#topic-1-4-1)** [Restate the problem and clarify requirements](QA-1.4.1-restate-and-clarify-requirements.md#topic-1-4-1)
-- [ ] <a id="topic-1-4-2"></a> **[1.4.2](#topic-1-4-2)** Work through examples and choose an approach
-- [ ] <a id="topic-1-4-3"></a> **[1.4.3](#topic-1-4-3)** Explain correctness, complexity, and edge cases
-- [ ] <a id="topic-1-4-4"></a> **[1.4.4](#topic-1-4-4)** Code, test, and think aloud
-- [ ] <a id="topic-1-4-5"></a> **[1.4.5](#topic-1-4-5)** Handle being stuck (see [16.5](#topic-16-5))
+- [ ] <a id="topic-1-4-2"></a> **[1.4.2](#topic-1-4-2)** [Work through examples and choose an approach](QA-1.4.2-work-through-examples-and-choose-an-approach.md#topic-1-4-2)
+- [ ] <a id="topic-1-4-3"></a> **[1.4.3](#topic-1-4-3)** [Explain correctness, complexity, and edge cases](QA-1.4.3-explain-correctness-complexity-and-edge-cases.md#topic-1-4-3)
+- [ ] <a id="topic-1-4-4"></a> **[1.4.4](#topic-1-4-4)** [Code, test, and think aloud](QA-1.4.4-code-test-and-think-aloud.md#topic-1-4-4)
+- [ ] <a id="topic-1-4-5"></a> **[1.4.5](#topic-1-4-5)** [Handle being stuck](QA-1.4.5-handle-being-stuck.md#topic-1-4-5) (see [16.5](#topic-16-5))
 
 <a id="topic-1-5"></a>
 
 ### 1.5 Machine coding
 
-- [ ] <a id="topic-1-5-1"></a> **[1.5.1](#topic-1-5-1)** Code a small system in 60–90 minutes
-- [ ] <a id="topic-1-5-2"></a> **[1.5.2](#topic-1-5-2)** Parking-lot implementation
-- [ ] <a id="topic-1-5-3"></a> **[1.5.3](#topic-1-5-3)** Splitwise implementation
-- [ ] <a id="topic-1-5-4"></a> **[1.5.4](#topic-1-5-4)** LRU-cache implementation
+- [ ] <a id="topic-1-5-1"></a> **[1.5.1](#topic-1-5-1)** [Code a small system in 60–90 minutes](QA-1.5.1-code-a-small-system-in-60-90-minutes.md#topic-1-5-1)
+- [ ] <a id="topic-1-5-2"></a> **[1.5.2](#topic-1-5-2)** [Parking-lot implementation](QA-1.5.2-parking-lot-implementation.md#topic-1-5-2)
+- [ ] <a id="topic-1-5-3"></a> **[1.5.3](#topic-1-5-3)** [Splitwise implementation](QA-1.5.3-splitwise-implementation.md#topic-1-5-3)
+- [ ] <a id="topic-1-5-4"></a> **[1.5.4](#topic-1-5-4)** [LRU-cache implementation](QA-1.5.4-lru-cache-implementation.md#topic-1-5-4)
 
 <a id="topic-1-6"></a>
 
 ### 1.6 Extended toolkit
 
-- [ ] <a id="topic-1-6-1"></a> **[1.6.1](#topic-1-6-1)** Union-find
-- [ ] <a id="topic-1-6-2"></a> **[1.6.2](#topic-1-6-2)** Tries
-- [ ] <a id="topic-1-6-3"></a> **[1.6.3](#topic-1-6-3)** Shortest paths
-- [ ] <a id="topic-1-6-4"></a> **[1.6.4](#topic-1-6-4)** Broader DP: 2D problems and state transitions
-- [ ] <a id="topic-1-6-5"></a> **[1.6.5](#topic-1-6-5)** Sorting internals
+- [ ] <a id="topic-1-6-1"></a> **[1.6.1](#topic-1-6-1)** [Union-find](QA-1.6.1-union-find.md#topic-1-6-1)
+- [ ] <a id="topic-1-6-2"></a> **[1.6.2](#topic-1-6-2)** [Tries](QA-1.6.2-tries.md#topic-1-6-2)
+- [ ] <a id="topic-1-6-3"></a> **[1.6.3](#topic-1-6-3)** [Shortest paths](QA-1.6.3-shortest-paths.md#topic-1-6-3)
+- [ ] <a id="topic-1-6-4"></a> **[1.6.4](#topic-1-6-4)** [Broader DP: 2D problems and state transitions](QA-1.6.4-broader-dynamic-programming.md#topic-1-6-4)
+- [ ] <a id="topic-1-6-5"></a> **[1.6.5](#topic-1-6-5)** [Sorting internals](QA-1.6.5-sorting-internals.md#topic-1-6-5)
 - [ ] <a id="topic-1-6-6"></a> **[1.6.6](#topic-1-6-6)** Selected Hard problems when target interviews require them; explain correctness rather than memorize templates
 
 <a id="chapter-2"></a>
