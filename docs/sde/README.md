@@ -100,13 +100,13 @@ Metadata: baseline 0–1 · **P0/P1** (foundation: easy → medium; extend for t
 - [ ] <a id="topic-1-3-2"></a> **[1.3.2](#topic-1-3-2)** [LFU cache (concept)](QA-1.3.2-lfu-cache.md#topic-1-3-2)
 - [ ] <a id="topic-1-3-3"></a> **[1.3.3](#topic-1-3-3)** [Min-stack](QA-1.3.3-min-stack.md#topic-1-3-3)
 - [ ] <a id="topic-1-3-4"></a> **[1.3.4](#topic-1-3-4)** [Rate limiter](QA-1.3.4-rate-limiter.md#topic-1-3-4)
-- [ ] <a id="topic-1-3-5"></a> **[1.3.5](#topic-1-3-5)** Iterator designs
+- [ ] <a id="topic-1-3-5"></a> **[1.3.5](#topic-1-3-5)** [Iterator designs](QA-1.3.5-iterator-designs.md#topic-1-3-5)
 
 <a id="topic-1-4"></a>
 
 ### 1.4 Interview craft
 
-- [ ] <a id="topic-1-4-1"></a> **[1.4.1](#topic-1-4-1)** Restate the problem and clarify requirements
+- [ ] <a id="topic-1-4-1"></a> **[1.4.1](#topic-1-4-1)** [Restate the problem and clarify requirements](QA-1.4.1-restate-and-clarify-requirements.md#topic-1-4-1)
 - [ ] <a id="topic-1-4-2"></a> **[1.4.2](#topic-1-4-2)** Work through examples and choose an approach
 - [ ] <a id="topic-1-4-3"></a> **[1.4.3](#topic-1-4-3)** Explain correctness, complexity, and edge cases
 - [ ] <a id="topic-1-4-4"></a> **[1.4.4](#topic-1-4-4)** Code, test, and think aloud
