@@ -208,10 +208,10 @@ Metadata: baseline 2 · **P1**
 
 ### 2.6 Concurrency correctness
 
-- [ ] <a id="topic-2-6-1"></a> **[2.6.1](#topic-2-6-1)** Shared mutable state and locks
-- [ ] <a id="topic-2-6-2"></a> **[2.6.2](#topic-2-6-2)** Cancellation cleanup and timeout propagation
-- [ ] <a id="topic-2-6-3"></a> **[2.6.3](#topic-2-6-3)** Bounded concurrency and task leaks
-- [ ] <a id="topic-2-6-4"></a> **[2.6.4](#topic-2-6-4)** Runtime/build-dependent GIL behavior vs application guarantees
+- [ ] <a id="topic-2-6-1"></a> **[2.6.1](#topic-2-6-1)** [Shared mutable state and locks](QA-2.6.1-shared-mutable-state-and-locks.md#topic-2-6-1)
+- [ ] <a id="topic-2-6-2"></a> **[2.6.2](#topic-2-6-2)** [Cancellation cleanup and timeout propagation](QA-2.6.2-cancellation-cleanup-and-timeout-propagation.md#topic-2-6-2)
+- [ ] <a id="topic-2-6-3"></a> **[2.6.3](#topic-2-6-3)** [Bounded concurrency and task leaks](QA-2.6.3-bounded-concurrency-and-task-leaks.md#topic-2-6-3)
+- [ ] <a id="topic-2-6-4"></a> **[2.6.4](#topic-2-6-4)** [Runtime/build-dependent GIL behavior vs application guarantees](QA-2.6.4-runtime-build-dependent-gil-behavior.md#topic-2-6-4)
 
 <a id="topic-2-7"></a>
 
