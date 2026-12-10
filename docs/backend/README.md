@@ -199,24 +199,33 @@
 
 ### Chapter 19: Large-Scale Design Case Studies
 
-- URL shortener, rate limiter, key-value store
-- Chat and messaging system, notification system
-- News feed / timeline, social graph
-- File storage and sharing, video streaming
-- Ride-hailing / location services, search autocomplete
-- Payment system, ticket/seat booking (concurrency-safe)
-- Web crawler, distributed ID generator, distributed lock service
-- Systems that include LLM and RAG components
+- [URL shortener](./p2c19.md#2-case-study-1-url-shortener)
+- [rate limiter](./p2c19.md#3-case-study-2-rate-limiter)
+- [key-value store](./p2c19.md#4-case-study-3-key-value-store)
+- [Chat and messaging system](./p2c19.md#5-case-study-4-chat-and-messaging-system)
+- [notification system](./p2c19.md#6-case-study-5-notification-system)
+- [News feed / timeline](./p2c19.md#7-case-study-6-news-feed-and-timeline)
+- [social graph](./p2c19.md#8-case-study-7-social-graph)
+- [File storage and sharing](./p2c19.md#9-case-study-8-file-storage-and-sharing)
+- [video streaming](./p2c19.md#10-case-study-9-video-streaming)
+- [Ride-hailing / location services](./p2c19.md#11-case-study-10-ride-hailing-and-location-services)
+- [search autocomplete](./p2c19.md#12-case-study-11-search-autocomplete)
+- [Payment system](./p2c19.md#13-case-study-12-payment-system)
+- [ticket/seat booking (concurrency-safe)](https://)
+- [Web crawler](./p2c19.md#15-case-study-14-web-crawler)
+- [distributed ID generator](./p2c19.md#16-case-study-15-distributed-id-generator)
+- [distributed lock service](./p2c19.md#17-case-study-16-distributed-lock-service)
+- [Systems that include LLM RAG components](./p2c19.md#18-case-study-17-systems-with-llm-and-rag-components)
 
 ### Chapter 20: Advanced Distributed Systems Concepts
 
-- Time, clocks, ordering (logical, vector, hybrid clocks)
-- Distributed locks, leases, fencing tokens
-- Quorums, read repair, anti-entropy
-- Data consistency vs availability trade-offs in design
-- Service discovery, coordination services
-- Bloom filters, HyperLogLog, probabilistic data structures
-- Multi-region active-active design, conflict resolution (CRDTs)
+- [Time, clocks, ordering (logical, vector, hybrid clocks)](./P2c20.md#2-time-clocks-and-ordering)
+- [Distributed locks, leases, fencing tokens](./P2c20.md#3-leases-fencing-and-coordination-services)
+- [Quorums, read repair, anti-entropy](./P2c20.md#4-quorums-read-repair-and-anti-entropy)
+- [Data consistency vs availability trade-offs in design](./P2c20.md#5-consistency-versus-availability)
+- [Service discovery, coordination services]()
+- [Bloom filters, HyperLogLog, probabilistic data structures](./P2c20.md#6-probabilistic-data-structures)
+- [Multi-region active-active design, conflict resolution (CRDTs)](./P2c20.md#7-crdts-and-conflict-resolution)
 
 ---
 

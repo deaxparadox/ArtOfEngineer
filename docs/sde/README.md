@@ -178,24 +178,24 @@ Metadata: baseline 2 · **P1**
 - [ ] <a id="topic-2-3-3"></a> **[2.3.3](#topic-2-3-3)** [Timeouts and cancellation](QA-2.3.3-timeouts-and-cancellation.md#topic-2-3-3)
 - [ ] <a id="topic-2-3-4"></a> **[2.3.4](#topic-2-3-4)** [Blocking calls in async code and `run_in_executor`](QA-2.3.4-blocking-calls-and-run-in-executor.md#topic-2-3-4)
 - [ ] <a id="topic-2-3-5"></a> **[2.3.5](#topic-2-3-5)** [Async database sessions](QA-2.3.5-async-database-sessions.md#topic-2-3-5)
-- [ ] <a id="topic-2-3-6"></a> **[2.3.6](#topic-2-3-6)** Semaphores, queues, and backpressure
-- [ ] <a id="topic-2-3-7"></a> **[2.3.7](#topic-2-3-7)** SSE vs WebSocket vs polling vs plain HTTP; relate this to your SSE streaming work
+- [ ] <a id="topic-2-3-6"></a> **[2.3.6](#topic-2-3-6)** [Semaphores, queues, and backpressure](QA-2.3.6-semaphores-queues-and-backpressure.md#topic-2-3-6)
+- [ ] <a id="topic-2-3-7"></a> **[2.3.7](#topic-2-3-7)** [SSE vs WebSocket vs polling vs plain HTTP; relate this to your SSE streaming work](QA-2.3.7-sse-websocket-polling-and-http.md#topic-2-3-7)
 
 <a id="topic-2-4"></a>
 
 ### 2.4 Python testing tools
 
-- [ ] <a id="topic-2-4-1"></a> **[2.4.1](#topic-2-4-1)** pytest fixtures
-- [ ] <a id="topic-2-4-2"></a> **[2.4.2](#topic-2-4-2)** Parametrized tests
-- [ ] <a id="topic-2-4-3"></a> **[2.4.3](#topic-2-4-3)** Mocking
-- [ ] <a id="topic-2-4-4"></a> **[2.4.4](#topic-2-4-4)** pytest-asyncio
-- [ ] <a id="topic-2-4-5"></a> **[2.4.5](#topic-2-4-5)** Unit vs integration tests
+- [ ] <a id="topic-2-4-1"></a> **[2.4.1](#topic-2-4-1)** [pytest fixtures](QA-2.4.1-pytest-fixtures.md#topic-2-4-1)
+- [ ] <a id="topic-2-4-2"></a> **[2.4.2](#topic-2-4-2)** [Parametrized tests](QA-2.4.2-parametrized-tests.md#topic-2-4-2)
+- [ ] <a id="topic-2-4-3"></a> **[2.4.3](#topic-2-4-3)** [Mocking](QA-2.4.3-mocking.md#topic-2-4-3)
+- [ ] <a id="topic-2-4-4"></a> **[2.4.4](#topic-2-4-4)** [pytest-asyncio](QA-2.4.4-pytest-asyncio.md#topic-2-4-4)
+- [ ] <a id="topic-2-4-5"></a> **[2.4.5](#topic-2-4-5)** [Unit vs integration tests](QA-2.4.5-unit-vs-integration-tests.md#topic-2-4-5)
 
 <a id="topic-2-5"></a>
 
 ### 2.5 Production Python
 
-- [ ] <a id="topic-2-5-1"></a> **[2.5.1](#topic-2-5-1)** Project structure and dependency boundaries
+- [ ] <a id="topic-2-5-1"></a> **[2.5.1](#topic-2-5-1)** [Project structure and dependency boundaries](QA-2.5.1-project-structure-and-dependency-boundaries.md#topic-2-5-1)
 - [ ] <a id="topic-2-5-2"></a> **[2.5.2](#topic-2-5-2)** Reproducible environments
 - [ ] <a id="topic-2-5-3"></a> **[2.5.3](#topic-2-5-3)** Configuration and logging
 - [ ] <a id="topic-2-5-4"></a> **[2.5.4](#topic-2-5-4)** Resource cleanup
