@@ -196,13 +196,15 @@ Metadata: baseline 2 · **P1**
 ### 2.5 Production Python
 
 - [ ] <a id="topic-2-5-1"></a> **[2.5.1](#topic-2-5-1)** [Project structure and dependency boundaries](QA-2.5.1-project-structure-and-dependency-boundaries.md#topic-2-5-1)
-- [ ] <a id="topic-2-5-2"></a> **[2.5.2](#topic-2-5-2)** Reproducible environments
-- [ ] <a id="topic-2-5-3"></a> **[2.5.3](#topic-2-5-3)** Configuration and logging
-- [ ] <a id="topic-2-5-4"></a> **[2.5.4](#topic-2-5-4)** Resource cleanup
-- [ ] <a id="topic-2-5-5"></a> **[2.5.5](#topic-2-5-5)** Sync and async client lifecycles
-- [ ] <a id="topic-2-5-6"></a> **[2.5.6](#topic-2-5-6)** Inspect framework and library source when behavior is unclear
+- [ ] <a id="topic-2-5-2"></a> **[2.5.2](#topic-2-5-2)** [Reproducible environments](QA-2.5.2-reproducible-environments.md#topic-2-5-2)
+- [ ] <a id="topic-2-5-3"></a> **[2.5.3](#topic-2-5-3)** [Configuration and logging](QA-2.5.3-configuration-and-logging.md#topic-2-5-3)
+- [ ] <a id="topic-2-5-4"></a> **[2.5.4](#topic-2-5-4)** [Resource cleanup](QA-2.5.4-resource-cleanup.md#topic-2-5-4)
+- [ ] <a id="topic-2-5-5"></a> **[2.5.5](#topic-2-5-5)** [Sync and async client lifecycles](QA-2.5.5-sync-and-async-client-lifecycles.md#topic-2-5-5)
+- [ ] <a id="topic-2-5-6"></a> **[2.5.6](#topic-2-5-6)** [Inspect framework and library source when behavior is unclear](QA-2.5.6-inspect-framework-and-library-source.md#topic-2-5-6)
 
 <a id="topic-2-6"></a>
+
+<!-- sde/AGENTS.md instruction changed -->
 
 ### 2.6 Concurrency correctness
 
