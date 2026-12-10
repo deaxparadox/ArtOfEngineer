@@ -217,7 +217,7 @@ Metadata: baseline 2 · **P1**
 
 ### 2.7 Drill
 
-- [ ] <a id="topic-2-7-1"></a> **[2.7.1](#topic-2-7-1)** implement a bounded async ingestion worker
+- [ ] <a id="topic-2-7-1"></a> **[2.7.1](#topic-2-7-1)** [implement a bounded async ingestion worker](QA-2.7.1-bounded-async-ingestion-worker.md#topic-2-7-1)
 - [ ] <a id="topic-2-7-2"></a> **[2.7.2](#topic-2-7-2)** cancel it during processing and prove resources close and work can resume safely
 
 <a id="chapter-3"></a>
