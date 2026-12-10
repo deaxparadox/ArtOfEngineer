@@ -151,33 +151,33 @@ Metadata: baseline 2 · **P1**
 - [ ] <a id="topic-2-1-7"></a> **[2.1.7](#topic-2-1-7)** [Read large files without loading them fully](QA-2.1.7-read-large-files-without-loading-them-fully.md#topic-2-1-7)
 - [ ] <a id="topic-2-1-8"></a> **[2.1.8](#topic-2-1-8)** [Decorators and closures](QA-2.1.8-decorators-and-closures.md#topic-2-1-8)
 - [ ] <a id="topic-2-1-9"></a> **[2.1.9](#topic-2-1-9)** [Preserve decorator metadata with `functools.wraps`](QA-2.1.9-preserve-decorator-metadata-with-functools-wraps.md#topic-2-1-9)
-- [ ] <a id="topic-2-1-10"></a> **[2.1.10](#topic-2-1-10)** Write timing, retry, and caching decorators from scratch
-- [ ] <a id="topic-2-1-11"></a> **[2.1.11](#topic-2-1-11)** Write an argument-type-checking decorator using annotations, `inspect.signature`, and `typing.get_type_hints`; confirm behavior in documentation
-- [ ] <a id="topic-2-1-12"></a> **[2.1.12](#topic-2-1-12)** Magic/dunder methods
-- [ ] <a id="topic-2-1-13"></a> **[2.1.13](#topic-2-1-13)** Dataclasses and `__slots__`
-- [ ] <a id="topic-2-1-14"></a> **[2.1.14](#topic-2-1-14)** Context managers
-- [ ] <a id="topic-2-1-15"></a> **[2.1.15](#topic-2-1-15)** Typing and Protocol
-- [ ] <a id="topic-2-1-16"></a> **[2.1.16](#topic-2-1-16)** Pydantic
-- [ ] <a id="topic-2-1-17"></a> **[2.1.17](#topic-2-1-17)** Exceptions
-- [ ] <a id="topic-2-1-18"></a> **[2.1.18](#topic-2-1-18)** Packaging
+- [ ] <a id="topic-2-1-10"></a> **[2.1.10](#topic-2-1-10)** [Write timing, retry, and caching decorators from scratch](QA-2.1.10-timing-retry-and-caching-decorators.md#topic-2-1-10)
+- [ ] <a id="topic-2-1-11"></a> **[2.1.11](#topic-2-1-11)** [Write an argument-type-checking decorator using annotations, `inspect.signature`, and `typing.get_type_hints`; confirm behavior in documentation](QA-2.1.11-argument-type-checking-decorator.md#topic-2-1-11)
+- [ ] <a id="topic-2-1-12"></a> **[2.1.12](#topic-2-1-12)** [Magic/dunder methods](QA-2.1.12-magic-and-dunder-methods.md#topic-2-1-12)
+- [ ] <a id="topic-2-1-13"></a> **[2.1.13](#topic-2-1-13)** [Dataclasses and `__slots__`](QA-2.1.13-dataclasses-and-slots.md#topic-2-1-13)
+- [ ] <a id="topic-2-1-14"></a> **[2.1.14](#topic-2-1-14)** [Context managers](QA-2.1.14-context-managers.md#topic-2-1-14)
+- [ ] <a id="topic-2-1-15"></a> **[2.1.15](#topic-2-1-15)** [Typing and Protocol](QA-2.1.15-typing-and-protocol.md#topic-2-1-15)
+- [ ] <a id="topic-2-1-16"></a> **[2.1.16](#topic-2-1-16)** [Pydantic](QA-2.1.16-pydantic.md#topic-2-1-16)
+- [ ] <a id="topic-2-1-17"></a> **[2.1.17](#topic-2-1-17)** [Exceptions](QA-2.1.17-exceptions.md#topic-2-1-17)
+- [ ] <a id="topic-2-1-18"></a> **[2.1.18](#topic-2-1-18)** [Packaging](QA-2.1.18-packaging.md#topic-2-1-18)
 
 <a id="topic-2-2"></a>
 
 ### 2.2 Python runtime
 
-- [ ] <a id="topic-2-2-1"></a> **[2.2.1](#topic-2-2-1)** GIL
-- [ ] <a id="topic-2-2-2"></a> **[2.2.2](#topic-2-2-2)** Memory management and garbage collection
-- [ ] <a id="topic-2-2-3"></a> **[2.2.3](#topic-2-2-3)** Threads vs processes vs asyncio: when to use each
+- [ ] <a id="topic-2-2-1"></a> **[2.2.1](#topic-2-2-1)** [GIL](QA-2.2.1-gil.md#topic-2-2-1)
+- [ ] <a id="topic-2-2-2"></a> **[2.2.2](#topic-2-2-2)** [Memory management and garbage collection](QA-2.2.2-memory-management-and-garbage-collection.md#topic-2-2-2)
+- [ ] <a id="topic-2-2-3"></a> **[2.2.3](#topic-2-2-3)** [Threads vs processes vs asyncio: when to use each](QA-2.2.3-threads-processes-and-asyncio.md#topic-2-2-3)
 
 <a id="topic-2-3"></a>
 
 ### 2.3 Async programming
 
-- [ ] <a id="topic-2-3-1"></a> **[2.3.1](#topic-2-3-1)** Event loop and coroutines
-- [ ] <a id="topic-2-3-2"></a> **[2.3.2](#topic-2-3-2)** Tasks, `gather`, and `TaskGroup`
-- [ ] <a id="topic-2-3-3"></a> **[2.3.3](#topic-2-3-3)** Timeouts and cancellation
-- [ ] <a id="topic-2-3-4"></a> **[2.3.4](#topic-2-3-4)** Blocking calls in async code and `run_in_executor`
-- [ ] <a id="topic-2-3-5"></a> **[2.3.5](#topic-2-3-5)** Async database sessions
+- [ ] <a id="topic-2-3-1"></a> **[2.3.1](#topic-2-3-1)** [Event loop and coroutines](QA-2.3.1-event-loop-and-coroutines.md#topic-2-3-1)
+- [ ] <a id="topic-2-3-2"></a> **[2.3.2](#topic-2-3-2)** [Tasks, `gather`, and `TaskGroup`](QA-2.3.2-tasks-gather-and-taskgroup.md#topic-2-3-2)
+- [ ] <a id="topic-2-3-3"></a> **[2.3.3](#topic-2-3-3)** [Timeouts and cancellation](QA-2.3.3-timeouts-and-cancellation.md#topic-2-3-3)
+- [ ] <a id="topic-2-3-4"></a> **[2.3.4](#topic-2-3-4)** [Blocking calls in async code and `run_in_executor`](QA-2.3.4-blocking-calls-and-run-in-executor.md#topic-2-3-4)
+- [ ] <a id="topic-2-3-5"></a> **[2.3.5](#topic-2-3-5)** [Async database sessions](QA-2.3.5-async-database-sessions.md#topic-2-3-5)
 - [ ] <a id="topic-2-3-6"></a> **[2.3.6](#topic-2-3-6)** Semaphores, queues, and backpressure
 - [ ] <a id="topic-2-3-7"></a> **[2.3.7](#topic-2-3-7)** SSE vs WebSocket vs polling vs plain HTTP; relate this to your SSE streaming work
 
