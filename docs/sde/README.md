@@ -218,7 +218,7 @@ Metadata: baseline 2 · **P1**
 ### 2.7 Drill
 
 - [ ] <a id="topic-2-7-1"></a> **[2.7.1](#topic-2-7-1)** [implement a bounded async ingestion worker](QA-2.7.1-bounded-async-ingestion-worker.md#topic-2-7-1)
-- [ ] <a id="topic-2-7-2"></a> **[2.7.2](#topic-2-7-2)** cancel it during processing and prove resources close and work can resume safely
+- [ ] <a id="topic-2-7-2"></a> **[2.7.2](#topic-2-7-2)** [cancel it during processing and prove resources close and work can resume safely](QA-2.7.2-cancellation-cleanup-and-safe-resumption.md#topic-2-7-2)
 
 <a id="chapter-3"></a>
 
@@ -230,8 +230,8 @@ Metadata: baseline 0–1 · **P0** (biggest resume mismatch)
 
 ### 3.1 SQL queries
 
-- [ ] <a id="topic-3-1-1"></a> **[3.1.1](#topic-3-1-1)** SELECT and WHERE
-- [ ] <a id="topic-3-1-2"></a> **[3.1.2](#topic-3-1-2)** GROUP BY and HAVING
+- [ ] <a id="topic-3-1-1"></a> **[3.1.1](#topic-3-1-1)** [SELECT and WHERE](QA-3.1.1-select-and-where.md#topic-3-1-1)
+- [ ] <a id="topic-3-1-2"></a> **[3.1.2](#topic-3-1-2)** [GROUP BY and HAVING](QA-3.1.2-group-by-and-having.md#topic-3-1-2)
 - [ ] <a id="topic-3-1-3"></a> **[3.1.3](#topic-3-1-3)** JOIN types, self-joins, and anti-joins
 - [ ] <a id="topic-3-1-4"></a> **[3.1.4](#topic-3-1-4)** Subqueries and CTEs, including recursive CTEs
 - [ ] <a id="topic-3-1-5"></a> **[3.1.5](#topic-3-1-5)** Window functions
