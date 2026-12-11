@@ -206,13 +206,16 @@
 
 ### Chapter 20: Advanced Distributed Systems Concepts
 
-- [Time, clocks, ordering (logical, vector, hybrid clocks)](./P2c20.md#2-time-clocks-and-ordering)
-- [Distributed locks, leases, fencing tokens](./P2c20.md#3-leases-fencing-and-coordination-services)
-- [Quorums, read repair, anti-entropy](./P2c20.md#4-quorums-read-repair-and-anti-entropy)
-- [Data consistency vs availability trade-offs in design](./P2c20.md#5-consistency-versus-availability)
-- [Service discovery, coordination services]()
-- [Bloom filters, HyperLogLog, probabilistic data structures](./P2c20.md#6-probabilistic-data-structures)
-- [Multi-region active-active design, conflict resolution (CRDTs)](./P2c20.md#7-crdts-and-conflict-resolution)
+
+- [The Opening Hook and the Method](./P2c20.md#1-the-opening-hook-and-the-method)
+- [Time, Clocks and Ordering](./P2c20.md#2-time-clocks-and-ordering)
+- [Leases, Fencing and Coordination Services](./P2c20.md#3-leases-fencing-and-coordination-services)
+- [Quorums, Read Repair and Anti-Entropy](./P2c20.md#4-quorums-read-repair-and-anti-entropy)
+- [Consistency Versus Availability](./P2c20.md#5-consistency-versus-availability)
+- [Probabilistic Data Structures](./P2c20.md#6-probabilistic-data-structures)
+- [CRDTs and Conflict Resolution](./P2c20.md#7-crdts-and-conflict-resolution)
+- [Multi-Region Active-Active Design](./P2c20.md#8-multi-region-active-active-design)
+- [Takeaway](./P2c20.md#9-takeaway)
 
 ---
 
