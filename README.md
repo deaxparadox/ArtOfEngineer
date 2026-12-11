@@ -17,7 +17,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 <a id="backend"></a>
 
 <details>
-<summary>Backend</summary>
+<summary><h3>Backend</h3></summary>
 
 [Full Backend roadmap](docs/backend/README.md)
 
@@ -147,7 +147,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 <a id="genai"></a>
 
 <details>
-<summary>GenAI</summary>
+<summary><h3>GenAI</h3></summary>
 
 [Full GenAI roadmap](docs/gen_ai/README.md)
 
@@ -200,7 +200,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 <a id="python"></a>
 
 <details>
-<summary>Python</summary>
+<summary><h3>Python</h3></summary>
 
 [Full Python roadmap](docs/python/README.md)
 
@@ -609,7 +609,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 <a id="rust"></a>
 
 <details>
-<summary>Rust</summary>
+<summary><h3>Rust</h3></summary>
 
 [Full Rust roadmap](docs/rust/README.md)
 
@@ -641,7 +641,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 <a id="sde"></a>
 
 <details>
-<summary>SDE</summary>
+<summary><h3>SDE</h3></summary>
 
 [Full SDE roadmap](docs/sde/README.md)
 
