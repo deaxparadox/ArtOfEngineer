@@ -23,6 +23,10 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 [Full Backend roadmap](docs/backend/README.md)
 
+
+<details>
+<summary>Part 1: Database</summary>
+<blockquote>
 <details>
 <summary>Chapter 5: Database Fundamentals</summary>
 
@@ -30,122 +34,133 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 - [5.2 Block, object, and file storage](docs/backend/p1c5.2-block-object-and-file-storage.md)
 
 </details>
-
-<details>
-<summary>Chapter 15: System Design Fundamentals</summary>
-
-- [High-level vs low-level design](docs/backend/p2c151.md)
-- [Functional vs non-functional requirements](docs/backend/p2c152.md)
-- [Scalability, availability, reliability, latency, and throughput](docs/backend/p2c153.md)
-- [SLI, SLO, SLA, and error budgets](docs/backend/p2c154.md)
-- [Back-of-the-envelope estimation](docs/backend/p2c155.md)
-- [A framework for approaching system design problems](docs/backend/p2c156.md)
-
-</details>
-
-<details>
-<summary>Chapter 16: API Design</summary>
-
-- [REST principles, resources, safe methods, and idempotency](docs/backend/p2c161.md)
-- [Versioning, pagination, filtering, sorting, and error formats](docs/backend/p2c162.md)
-- [OpenAPI and API-first design](docs/backend/p2c163.md)
-- [GraphQL, resolvers, batching, and the N+1 problem](docs/backend/p2c164.md)
-- [WebSockets and server-sent events](docs/backend/p2c166.md)
-- [Webhooks](docs/backend/p2c167.md)
-- [Idempotency keys, retries, and timeouts](docs/backend/p2c168.md)
-- [Backward compatibility and deprecation](docs/backend/p2c169.md)
-
-</details>
-
-<details>
-<summary>Chapter 17: Load Balancing, Proxies, and Traffic Management</summary>
-
-[Read the chapter](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md)
-
-- [Layer 4 vs Layer 7 load balancing](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#32-layer-4-versus-layer-7-in-motion)
-- [Load-balancing algorithms](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#33-algorithms-how-the-balancer-chooses)
-- [Health checks, sticky sessions, and session management](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#34-health-checks-and-keeping-bad-servers-out)
-- [Reverse proxies, API gateways, and service meshes](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#36-reverse-proxies-gateways-and-meshes-in-practice)
-- [CDNs and edge delivery](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#37-cdn-and-edge-delivery)
-- [Rate-limiting algorithms](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#38-rate-limiting-the-algorithms)
-- [Throttling, backpressure, and load shedding](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#39-throttling-backpressure-and-load-shedding)
-
-</details>
-
-<details>
-<summary>Chapter 18: Resilience Patterns</summary>
-
-[Read the chapter](docs/backend/p2c18-Resilience-Patterns.md)
-
-- [Timeouts](docs/backend/p2c18-Resilience-Patterns.md#1-the-opening-headache-and-timeouts)
-- [Retries, exponential backoff, and jitter](docs/backend/p2c18-Resilience-Patterns.md#2-retries-exponential-backoff-and-jitter)
-- [Circuit breakers and bulkheads](docs/backend/p2c18-Resilience-Patterns.md#3-circuit-breakers-and-bulkheads)
-- [Fallbacks and graceful degradation](docs/backend/p2c18-Resilience-Patterns.md#4-fallbacks-and-graceful-degradation)
-- [Redundancy, failover, and multi-region design](docs/backend/p2c18-Resilience-Patterns.md#5-redundancy-failover-multi-az-and-multi-region-design)
-- [Health checks and heartbeats](docs/backend/p2c18-Resilience-Patterns.md#6-health-checks-and-heartbeats)
-- [Idempotency and exactly-once illusions](docs/backend/p2c18-Resilience-Patterns.md#7-idempotency-and-the-exactly-once-illusion)
-- [Dead letter queues](docs/backend/p2c18-Resilience-Patterns.md#8-dead-letter-queues)
-- [Chaos and failure-mode thinking](docs/backend/p2c18-Resilience-Patterns.md#9-chaos-and-failure-mode-thinking)
-
-</details>
-
-<details>
-<summary>Chapter 19: Large-Scale Design Case Studies</summary>
-
-[Read the chapter](docs/backend/p2c19.md)
-
-- [URL shortener](docs/backend/p2c19.md#2-case-study-1-url-shortener)
-- [Rate limiter](docs/backend/p2c19.md#3-case-study-2-rate-limiter)
-- [Key-value store](docs/backend/p2c19.md#4-case-study-3-key-value-store)
-- [Chat and messaging](docs/backend/p2c19.md#5-case-study-4-chat-and-messaging-system)
-- [Notifications](docs/backend/p2c19.md#6-case-study-5-notification-system)
-- [News feed and timeline](docs/backend/p2c19.md#7-case-study-6-news-feed-and-timeline)
-- [Social graph](docs/backend/p2c19.md#8-case-study-7-social-graph)
-- [File storage and sharing](docs/backend/p2c19.md#9-case-study-8-file-storage-and-sharing)
-- [Video streaming](docs/backend/p2c19.md#10-case-study-9-video-streaming)
-- [Ride-hailing and location services](docs/backend/p2c19.md#11-case-study-10-ride-hailing-and-location-services)
-- [Search autocomplete](docs/backend/p2c19.md#12-case-study-11-search-autocomplete)
-- [Payments](docs/backend/p2c19.md#13-case-study-12-payment-system)
-- [Ticket and seat booking](docs/backend/p2c19.md#14-case-study-13-ticket-and-seat-booking)
-- [Web crawler](docs/backend/p2c19.md#15-case-study-14-web-crawler)
-- [Distributed ID generator](docs/backend/p2c19.md#16-case-study-15-distributed-id-generator)
-- [Distributed lock service](docs/backend/p2c19.md#17-case-study-16-distributed-lock-service)
-- [Systems with LLM and RAG components](docs/backend/p2c19.md#18-case-study-17-systems-with-llm-and-rag-components)
-
-</details>
-
-<details>
-<summary>Chapter 20: Advanced Distributed Systems Concepts</summary>
-
-[Read the chapter](docs/backend/P2c20.md)
-
-- [Time, clocks, and ordering](docs/backend/P2c20.md#2-time-clocks-and-ordering)
-- [Leases, fencing, and coordination services](docs/backend/P2c20.md#3-leases-fencing-and-coordination-services)
-- [Quorums, read repair, and anti-entropy](docs/backend/P2c20.md#4-quorums-read-repair-and-anti-entropy)
-- [Consistency vs availability](docs/backend/P2c20.md#5-consistency-versus-availability)
-- [Probabilistic data structures](docs/backend/P2c20.md#6-probabilistic-data-structures)
-- [CRDTs and conflict resolution](docs/backend/P2c20.md#7-crdts-and-conflict-resolution)
-- [Multi-region active-active design](docs/backend/P2c20.md#8-multi-region-active-active-design)
-
-</details>
-
-<details>
-<summary>Chapter 21: Object-Oriented Design Foundations</summary>
-
-[Read the chapter](docs/backend/p2c21.md)
-
-- [Objects, classes, and encapsulation](docs/backend/p2c21.md#2-objects-classes-and-encapsulation)
-- [Constructors and keeping objects valid](docs/backend/p2c21.md#3-constructors-and-keeping-objects-valid)
-- [Abstraction, interfaces, and abstract types](docs/backend/p2c21.md#4-abstraction-interfaces-and-abstract-types)
-- [Polymorphism](docs/backend/p2c21.md#5-polymorphism)
-- [Inheritance and its limits](docs/backend/p2c21.md#6-inheritance-and-its-limits)
-- [Association, aggregation, and composition](docs/backend/p2c21.md#7-association-aggregation-and-composition)
-- [Procedural vs object-oriented thinking](docs/backend/p2c21.md#8-procedural-versus-object-oriented-thinking)
-
-</details>
-
 </blockquote>
+</details>
 
+
+<details>
+  <summary> Part 2: System Design, High-Level Design (HLD)</summary>
+  <blockquote>
+  <details>
+  <summary>Chapter 15: System Design Fundamentals</summary>
+
+  - [High-level vs low-level design](docs/backend/p2c151.md)
+  - [Functional vs non-functional requirements](docs/backend/p2c152.md)
+  - [Scalability, availability, reliability, latency, and throughput](docs/backend/p2c153.md)
+  - [SLI, SLO, SLA, and error budgets](docs/backend/p2c154.md)
+  - [Back-of-the-envelope estimation](docs/backend/p2c155.md)
+  - [A framework for approaching system design problems](docs/backend/p2c156.md)
+
+  </details>
+
+  <details>
+  <summary>Chapter 16: API Design</summary>
+
+  - [REST principles, resources, safe methods, and idempotency](docs/backend/p2c161.md)
+  - [Versioning, pagination, filtering, sorting, and error formats](docs/backend/p2c162.md)
+  - [OpenAPI and API-first design](docs/backend/p2c163.md)
+  - [GraphQL, resolvers, batching, and the N+1 problem](docs/backend/p2c164.md)
+  - [WebSockets and server-sent events](docs/backend/p2c166.md)
+  - [Webhooks](docs/backend/p2c167.md)
+  - [Idempotency keys, retries, and timeouts](docs/backend/p2c168.md)
+  - [Backward compatibility and deprecation](docs/backend/p2c169.md)
+
+  </details>
+
+  <details>
+  <summary>Chapter 17: Load Balancing, Proxies, and Traffic Management</summary>
+
+  [Read the chapter](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md)
+
+  - [Layer 4 vs Layer 7 load balancing](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#32-layer-4-versus-layer-7-in-motion)
+  - [Load-balancing algorithms](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#33-algorithms-how-the-balancer-chooses)
+  - [Health checks, sticky sessions, and session management](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#34-health-checks-and-keeping-bad-servers-out)
+  - [Reverse proxies, API gateways, and service meshes](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#36-reverse-proxies-gateways-and-meshes-in-practice)
+  - [CDNs and edge delivery](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#37-cdn-and-edge-delivery)
+  - [Rate-limiting algorithms](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#38-rate-limiting-the-algorithms)
+  - [Throttling, backpressure, and load shedding](docs/backend/p2c17-Load-Balancing-Proxies-and-Traffic-Management.md#39-throttling-backpressure-and-load-shedding)
+
+  </details>
+
+  <details>
+  <summary>Chapter 18: Resilience Patterns</summary>
+
+  [Read the chapter](docs/backend/p2c18-Resilience-Patterns.md)
+
+  - [Timeouts](docs/backend/p2c18-Resilience-Patterns.md#1-the-opening-headache-and-timeouts)
+  - [Retries, exponential backoff, and jitter](docs/backend/p2c18-Resilience-Patterns.md#2-retries-exponential-backoff-and-jitter)
+  - [Circuit breakers and bulkheads](docs/backend/p2c18-Resilience-Patterns.md#3-circuit-breakers-and-bulkheads)
+  - [Fallbacks and graceful degradation](docs/backend/p2c18-Resilience-Patterns.md#4-fallbacks-and-graceful-degradation)
+  - [Redundancy, failover, and multi-region design](docs/backend/p2c18-Resilience-Patterns.md#5-redundancy-failover-multi-az-and-multi-region-design)
+  - [Health checks and heartbeats](docs/backend/p2c18-Resilience-Patterns.md#6-health-checks-and-heartbeats)
+  - [Idempotency and exactly-once illusions](docs/backend/p2c18-Resilience-Patterns.md#7-idempotency-and-the-exactly-once-illusion)
+  - [Dead letter queues](docs/backend/p2c18-Resilience-Patterns.md#8-dead-letter-queues)
+  - [Chaos and failure-mode thinking](docs/backend/p2c18-Resilience-Patterns.md#9-chaos-and-failure-mode-thinking)
+
+  </details>
+
+  <details>
+  <summary>Chapter 19: Large-Scale Design Case Studies</summary>
+
+  [Read the chapter](docs/backend/p2c19.md)
+
+  - [URL shortener](docs/backend/p2c19.md#2-case-study-1-url-shortener)
+  - [Rate limiter](docs/backend/p2c19.md#3-case-study-2-rate-limiter)
+  - [Key-value store](docs/backend/p2c19.md#4-case-study-3-key-value-store)
+  - [Chat and messaging](docs/backend/p2c19.md#5-case-study-4-chat-and-messaging-system)
+  - [Notifications](docs/backend/p2c19.md#6-case-study-5-notification-system)
+  - [News feed and timeline](docs/backend/p2c19.md#7-case-study-6-news-feed-and-timeline)
+  - [Social graph](docs/backend/p2c19.md#8-case-study-7-social-graph)
+  - [File storage and sharing](docs/backend/p2c19.md#9-case-study-8-file-storage-and-sharing)
+  - [Video streaming](docs/backend/p2c19.md#10-case-study-9-video-streaming)
+  - [Ride-hailing and location services](docs/backend/p2c19.md#11-case-study-10-ride-hailing-and-location-services)
+  - [Search autocomplete](docs/backend/p2c19.md#12-case-study-11-search-autocomplete)
+  - [Payments](docs/backend/p2c19.md#13-case-study-12-payment-system)
+  - [Ticket and seat booking](docs/backend/p2c19.md#14-case-study-13-ticket-and-seat-booking)
+  - [Web crawler](docs/backend/p2c19.md#15-case-study-14-web-crawler)
+  - [Distributed ID generator](docs/backend/p2c19.md#16-case-study-15-distributed-id-generator)
+  - [Distributed lock service](docs/backend/p2c19.md#17-case-study-16-distributed-lock-service)
+  - [Systems with LLM and RAG components](docs/backend/p2c19.md#18-case-study-17-systems-with-llm-and-rag-components)
+
+  </details>
+
+  <details>
+  <summary>Chapter 20: Advanced Distributed Systems Concepts</summary>
+
+  [Read the chapter](docs/backend/P2c20.md)
+
+  - [Time, clocks, and ordering](docs/backend/P2c20.md#2-time-clocks-and-ordering)
+  - [Leases, fencing, and coordination services](docs/backend/P2c20.md#3-leases-fencing-and-coordination-services)
+  - [Quorums, read repair, and anti-entropy](docs/backend/P2c20.md#4-quorums-read-repair-and-anti-entropy)
+  - [Consistency vs availability](docs/backend/P2c20.md#5-consistency-versus-availability)
+  - [Probabilistic data structures](docs/backend/P2c20.md#6-probabilistic-data-structures)
+  - [CRDTs and conflict resolution](docs/backend/P2c20.md#7-crdts-and-conflict-resolution)
+  - [Multi-region active-active design](docs/backend/P2c20.md#8-multi-region-active-active-design)
+
+  </details>
+  </blockquote>
+  </details>
+
+  <details>
+  <summary>Part 3: Low-Level Design (LLD)</summary>
+  <blockquote>
+  <details>
+  <summary>Chapter 21: Object-Oriented Design Foundations</summary>
+
+  [Read the chapter](docs/backend/p2c21.md)
+
+  - [Objects, classes, and encapsulation](docs/backend/p2c21.md#2-objects-classes-and-encapsulation)
+  - [Constructors and keeping objects valid](docs/backend/p2c21.md#3-constructors-and-keeping-objects-valid)
+  - [Abstraction, interfaces, and abstract types](docs/backend/p2c21.md#4-abstraction-interfaces-and-abstract-types)
+  - [Polymorphism](docs/backend/p2c21.md#5-polymorphism)
+  - [Inheritance and its limits](docs/backend/p2c21.md#6-inheritance-and-its-limits)
+  - [Association, aggregation, and composition](docs/backend/p2c21.md#7-association-aggregation-and-composition)
+  - [Procedural vs object-oriented thinking](docs/backend/p2c21.md#8-procedural-versus-object-oriented-thinking)
+
+  </details>
+  </blockquote>
+  </details>
+  </blockquote>
 </details>
 
 ---
