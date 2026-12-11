@@ -55,28 +55,28 @@
 
 ### Chapter 4: Deep Learning Fundamentals
 
-- 4.1 Perceptron and multilayer perceptron
-- 4.2 Activation functions
-- 4.3 Forward pass and backpropagation
-- 4.4 Weight initialization
-- 4.5 Normalization (batch norm, layer norm)
-- 4.6 Dropout
-- 4.7 PyTorch: tensors, autograd, `nn.Module`, training loop
-- 4.8 Convolutional neural networks
-- 4.9 RNN, LSTM, GRU
-- 4.10 Sequence-to-sequence models
-- 4.11 Word embeddings (word2vec, GloVe)
+- [4.1 Perceptron and multilayer perceptron](./QA-Deep-Learning-Fundamentals.md#41-perceptron-and-multilayer-perceptron)
+- [4.2 Activation functions](./QA-Deep-Learning-Fundamentals.md#42-activation-functions)
+- [4.3 Forward pass and backpropagation](./QA-Deep-Learning-Fundamentals.md#43-forward-pass-and-backpropagation)
+- [4.4 Weight initialization](./QA-Deep-Learning-Fundamentals.md#44-weight-initialization)
+- [4.5 Normalization (batch norm, layer norm)](./QA-Deep-Learning-Fundamentals.md#45-normalization-batch-norm-layer-norm)
+- [4.6 Dropout](./QA-Deep-Learning-Fundamentals.md#46-dropout)
+- [4.7 PyTorch: tensors, autograd, `nn.Module`, training loop](./QA-Deep-Learning-Fundamentals.md#47-pytorch-tensors-autograd-nnmodule-training-loop)
+- [4.8 Convolutional neural networks](./QA-Deep-Learning-Fundamentals.md#48-convolutional-neural-networks)
+- [4.9 RNN, LSTM, GRU](./QA-Deep-Learning-Fundamentals.md#49-rnn-lstm-gru)
+- [4.10 Sequence-to-sequence models](./QA-Deep-Learning-Fundamentals.md#410-sequence-to-sequence-models)
+- [4.11 Word embeddings (word2vec, GloVe)](./QA-Deep-Learning-Fundamentals.md#411-word-embeddings-word2vec-glove)
 
 ## PART II: Transformers and Large Language Models
 
 ### Chapter 5: Text Representation
 
-- 5.1 Tokenization
-    - 5.1.1 Byte-Pair Encoding (BPE)
-    - 5.1.2 WordPiece
-    - 5.1.3 Unigram / SentencePiece
-- 5.2 Vocabulary and special tokens
-- 5.3 Token embeddings
+- [5.1 Tokenization](./QA-Text-Representation.md#)
+    - [5.1.1 Byte-Pair Encoding (BPE)](./QA-Text-Representation.md#511-byte-pair-encoding-bpe)
+    - [5.1.2 WordPiece](./QA-Text-Representation.md#512-wordpiece)
+    - [5.1.3 Unigram / SentencePiece](./QA-Text-Representation.md#513-unigram-and-sentencepiece)
+- [5.2 Vocabulary and special tokens](./QA-Text-Representation.md#52-vocabulary-and-special-tokens)
+- [5.3 Token embeddings](./QA-Text-Representation.md#53-token-embeddings)
 
 ### Chapter 6: The Transformer Architecture
 
