@@ -232,28 +232,28 @@ Metadata: baseline 0–1 · **P0** (biggest resume mismatch)
 
 - [ ] <a id="topic-3-1-1"></a> **[3.1.1](#topic-3-1-1)** [SELECT and WHERE](QA-3.1.1-select-and-where.md#topic-3-1-1)
 - [ ] <a id="topic-3-1-2"></a> **[3.1.2](#topic-3-1-2)** [GROUP BY and HAVING](QA-3.1.2-group-by-and-having.md#topic-3-1-2)
-- [ ] <a id="topic-3-1-3"></a> **[3.1.3](#topic-3-1-3)** JOIN types, self-joins, and anti-joins
-- [ ] <a id="topic-3-1-4"></a> **[3.1.4](#topic-3-1-4)** Subqueries and CTEs, including recursive CTEs
-- [ ] <a id="topic-3-1-5"></a> **[3.1.5](#topic-3-1-5)** Window functions
-- [ ] <a id="topic-3-1-6"></a> **[3.1.6](#topic-3-1-6)** NULL semantics
-- [ ] <a id="topic-3-1-7"></a> **[3.1.7](#topic-3-1-7)** Set operations
+- [ ] <a id="topic-3-1-3"></a> **[3.1.3](#topic-3-1-3)** [JOIN types, self-joins, and anti-joins](QA-3.1.3-join-types-self-joins-and-anti-joins.md#topic-3-1-3)
+- [ ] <a id="topic-3-1-4"></a> **[3.1.4](#topic-3-1-4)** [Subqueries and CTEs, including recursive CTEs](QA-3.1.4-subqueries-and-ctes-including-recursive-ctes.md#topic-3-1-4)
+- [ ] <a id="topic-3-1-5"></a> **[3.1.5](#topic-3-1-5)** [Window functions](QA-3.1.5-window-functions.md#topic-3-1-5)
+- [ ] <a id="topic-3-1-6"></a> **[3.1.6](#topic-3-1-6)** [NULL semantics](QA-3.1.6-null-semantics.md#topic-3-1-6)
+- [ ] <a id="topic-3-1-7"></a> **[3.1.7](#topic-3-1-7)** [Set operations](QA-3.1.7-set-operations.md#topic-3-1-7)
 
 <a id="topic-3-2"></a>
 
 ### 3.2 Data modelling
 
-- [ ] <a id="topic-3-2-1"></a> **[3.2.1](#topic-3-2-1)** Keys and constraints
-- [ ] <a id="topic-3-2-2"></a> **[3.2.2](#topic-3-2-2)** Normalization from 1NF–3NF and when to denormalize
-- [ ] <a id="topic-3-2-3"></a> **[3.2.3](#topic-3-2-3)** Many-to-many relationships
-- [ ] <a id="topic-3-2-4"></a> **[3.2.4](#topic-3-2-4)** Multi-tenancy: tenant_id, schema-per-tenant, and row-level security (RLS)
-- [ ] <a id="topic-3-2-5"></a> **[3.2.5](#topic-3-2-5)** Soft deletes and audit columns
+- [ ] <a id="topic-3-2-1"></a> **[3.2.1](#topic-3-2-1)** [Keys and constraints](QA-3.2.1-keys-and-constraints.md#topic-3-2-1)
+- [ ] <a id="topic-3-2-2"></a> **[3.2.2](QA-3.2.2-normalization-1nf-3nf-and-denormalization.md#topic-3-2-2)** Normalization from 1NF–3NF and when to denormalize
+- [ ] <a id="topic-3-2-3"></a> **[3.2.3](QA-3.2.3-many-to-many-relationships.md#topic-3-2-3)** Many-to-many relationships
+- [ ] <a id="topic-3-2-4"></a> **[3.2.4](QA-3.2.4-multi-tenancy-tenant-id-schema-per-tenant-and-rls.md#topic-3-2-4)** Multi-tenancy: tenant_id, schema-per-tenant, and row-level security (RLS)
+- [ ] <a id="topic-3-2-5"></a> **[3.2.5](QA-3.2.5-soft-deletes-and-audit-columns.md#topic-3-2-5)** Soft deletes and audit columns
 
 <a id="topic-3-3"></a>
 
 ### 3.3 Database performance
 
-- [ ] <a id="topic-3-3-1"></a> **[3.3.1](#topic-3-3-1)** B-tree indexes
-- [ ] <a id="topic-3-3-2"></a> **[3.3.2](#topic-3-3-2)** Composite indexes and leftmost-prefix behavior
+- [ ] <a id="topic-3-3-1"></a> **[3.3.1](QA-3.3.1-b-tree-indexes.md#topic-3-3-1)** B-tree indexes
+- [ ] <a id="topic-3-3-2"></a> **[3.3.2](QA-3.3.2-composite-indexes-and-leftmost-prefix-behavior.md#topic-3-3-2)** Composite indexes and leftmost-prefix behavior
 - [ ] <a id="topic-3-3-3"></a> **[3.3.3](#topic-3-3-3)** Partial and covering indexes
 - [ ] <a id="topic-3-3-4"></a> **[3.3.4](#topic-3-3-4)** EXPLAIN ANALYZE
 - [ ] <a id="topic-3-3-5"></a> **[3.3.5](#topic-3-3-5)** N+1 queries: causes, detection, and fixes

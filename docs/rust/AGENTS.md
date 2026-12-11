@@ -82,6 +82,8 @@ Technical depth should emerge through the scenario. Explain necessary assumption
 
 Contracts, specification-style summaries, and lists of guarantees have a supporting role. They must not become the organizing structure of the main explanation or replace a walkthrough. Keep setup details concise and close to the code that needs them. Place additional implementation qualifications and advanced extensions after the core idea has been developed.
 
+Never compress a long section into a summary to fit a page. If the full explanation will not fit, split the section into x.x.x pages. Each page keeps its complete reasoning, examples, and traced code.
+
 Address misconceptions through an example or plausible attempt that reveals why the belief fails. Where several components cooperate, explain which one provides a property and how the others depend on it. The target role sets the eventual depth; build the prerequisites needed to reach it.
 
 # Implementation and Practical Evidence

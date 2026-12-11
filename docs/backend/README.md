@@ -145,37 +145,24 @@
 
 ### Chapter 15: System Design Fundamentals
 
-[HLD vs LLD (scope, audience, outputs)](https://app.notion.com/p/HLD-vs-LLD-scope-audience-outputs-415548dfddf380f1b9f4ef83bd3c7756?pvs=21)
-
-[Functional vs non-functional requirements](https://app.notion.com/p/Functional-vs-non-functional-requirements-415548dfddf38065aa5ce03d183d6afb?pvs=21)
-
-[Scalability (vertical vs horizontal), availability, reliability, fault tolerance, maintainability, latency vs throughput](https://app.notion.com/p/Scalability-vertical-vs-horizontal-availability-reliability-fault-tolerance-maintainability-l-415548dfddf380069da0e1b0b783d9d3?pvs=21)
-
-[SLI, SLO, SLA, error budgets](https://app.notion.com/p/SLI-SLO-SLA-error-budgets-416548dfddf38093808dfe95d9c8c5f0?pvs=21)
-
-[Back-of-the-envelope estimation (QPS, storage, bandwidth, memory)](https://app.notion.com/p/Back-of-the-envelope-estimation-QPS-storage-bandwidth-memory-416548dfddf38026be40f69c043f6ea6?pvs=21)
-
-[A framework for design problems: clarify requirements, estimate scale, high-level architecture, component breakdown, data flow, storage, consistency model, bottlenecks, trade-offs, future scaling](https://app.notion.com/p/A-framework-for-design-problems-clarify-requirements-estimate-scale-high-level-architecture-comp-417548dfddf380498d7ce41061c738f4?pvs=21)
+- [HLD vs LLD (scope, audience, outputs)](./p2c151.md)
+- [Functional vs non-functional requirements](./p2c152.md)
+- [Scalability (vertical vs horizontal), availability, reliability, fault tolerance, maintainability, latency vs throughput](./p2c153.md)
+- [SLI, SLO, SLA, error budgets](./p2c154.md)
+- [Back-of-the-envelope estimation (QPS, storage, bandwidth, memory)](./p2c155.md)
+- [A framework for design problems: clarify requirements, estimate scale, high-level architecture, component breakdown, data flow, storage, consistency model, bottlenecks, trade-offs, future scaling](./p2c156.md)
 
 ### Chapter 16: API Design
 
-[REST principles, resource modeling, idempotency, safe methods](https://app.notion.com/p/REST-principles-resource-modeling-idempotency-safe-methods-417548dfddf380ed98bcef182e474412?pvs=21)
-
-[Versioning, pagination, filtering, sorting, error formats, rate-limit headers](https://app.notion.com/p/Versioning-pagination-filtering-sorting-error-formats-rate-limit-headers-428548dfddf38035ae4fde8123228fbd?pvs=21)
-
-[OpenAPI specification, API-first design](https://app.notion.com/p/OpenAPI-specification-API-first-design-428548dfddf3801091e9dd35c33c4bf3?pvs=21)
-
-[GraphQL (schemas, resolvers, N+1, batching)](https://app.notion.com/p/GraphQL-schemas-resolvers-N-1-batching-428548dfddf38057801ccc28a070657a?pvs=21)
-
-- gRPC and Protocol Buffers, streaming RPC
-
-[WebSockets and server-sent events for real-time APIs](https://app.notion.com/p/WebSockets-and-server-sent-events-for-real-time-APIs-428548dfddf3803ca665cefe98693e73?pvs=21)
-
-[Webhooks](https://app.notion.com/p/Webhooks-428548dfddf3806a93fff5ef6fc28e14?pvs=21)
-
-[Idempotency keys, retries, timeouts](https://app.notion.com/p/Idempotency-keys-retries-timeouts-428548dfddf380cb81e6fb8e86c900eb?pvs=21)
-
-[Backward compatibility and deprecation policy](https://app.notion.com/p/Backward-compatibility-and-deprecation-policy-428548dfddf38028886cf34bf5b2d00d?pvs=21)
+- [REST principles, resource modeling, idempotency, safe methods](./p2c161.md)
+- [Versioning, pagination, filtering, sorting, error formats, rate-limit headers](./p2c162.md)
+- [OpenAPI specification, API-first design](./p2c163.md)
+- [GraphQL (schemas, resolvers, N+1, batching)](./p2c164.md)
+- [gRPC and Protocol Buffers, streaming RPC](\./p2c165.md)
+- [WebSockets and server-sent events for real-time APIs](./p2c165.md)
+- [Webhooks](./p2c167.md)
+- [Idempotency keys, retries, timeouts](./p2c168.md)
+- [Backward compatibility and deprecation policy](./p2c169.md)
 
 ### Chapter 17: Load Balancing, Proxies, and Traffic Management
 
@@ -233,10 +220,15 @@
 
 ### Chapter 21: Object-Oriented Design Foundations
 
-- Classes, objects, encapsulation, inheritance, abstraction, polymorphism
-- Association, aggregation, composition
-- Constructors, interfaces, abstract types
-- Procedural vs object-oriented thinking
+- [The Opening Hook and the Method](./p2c21.md#1-the-opening-hook-and-the-method)
+- [Objects, Classes and Encapsulation](./p2c21.md#2-objects-classes-and-encapsulation)
+- [Constructors and Keeping Objects Valid](./p2c21.md#3-constructors-and-keeping-objects-valid)
+- [Abstraction: Interfaces and Abstract Types](./p2c21.md#4-abstraction-interfaces-and-abstract-types)
+- [Polymorphism](./p2c21.md#5-polymorphism)
+- [Inheritance and Its Limits](./p2c21.md#6-inheritance-and-its-limits)
+- [Association, Aggregation and Composition](./p2c21.md#7-association-aggregation-and-composition)
+- [Procedural Versus Object-Oriented Thinking](./p2c21.md#8-procedural-versus-object-oriented-thinking)
+- [Takeaway](./p2c21.md#9-takeaway)
 
 ### Chapter 22: UML and Modeling
 
