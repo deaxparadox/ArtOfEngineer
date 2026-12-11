@@ -25,7 +25,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 
 <details>
-<summary>Part 1: Database</summary>
+<summary><h4>Part 1: Database</h4></summary>
 <blockquote>
 <details>
 <summary>Chapter 5: Database Fundamentals</summary>
@@ -39,7 +39,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 
 <details>
-  <summary> Part 2: System Design, High-Level Design (HLD)</summary>
+  <summary><h4>Part 2: System Design, High-Level Design (HLD)</h4></summary>
   <blockquote>
   <details>
   <summary>Chapter 15: System Design Fundamentals</summary>
@@ -142,7 +142,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
   </details>
 
   <details>
-  <summary>Part 3: Low-Level Design (LLD)</summary>
+  <summary><h4>Part 3: Low-Level Design (LLD)</h4></summary>
   <blockquote>
   <details>
   <summary>Chapter 21: Object-Oriented Design Foundations</summary>
