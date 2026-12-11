@@ -19,6 +19,8 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 <details>
 <summary><h3>Backend</h3></summary>
 
+<blockquote>
+
 [Full Backend roadmap](docs/backend/README.md)
 
 <details>
@@ -142,12 +144,18 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 </details>
 
+</blockquote>
+
 </details>
+
+---
 
 <a id="genai"></a>
 
 <details>
 <summary><h3>GenAI</h3></summary>
+
+<blockquote>
 
 [Full GenAI roadmap](docs/gen_ai/README.md)
 
@@ -195,16 +203,22 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 </details>
 
+</blockquote>
+
 </details>
+
+---
 
 <a id="python"></a>
 
 <details>
 <summary><h3>Python</h3></summary>
 
+<blockquote>
+
 [Full Python roadmap](docs/python/README.md)
 
-### Part 1: Python Basics
+#### Part 1: Python Basics
 
 <details>
 <summary>Chapter 1: First Program and Syntax</summary>
@@ -406,7 +420,7 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 </details>
 
-### Part 2: Intermediate Python
+#### Part 2: Intermediate Python
 
 <details>
 <summary>Chapter 15: Object-Oriented Programming</summary>
@@ -604,12 +618,18 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 </details>
 
+</blockquote>
+
 </details>
+
+---
 
 <a id="rust"></a>
 
 <details>
 <summary><h3>Rust</h3></summary>
+
+<blockquote>
 
 [Full Rust roadmap](docs/rust/README.md)
 
@@ -636,12 +656,18 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 
 </details>
 
+</blockquote>
+
 </details>
+
+---
 
 <a id="sde"></a>
 
 <details>
 <summary><h3>SDE</h3></summary>
+
+<blockquote>
 
 [Full SDE roadmap](docs/sde/README.md)
 
@@ -804,6 +830,8 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
 - [3.3.2 Composite indexes and leftmost-prefix behavior](docs/sde/QA-3.3.2-composite-indexes-and-leftmost-prefix-behavior.md#topic-3-3-2)
 
 </details>
+
+</blockquote>
 
 </details>
 
