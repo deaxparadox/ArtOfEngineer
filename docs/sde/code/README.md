@@ -10,7 +10,7 @@ Check numbering, local links, diagrams, and exact inline/file equality:
 python code/check_examples.py
 ```
 
-Execute every saved example too, including the PostgreSQL lab:
+Execute the Python examples, including the PostgreSQL registration lab:
 
 ```sh
 python code/check_examples.py --run
@@ -93,6 +93,50 @@ python code/check_examples.py --prefix 6.4 --run
 ```
 
 The examples score labeled evidence and responses from the hypothetical Guide incident. Both use synthetic records without calls to an index, model, or evaluator.
+
+Use the 6.9 prefix to check the experimentation lessons and run the paired comparison.
+
+```sh
+python code/check_examples.py --prefix 6.9 --run
+```
+
+The comparison resamples synthetic, reviewed outcomes. It makes no model or provider calls.
+
+Use the 6.10 prefix to check the operational drills and run their local fixtures.
+
+```sh
+python code/check_examples.py --prefix 6.10 --run
+```
+
+These fixtures use simulated events and synthetic data in the Python 3.13 standard library. They make no provider, broker, or production calls.
+
+Use the 6.11 prefix to run the cost allocation and task-outcome examples.
+
+```sh
+python code/check_examples.py --prefix 6.11 --run
+```
+
+Both examples use synthetic billing and outcome records with the Python 3.13 standard library.
+
+Use the 8.1 prefix to run the model fundamentals examples. In a Python 3.13 virtual environment, install the two example dependencies first.
+
+```sh
+python -m pip install 'tiktoken==0.12.0' 'jsonschema==4.25.1'
+python code/check_examples.py --prefix 8.1 --run
+```
+
+The tokenizer example may download public vocabulary data on its first run. The examples make no generation or hosted embedding calls. Unit 8.1.5 also uses the existing regression exercise from 6.4.5.
+
+Use the 8.2 prefix to check the RAG architecture lessons and run their Python examples. Install FastEmbed in a Python 3.13 virtual environment. On the first run, execute the two model examples directly to download the public model files before running the checker, which gives each example 60 seconds.
+
+```sh
+python -m pip install 'fastembed==0.7.4'
+python code/8.2.3/search_embeddings.py
+python code/8.2.6/rerank_policy.py
+python code/check_examples.py --prefix 8.2 --run
+```
+
+The embedding and reranking examples run on the local CPU. The checker verifies that the SQL example matches its lesson. To execute it against PostgreSQL 18 with pgvector 0.8.7, follow [the vector stores lesson](../QA-8.2.4-vector-stores-pgvector-and-pinecone.md#topic-8-2-4).
 
 ## Example index
 
@@ -200,3 +244,28 @@ The examples score labeled evidence and responses from the hypothetical Guide in
 - 6.8.1: [guide_api.py](6.8.1/guide_api.py) — [lesson](../QA-6.8.1-instrument-a-fastapi-app.md).
 - 6.8.2: [guide_rag.py](6.8.2/guide_rag.py) — [lesson](../QA-6.8.2-instrument-a-rag-app.md).
 - 6.8.3: [run_drills.py](6.8.3/run_drills.py) — [lesson](../QA-6.8.3-break-things-in-the-exercise-environment.md).
+- 6.9.3: [paired_selector_eval.py](6.9.3/paired_selector_eval.py) — [lesson](../QA-6.9.3-controlled-paired-evaluation.md).
+- 6.10.1: [provider_outage.py](6.10.1/provider_outage.py) — [lesson](../QA-6.10.1-model-provider-outage.md).
+- 6.10.2: [stream_outcome.py](6.10.2/stream_outcome.py) — [lesson](../QA-6.10.2-partial-stream-failure.md).
+- 6.10.3: [retry_storm.py](6.10.3/retry_storm.py) — [lesson](../QA-6.10.3-retry-storm.md).
+- 6.10.4: [queue_age.py](6.10.4/queue_age.py) — [lesson](../QA-6.10.4-growing-queue-age.md).
+- 6.10.5: [permission_index.py](6.10.5/permission_index.py) — [lesson](../QA-6.10.5-permission-index-mismatch.md).
+- 6.10.6: [source_quarantine.py](6.10.6/source_quarantine.py) — [lesson](../QA-6.10.6-poisoned-source-content.md).
+- 6.10.7: [recovery_gate.py](6.10.7/recovery_gate.py) — [lesson](../QA-6.10.7-mitigate-and-verify-recovery.md).
+- 6.11.1: [cost_ledger.py](6.11.1/cost_ledger.py) — [lesson](../QA-6.11.1-account-for-the-full-workflow-cost.md).
+- 6.11.2: [task_economics.py](6.11.2/task_economics.py) — [lesson](../QA-6.11.2-cost-per-successful-task.md).
+- 8.1.1: [inspect_tokens.py](8.1.1/inspect_tokens.py) — [lesson](../QA-8.1.1-tokens.md).
+- 8.1.2: [context_budget.py](8.1.2/context_budget.py) — [lesson](../QA-8.1.2-context-window.md).
+- 8.1.3: [decode_one_step.py](8.1.3/decode_one_step.py) — [lesson](../QA-8.1.3-temperature-and-top-p.md).
+- 8.1.4: [rank_embeddings.py](8.1.4/rank_embeddings.py) — [lesson](../QA-8.1.4-embeddings.md).
+- 8.1.6: [validate_policy_answer.py](8.1.6/validate_policy_answer.py) — [lesson](../QA-8.1.6-structured-output.md).
+- 8.1.7: [draft_tool_flow.py](8.1.7/draft_tool_flow.py) — [lesson](../QA-8.1.7-function-and-tool-calling.md).
+- 8.1.8: [model_rounds.py](8.1.8/model_rounds.py) — [lesson](../QA-8.1.8-cost-and-latency.md).
+- 8.2.1: [chunk_policy.py](8.2.1/chunk_policy.py) — [lesson](../QA-8.2.1-ingestion-and-chunk-strategies.md).
+- 8.2.2: [evidence_units.py](8.2.2/evidence_units.py) — [lesson](../QA-8.2.2-coherent-multimodal-chunks.md).
+- 8.2.3: [search_embeddings.py](8.2.3/search_embeddings.py) — [lesson](../QA-8.2.3-embeddings-and-cosine-similarity.md).
+- 8.2.4: [rank_policy.sql](8.2.4/rank_policy.sql) — [lesson](../QA-8.2.4-vector-stores-pgvector-and-pinecone.md).
+- 8.2.5: [fuse_search.py](8.2.5/fuse_search.py) — [lesson](../QA-8.2.5-hybrid-search.md).
+- 8.2.6: [rerank_policy.py](8.2.6/rerank_policy.py) — [lesson](../QA-8.2.6-reranking.md).
+- 8.2.7: [rewrite_query.py](8.2.7/rewrite_query.py) — [lesson](../QA-8.2.7-query-rewriting.md).
+- 8.2.8: [merge_shard_results.py](8.2.8/merge_shard_results.py) — [lesson](../QA-8.2.8-large-document-indexes.md).

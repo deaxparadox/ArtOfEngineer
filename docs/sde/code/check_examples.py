@@ -15,7 +15,8 @@ def main():
     args = parser.parse_args()
     readme = (ROOT/'README.md').read_text()
     sections = ('5.3', '5.4', '5.5', '5.6', '5.7', '5.10', '5.11', '5.12',
-                '6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '6.8')
+                '6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '6.8', '6.9',
+                '6.10', '6.11', '8.1', '8.2')
     pages = [p for section in sections
              for p in ROOT.glob(f'QA-{section}.*.md')]
     pages.sort(key=lambda p: tuple(map(int, p.name.split('-')[1].split('.'))))
@@ -49,7 +50,7 @@ def main():
             if fragment:
                 assert f'id="{fragment}"' in target.read_text(), (page.name, destination)
         for language, name, source in re.findall(
-                r'```(python|yaml) file=([^\n]+)\n(.*?)```', text, re.S):
+                r'```(python|yaml|sql) file=([^\n]+)\n(.*?)```', text, re.S):
             saved = ROOT/'code'/unit/name
             assert saved.read_text() == source, (page.name, 'inline/file mismatch', name)
             assert f'](code/{unit}/{name})' in text, (page.name, 'missing runnable link')

@@ -765,30 +765,30 @@ Metadata: **P0** (your most-faced interview format)
 
 ### 6.9 Evaluation as experimentation
 
-- [ ] <a id="topic-6-9-1"></a> **[6.9.1](#topic-6-9-1)** Define user tasks and failure categories; construct representative, versioned datasets with answerable, unanswerable, conflicting, stale, adversarial, and permission-sensitive examples
-- [ ] <a id="topic-6-9-2"></a> **[6.9.2](#topic-6-9-2)** Separate development/tuning and held-out sets; prevent source/answer leakage; document annotation rules, disagreements, and dataset limitations
-- [ ] <a id="topic-6-9-3"></a> **[6.9.3](#topic-6-9-3)** Compare a baseline and one controlled change; inspect per-category errors, sample size, variability, and confidence intervals rather than only an aggregate score
-- [ ] <a id="topic-6-9-4"></a> **[6.9.4](#topic-6-9-4)** Calibrate automated judges against human labels; test judge bias and disagreement; define quality/security/cost/latency release gates and rollback conditions
-- [ ] <a id="topic-6-9-5"></a> **[6.9.5](#topic-6-9-5)** Evaluate retrieval, generation, tool selection, tool arguments, side effects, and whole-task success separately; connect production feedback to reviewed regression cases
+- [ ] <a id="topic-6-9-1"></a> **[6.9.1](#topic-6-9-1)** [Define user tasks and failure categories; construct representative, versioned datasets with answerable, unanswerable, conflicting, stale, adversarial, and permission-sensitive examples](QA-6.9.1-representative-versioned-evaluation-datasets.md#topic-6-9-1)
+- [ ] <a id="topic-6-9-2"></a> **[6.9.2](#topic-6-9-2)** [Separate development/tuning and held-out sets; prevent source/answer leakage; document annotation rules, disagreements, and dataset limitations](QA-6.9.2-held-out-sets-leakage-and-annotation.md#topic-6-9-2)
+- [ ] <a id="topic-6-9-3"></a> **[6.9.3](#topic-6-9-3)** [Compare a baseline and one controlled change; inspect per-category errors, sample size, variability, and confidence intervals rather than only an aggregate score](QA-6.9.3-controlled-paired-evaluation.md#topic-6-9-3)
+- [ ] <a id="topic-6-9-4"></a> **[6.9.4](#topic-6-9-4)** [Calibrate automated judges against human labels; test judge bias and disagreement; define quality/security/cost/latency release gates and rollback conditions](QA-6.9.4-judge-calibration-release-and-rollback.md#topic-6-9-4)
+- [ ] <a id="topic-6-9-5"></a> **[6.9.5](#topic-6-9-5)** [Evaluate retrieval, generation, tool selection, tool arguments, side effects, and whole-task success separately; connect production feedback to reviewed regression cases](QA-6.9.5-stage-evaluation-and-production-regressions.md#topic-6-9-5)
 
 <a id="topic-6-10"></a>
 
 ### 6.10 Operational drills
 
-- [ ] <a id="topic-6-10-1"></a> **[6.10.1](#topic-6-10-1)** Model-provider outage
-- [ ] <a id="topic-6-10-2"></a> **[6.10.2](#topic-6-10-2)** Partial stream failure
-- [ ] <a id="topic-6-10-3"></a> **[6.10.3](#topic-6-10-3)** Retry storm
-- [ ] <a id="topic-6-10-4"></a> **[6.10.4](#topic-6-10-4)** Growing queue age
-- [ ] <a id="topic-6-10-5"></a> **[6.10.5](#topic-6-10-5)** Permission/index mismatch
-- [ ] <a id="topic-6-10-6"></a> **[6.10.6](#topic-6-10-6)** Poisoned source content
-- [ ] <a id="topic-6-10-7"></a> **[6.10.7](#topic-6-10-7)** Mitigate within defined service budgets and verify recovery
+- [ ] <a id="topic-6-10-1"></a> **[6.10.1](#topic-6-10-1)** [Model-provider outage](QA-6.10.1-model-provider-outage.md#topic-6-10-1)
+- [ ] <a id="topic-6-10-2"></a> **[6.10.2](#topic-6-10-2)** [Partial stream failure](QA-6.10.2-partial-stream-failure.md#topic-6-10-2)
+- [ ] <a id="topic-6-10-3"></a> **[6.10.3](#topic-6-10-3)** [Retry storm](QA-6.10.3-retry-storm.md#topic-6-10-3)
+- [ ] <a id="topic-6-10-4"></a> **[6.10.4](#topic-6-10-4)** [Growing queue age](QA-6.10.4-growing-queue-age.md#topic-6-10-4)
+- [ ] <a id="topic-6-10-5"></a> **[6.10.5](#topic-6-10-5)** [Permission/index mismatch](QA-6.10.5-permission-index-mismatch.md#topic-6-10-5)
+- [ ] <a id="topic-6-10-6"></a> **[6.10.6](#topic-6-10-6)** [Poisoned source content](QA-6.10.6-poisoned-source-content.md#topic-6-10-6)
+- [ ] <a id="topic-6-10-7"></a> **[6.10.7](#topic-6-10-7)** [Mitigate within defined service budgets and verify recovery](QA-6.10.7-mitigate-and-verify-recovery.md#topic-6-10-7)
 
 <a id="topic-6-11"></a>
 
 ### 6.11 Cost accounting
 
-- [ ] <a id="topic-6-11-1"></a> **[6.11.1](#topic-6-11-1)** include ingestion/re-indexing, embeddings, rerankers, failed/retried calls, tools, storage and idle capacity
-- [ ] <a id="topic-6-11-2"></a> **[6.11.2](#topic-6-11-2)** report cost per successful task alongside quality and tail latency
+- [ ] <a id="topic-6-11-1"></a> **[6.11.1](#topic-6-11-1)** [Include ingestion/re-indexing, embeddings, rerankers, failed/retried calls, tools, storage and idle capacity](QA-6.11.1-account-for-the-full-workflow-cost.md#topic-6-11-1)
+- [ ] <a id="topic-6-11-2"></a> **[6.11.2](#topic-6-11-2)** [Report cost per successful task alongside quality and tail latency](QA-6.11.2-cost-per-successful-task.md#topic-6-11-2)
 
 <a id="chapter-7"></a>
 
@@ -874,29 +874,29 @@ Metadata: baseline 2 · **P0/P1** · Tier A depth
 
 ### 8.1 LLM fundamentals
 
-- [ ] <a id="topic-8-1-1"></a> **[8.1.1](#topic-8-1-1)** Tokens
-- [ ] <a id="topic-8-1-2"></a> **[8.1.2](#topic-8-1-2)** Context window
-- [ ] <a id="topic-8-1-3"></a> **[8.1.3](#topic-8-1-3)** Temperature and top-p
-- [ ] <a id="topic-8-1-4"></a> **[8.1.4](#topic-8-1-4)** Embeddings
-- [ ] <a id="topic-8-1-5"></a> **[8.1.5](#topic-8-1-5)** Hallucination
-- [ ] <a id="topic-8-1-6"></a> **[8.1.6](#topic-8-1-6)** Structured output
-- [ ] <a id="topic-8-1-7"></a> **[8.1.7](#topic-8-1-7)** Function and tool calling
-- [ ] <a id="topic-8-1-8"></a> **[8.1.8](#topic-8-1-8)** Cost and latency
+- [ ] <a id="topic-8-1-1"></a> **[8.1.1](#topic-8-1-1)** [Tokens](QA-8.1.1-tokens.md#topic-8-1-1)
+- [ ] <a id="topic-8-1-2"></a> **[8.1.2](#topic-8-1-2)** [Context window](QA-8.1.2-context-window.md#topic-8-1-2)
+- [ ] <a id="topic-8-1-3"></a> **[8.1.3](#topic-8-1-3)** [Temperature and top-p](QA-8.1.3-temperature-and-top-p.md#topic-8-1-3)
+- [ ] <a id="topic-8-1-4"></a> **[8.1.4](#topic-8-1-4)** [Embeddings](QA-8.1.4-embeddings.md#topic-8-1-4)
+- [ ] <a id="topic-8-1-5"></a> **[8.1.5](#topic-8-1-5)** [Hallucination](QA-8.1.5-hallucination.md#topic-8-1-5)
+- [ ] <a id="topic-8-1-6"></a> **[8.1.6](#topic-8-1-6)** [Structured output](QA-8.1.6-structured-output.md#topic-8-1-6)
+- [ ] <a id="topic-8-1-7"></a> **[8.1.7](#topic-8-1-7)** [Function and tool calling](QA-8.1.7-function-and-tool-calling.md#topic-8-1-7)
+- [ ] <a id="topic-8-1-8"></a> **[8.1.8](#topic-8-1-8)** [Cost and latency](QA-8.1.8-cost-and-latency.md#topic-8-1-8)
 
 <a id="topic-8-2"></a>
 
 ### 8.2 RAG architecture
 
-- [ ] <a id="topic-8-2-1"></a> **[8.2.1](#topic-8-2-1)** Ingestion and chunk strategies
-- [ ] <a id="topic-8-2-2"></a> **[8.2.2](#topic-8-2-2)** Semantically coherent chunks for mixed tables, images, and audio
-- [ ] <a id="topic-8-2-3"></a> **[8.2.3](#topic-8-2-3)** Embeddings and cosine similarity
-- [ ] <a id="topic-8-2-4"></a> **[8.2.4](#topic-8-2-4)** Vector stores: pgvector vs Pinecone and SQL vs NoSQL vector databases
-- [ ] <a id="topic-8-2-5"></a> **[8.2.5](#topic-8-2-5)** Hybrid search
-- [ ] <a id="topic-8-2-6"></a> **[8.2.6](#topic-8-2-6)** Reranking
-- [ ] <a id="topic-8-2-7"></a> **[8.2.7](#topic-8-2-7)** Query rewriting
-- [ ] <a id="topic-8-2-8"></a> **[8.2.8](#topic-8-2-8)** 10M+ document indexes: partitioning, tiered and hierarchical indexes
-- [ ] <a id="topic-8-2-9"></a> **[8.2.9](#topic-8-2-9)** RAG vs fine-tuning vs long context
-- [ ] <a id="topic-8-2-10"></a> **[8.2.10](#topic-8-2-10)** When not to use RAG
+- [ ] <a id="topic-8-2-1"></a> **[8.2.1](#topic-8-2-1)** [Ingestion and chunk strategies](QA-8.2.1-ingestion-and-chunk-strategies.md#topic-8-2-1)
+- [ ] <a id="topic-8-2-2"></a> **[8.2.2](#topic-8-2-2)** [Semantically coherent chunks for mixed tables, images, and audio](QA-8.2.2-coherent-multimodal-chunks.md#topic-8-2-2)
+- [ ] <a id="topic-8-2-3"></a> **[8.2.3](#topic-8-2-3)** [Embeddings and cosine similarity](QA-8.2.3-embeddings-and-cosine-similarity.md#topic-8-2-3)
+- [ ] <a id="topic-8-2-4"></a> **[8.2.4](#topic-8-2-4)** [Vector stores: pgvector vs Pinecone and SQL vs NoSQL vector databases](QA-8.2.4-vector-stores-pgvector-and-pinecone.md#topic-8-2-4)
+- [ ] <a id="topic-8-2-5"></a> **[8.2.5](#topic-8-2-5)** [Hybrid search](QA-8.2.5-hybrid-search.md#topic-8-2-5)
+- [ ] <a id="topic-8-2-6"></a> **[8.2.6](#topic-8-2-6)** [Reranking](QA-8.2.6-reranking.md#topic-8-2-6)
+- [ ] <a id="topic-8-2-7"></a> **[8.2.7](#topic-8-2-7)** [Query rewriting](QA-8.2.7-query-rewriting.md#topic-8-2-7)
+- [ ] <a id="topic-8-2-8"></a> **[8.2.8](#topic-8-2-8)** [10M+ document indexes: partitioning, tiered and hierarchical indexes](QA-8.2.8-large-document-indexes.md#topic-8-2-8)
+- [ ] <a id="topic-8-2-9"></a> **[8.2.9](#topic-8-2-9)** [RAG vs fine-tuning vs long context](QA-8.2.9-rag-fine-tuning-and-long-context.md#topic-8-2-9)
+- [ ] <a id="topic-8-2-10"></a> **[8.2.10](#topic-8-2-10)** [When not to use RAG](QA-8.2.10-when-not-to-use-rag.md#topic-8-2-10)
 
 <a id="topic-8-3"></a>
 
