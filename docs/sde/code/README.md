@@ -185,3 +185,18 @@ The examples score labeled evidence and responses from the hypothetical Guide in
 - 6.3.30: [validate_tool_arguments.py](6.3.30/validate_tool_arguments.py) — [lesson](../QA-6.3.30-tool-call-schema-failures.md).
 - 6.4.2: [context_recall.py](6.4.2/context_recall.py) — [lesson](../QA-6.4.2-diagnose-low-context-recall.md).
 - 6.4.5: [guide_policy_regression.py](6.4.5/guide_policy_regression.py) — [lesson](../QA-6.4.5-add-a-regression-case.md).
+- 6.5.2: [structured_logging.py](6.5.2/structured_logging.py) — [lesson](../QA-6.5.2-structured-logging.md).
+- 6.5.8: [otel_trace.py](6.5.8/otel_trace.py) — [lesson](../QA-6.5.8-opentelemetry.md).
+- 6.5.10: [availability_burn.rules.yml](6.5.10/availability_burn.rules.yml) and [availability_burn.test.yml](6.5.10/availability_burn.test.yml) — [lesson](../QA-6.5.10-burn-rate-alerts.md).
+- 6.5.12: [health_probes.py](6.5.12/health_probes.py) — [lesson](../QA-6.5.12-health-checks.md).
+- 6.5.13: [guide_telemetry.py](6.5.13/guide_telemetry.py) — [lesson](../QA-6.5.13-python-observability-stack.md).
+- 6.6.2: [retrieval_metrics.py](6.6.2/retrieval_metrics.py) — [lesson](../QA-6.6.2-retrieval-metrics.md).
+- 6.6.4: [agent_trace_metrics.py](6.6.4/agent_trace_metrics.py) — [lesson](../QA-6.6.4-agent-metrics.md).
+- 6.6.6: [release_gate.py](6.6.6/release_gate.py) — [lesson](../QA-6.6.6-gating-prompt-and-model-changes.md).
+- 6.7.3: [workflow_usage.py](6.7.3/workflow_usage.py) — [lesson](../QA-6.7.3-token-usage-and-workflow-cost.md).
+- 6.7.7: [semantic_cache.py](6.7.7/semantic_cache.py) — [lesson](../QA-6.7.7-semantic-caching.md).
+- 6.7.8: [reconcile_batch.py](6.7.8/reconcile_batch.py) — [lesson](../QA-6.7.8-batch-apis.md).
+- 6.7.9: [agent_budget.py](6.7.9/agent_budget.py) — [lesson](../QA-6.7.9-agent-step-and-token-caps.md).
+- 6.8.1: [guide_api.py](6.8.1/guide_api.py) — [lesson](../QA-6.8.1-instrument-a-fastapi-app.md).
+- 6.8.2: [guide_rag.py](6.8.2/guide_rag.py) — [lesson](../QA-6.8.2-instrument-a-rag-app.md).
+- 6.8.3: [run_drills.py](6.8.3/run_drills.py) — [lesson](../QA-6.8.3-break-things-in-the-exercise-environment.md).

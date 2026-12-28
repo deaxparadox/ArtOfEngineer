@@ -1,4 +1,4 @@
-"""Check lesson/file equality and structure; optionally execute saved examples."""
+"""Check lesson/file equality and structure; optionally execute Python examples."""
 import argparse
 from pathlib import Path
 import re
@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run', action='store_true', help='execute all selected saved examples')
+    parser.add_argument('--run', action='store_true', help='execute selected Python examples')
     parser.add_argument('--prefix', default='', help='unit prefix, for example 5.4 or 5.4.1')
     args = parser.parse_args()
     readme = (ROOT/'README.md').read_text()
     sections = ('5.3', '5.4', '5.5', '5.6', '5.7', '5.10', '5.11', '5.12',
-                '6.1', '6.2', '6.3', '6.4')
+                '6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '6.8')
     pages = [p for section in sections
              for p in ROOT.glob(f'QA-{section}.*.md')]
     pages.sort(key=lambda p: tuple(map(int, p.name.split('-')[1].split('.'))))
@@ -48,18 +48,21 @@ def main():
             assert target.exists(), (page.name, destination)
             if fragment:
                 assert f'id="{fragment}"' in target.read_text(), (page.name, destination)
-        for name, source in re.findall(r'```python file=([^\n]+)\n(.*?)```', text, re.S):
+        for language, name, source in re.findall(
+                r'```(python|yaml) file=([^\n]+)\n(.*?)```', text, re.S):
             saved = ROOT/'code'/unit/name
             assert saved.read_text() == source, (page.name, 'inline/file mismatch', name)
             assert f'](code/{unit}/{name})' in text, (page.name, 'missing runnable link')
-            compile(source, str(saved), 'exec')
             examples += 1
+            if language != 'python':
+                continue
+            compile(source, str(saved), 'exec')
             if args.run:
                 result = subprocess.run([sys.executable, '-B', str(saved)], cwd=ROOT,
                                         capture_output=True, text=True, timeout=60)
                 assert result.returncode == 0, (name, result.stdout, result.stderr)
                 print('PASS', unit, name, result.stdout.strip(), flush=True)
-    print(f'{len(pages)} pages; {examples} matching runnable files; structure checks passed.')
+    print(f'{len(pages)} pages; {examples} matching example files; structure checks passed.')
 
 
 if __name__ == '__main__':

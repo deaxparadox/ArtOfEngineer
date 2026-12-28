@@ -1,0 +1,55 @@
+rule_files: [availability_burn.rules.yml]
+evaluation_interval: 1m
+tests:
+  - name: fast burn pages and clears after recovery
+    interval: 1m
+    input_series:
+      - series: 'guide_eligible_terminal_attempts_total{result="good"}'
+        values: '0+100x299 29996+96x29 32880+100x30'
+      - series: 'guide_eligible_terminal_attempts_total{result="bad"}'
+        values: '0+0x299 4+4x29 120+0x30'
+    alert_rule_test:
+      - eval_time: 5h29m
+        alertname: GuideAvailabilityBudgetBurn
+        exp_alerts:
+          - exp_labels: {service: guide, severity: page}
+            exp_annotations:
+              summary: Guide terminal failures are burning the availability budget
+              runbook: guide-availability-burn
+      - eval_time: 6h
+        alertname: GuideAvailabilityBudgetBurn
+        exp_alerts: []
+    promql_expr_test:
+      - expr: guide:availability_burn:ratio_1h > bool 14.4
+        eval_time: 6h
+        exp_samples:
+          - labels: '{}'
+            value: 1
+
+  - name: sustained moderate burn pages
+    interval: 1m
+    input_series:
+      - series: 'guide_eligible_terminal_attempts_total{result="good"}'
+        values: '0+99x360'
+      - series: 'guide_eligible_terminal_attempts_total{result="bad"}'
+        values: '0+1x360'
+    alert_rule_test:
+      - eval_time: 6h
+        alertname: GuideAvailabilityBudgetBurn
+        exp_alerts:
+          - exp_labels: {service: guide, severity: page}
+            exp_annotations:
+              summary: Guide terminal failures are burning the availability budget
+              runbook: guide-availability-burn
+
+  - name: no traffic is not healthy evidence
+    interval: 1m
+    input_series:
+      - series: 'guide_eligible_terminal_attempts_total{result="good"}'
+        values: '0+0x360'
+      - series: 'guide_eligible_terminal_attempts_total{result="bad"}'
+        values: '0+0x360'
+    alert_rule_test:
+      - eval_time: 6h
+        alertname: GuideAvailabilityBudgetBurn
+        exp_alerts: []

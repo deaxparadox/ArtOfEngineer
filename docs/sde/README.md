@@ -707,59 +707,59 @@ Metadata: **P0** (your most-faced interview format)
 
 ### 6.5 Observability
 
-- [ ] <a id="topic-6-5-1"></a> **[6.5.1](#topic-6-5-1)** Logs, metrics, traces, and correlation
-- [ ] <a id="topic-6-5-2"></a> **[6.5.2](#topic-6-5-2)** Structured logging
-- [ ] <a id="topic-6-5-3"></a> **[6.5.3](#topic-6-5-3)** Histograms and percentiles
-- [ ] <a id="topic-6-5-4"></a> **[6.5.4](#topic-6-5-4)** Cardinality cost
-- [ ] <a id="topic-6-5-5"></a> **[6.5.5](#topic-6-5-5)** RED vs USE
-- [ ] <a id="topic-6-5-6"></a> **[6.5.6](#topic-6-5-6)** Golden signals
-- [ ] <a id="topic-6-5-7"></a> **[6.5.7](#topic-6-5-7)** Tracing and sampling
-- [ ] <a id="topic-6-5-8"></a> **[6.5.8](#topic-6-5-8)** OpenTelemetry
-- [ ] <a id="topic-6-5-9"></a> **[6.5.9](#topic-6-5-9)** SLI, SLO, and error budget
-- [ ] <a id="topic-6-5-10"></a> **[6.5.10](#topic-6-5-10)** Burn-rate alerts
-- [ ] <a id="topic-6-5-11"></a> **[6.5.11](#topic-6-5-11)** Runbooks
-- [ ] <a id="topic-6-5-12"></a> **[6.5.12](#topic-6-5-12)** Health checks
-- [ ] <a id="topic-6-5-13"></a> **[6.5.13](#topic-6-5-13)** Python stack: logging/structlog, Prometheus, OTel, Sentry, Grafana/Loki
+- [ ] <a id="topic-6-5-1"></a> **[6.5.1](#topic-6-5-1)** [Logs, metrics, traces, and correlation](QA-6.5.1-logs-metrics-traces-and-correlation.md#topic-6-5-1)
+- [ ] <a id="topic-6-5-2"></a> **[6.5.2](#topic-6-5-2)** [Structured logging](QA-6.5.2-structured-logging.md#topic-6-5-2)
+- [ ] <a id="topic-6-5-3"></a> **[6.5.3](#topic-6-5-3)** [Histograms and percentiles](QA-6.5.3-histograms-and-percentiles.md#topic-6-5-3)
+- [ ] <a id="topic-6-5-4"></a> **[6.5.4](#topic-6-5-4)** [Cardinality cost](QA-6.5.4-cardinality-cost.md#topic-6-5-4)
+- [ ] <a id="topic-6-5-5"></a> **[6.5.5](#topic-6-5-5)** [RED vs USE](QA-6.5.5-red-vs-use.md#topic-6-5-5)
+- [ ] <a id="topic-6-5-6"></a> **[6.5.6](#topic-6-5-6)** [Golden signals](QA-6.5.6-golden-signals.md#topic-6-5-6)
+- [ ] <a id="topic-6-5-7"></a> **[6.5.7](#topic-6-5-7)** [Tracing and sampling](QA-6.5.7-tracing-and-sampling.md#topic-6-5-7)
+- [ ] <a id="topic-6-5-8"></a> **[6.5.8](#topic-6-5-8)** [OpenTelemetry](QA-6.5.8-opentelemetry.md#topic-6-5-8)
+- [ ] <a id="topic-6-5-9"></a> **[6.5.9](#topic-6-5-9)** [SLI, SLO, and error budget](QA-6.5.9-sli-slo-and-error-budget.md#topic-6-5-9)
+- [ ] <a id="topic-6-5-10"></a> **[6.5.10](#topic-6-5-10)** [Burn-rate alerts](QA-6.5.10-burn-rate-alerts.md#topic-6-5-10)
+- [ ] <a id="topic-6-5-11"></a> **[6.5.11](#topic-6-5-11)** [Runbooks](QA-6.5.11-runbooks.md#topic-6-5-11)
+- [ ] <a id="topic-6-5-12"></a> **[6.5.12](#topic-6-5-12)** [Health checks](QA-6.5.12-health-checks.md#topic-6-5-12)
+- [ ] <a id="topic-6-5-13"></a> **[6.5.13](#topic-6-5-13)** [Python stack: logging/structlog, Prometheus, OTel, Sentry, Grafana/Loki](QA-6.5.13-python-observability-stack.md#topic-6-5-13)
 
 <a id="topic-6-6"></a>
 
 ### 6.6 Evaluation fundamentals
 
-- [ ] <a id="topic-6-6-1"></a> **[6.6.1](#topic-6-6-1)** Offline vs online evaluation
-- [ ] <a id="topic-6-6-2"></a> **[6.6.2](#topic-6-6-2)** Retrieval metrics: context recall/precision and MRR
-- [ ] <a id="topic-6-6-3"></a> **[6.6.3](#topic-6-6-3)** Generation metrics: faithfulness, completeness, and relevance
-- [ ] <a id="topic-6-6-4"></a> **[6.6.4](#topic-6-6-4)** Agent metrics: task success, tool accuracy, and steps
-- [ ] <a id="topic-6-6-5"></a> **[6.6.5](#topic-6-6-5)** LLM-as-judge limits: calibrate against humans; one automated score can miss many failures
-- [ ] <a id="topic-6-6-6"></a> **[6.6.6](#topic-6-6-6)** Gating prompt and model changes
-- [ ] <a id="topic-6-6-7"></a> **[6.6.7](#topic-6-6-7)** Drift
+- [ ] <a id="topic-6-6-1"></a> **[6.6.1](#topic-6-6-1)** [Offline vs online evaluation](QA-6.6.1-offline-vs-online-evaluation.md#topic-6-6-1)
+- [ ] <a id="topic-6-6-2"></a> **[6.6.2](#topic-6-6-2)** [Retrieval metrics: context recall/precision and MRR](QA-6.6.2-retrieval-metrics.md#topic-6-6-2)
+- [ ] <a id="topic-6-6-3"></a> **[6.6.3](#topic-6-6-3)** [Generation metrics: faithfulness, completeness, and relevance](QA-6.6.3-generation-metrics.md#topic-6-6-3)
+- [ ] <a id="topic-6-6-4"></a> **[6.6.4](#topic-6-6-4)** [Agent metrics: task success, tool accuracy, and steps](QA-6.6.4-agent-metrics.md#topic-6-6-4)
+- [ ] <a id="topic-6-6-5"></a> **[6.6.5](#topic-6-6-5)** [LLM-as-judge limits](QA-6.6.5-llm-as-judge-limits.md#topic-6-6-5) — calibrate against humans and inspect missed failures
+- [ ] <a id="topic-6-6-6"></a> **[6.6.6](#topic-6-6-6)** [Gating prompt and model changes](QA-6.6.6-gating-prompt-and-model-changes.md#topic-6-6-6)
+- [ ] <a id="topic-6-6-7"></a> **[6.6.7](#topic-6-6-7)** [Drift](QA-6.6.7-drift.md#topic-6-6-7)
 
 <a id="topic-6-7"></a>
 
 ### 6.7 Backend and LLM cost optimization
 
-- [ ] <a id="topic-6-7-1"></a> **[6.7.1](#topic-6-7-1)** Backend cost: compute, DB, egress, log/metric volume
-- [ ] <a id="topic-6-7-2"></a> **[6.7.2](#topic-6-7-2)** Rightsizing and caching
-- [ ] <a id="topic-6-7-3"></a> **[6.7.3](#topic-6-7-3)** Measure input/output tokens per call and cost per workflow
-- [ ] <a id="topic-6-7-4"></a> **[6.7.4](#topic-6-7-4)** Prompt caching
-- [ ] <a id="topic-6-7-5"></a> **[6.7.5](#topic-6-7-5)** Model routing
-- [ ] <a id="topic-6-7-6"></a> **[6.7.6](#topic-6-7-6)** Context trimming and reranking
-- [ ] <a id="topic-6-7-7"></a> **[6.7.7](#topic-6-7-7)** Semantic caching
-- [ ] <a id="topic-6-7-8"></a> **[6.7.8](#topic-6-7-8)** Batch APIs
-- [ ] <a id="topic-6-7-9"></a> **[6.7.9](#topic-6-7-9)** Agent step and token caps
-- [ ] <a id="topic-6-7-10"></a> **[6.7.10](#topic-6-7-10)** Explain optimization trade-offs and check live pricing
+- [ ] <a id="topic-6-7-1"></a> **[6.7.1](#topic-6-7-1)** [Backend cost: compute, DB, egress, log/metric volume](QA-6.7.1-backend-cost.md#topic-6-7-1)
+- [ ] <a id="topic-6-7-2"></a> **[6.7.2](#topic-6-7-2)** [Rightsizing and caching](QA-6.7.2-rightsizing-and-caching.md#topic-6-7-2)
+- [ ] <a id="topic-6-7-3"></a> **[6.7.3](#topic-6-7-3)** [Measure input/output tokens per call and cost per workflow](QA-6.7.3-token-usage-and-workflow-cost.md#topic-6-7-3)
+- [ ] <a id="topic-6-7-4"></a> **[6.7.4](#topic-6-7-4)** [Prompt caching](QA-6.7.4-prompt-caching.md#topic-6-7-4)
+- [ ] <a id="topic-6-7-5"></a> **[6.7.5](#topic-6-7-5)** [Model routing](QA-6.7.5-model-routing.md#topic-6-7-5)
+- [ ] <a id="topic-6-7-6"></a> **[6.7.6](#topic-6-7-6)** [Context trimming and reranking](QA-6.7.6-context-trimming-and-reranking.md#topic-6-7-6)
+- [ ] <a id="topic-6-7-7"></a> **[6.7.7](#topic-6-7-7)** [Semantic caching](QA-6.7.7-semantic-caching.md#topic-6-7-7)
+- [ ] <a id="topic-6-7-8"></a> **[6.7.8](#topic-6-7-8)** [Batch APIs](QA-6.7.8-batch-apis.md#topic-6-7-8)
+- [ ] <a id="topic-6-7-9"></a> **[6.7.9](#topic-6-7-9)** [Agent step and token caps](QA-6.7.9-agent-step-and-token-caps.md#topic-6-7-9)
+- [ ] <a id="topic-6-7-10"></a> **[6.7.10](#topic-6-7-10)** [Explain optimization trade-offs and check live pricing](QA-6.7.10-optimization-trade-offs-and-live-pricing.md#topic-6-7-10)
 
 <a id="topic-6-8"></a>
 
 ### 6.8 Observability and debugging drills
 
-- [ ] <a id="topic-6-8-1"></a> **[6.8.1](#topic-6-8-1)** Instrument one FastAPI or Django app
-- [ ] <a id="topic-6-8-2"></a> **[6.8.2](#topic-6-8-2)** Instrument one RAG or LangGraph app
-- [ ] <a id="topic-6-8-3"></a> **[6.8.3](#topic-6-8-3)** Break things on purpose in the exercise environment
-- [ ] <a id="topic-6-8-4"></a> **[6.8.4](#topic-6-8-4)** Create a public postmortems repository with 4 entries
-- [ ] <a id="topic-6-8-5"></a> **[6.8.5](#topic-6-8-5)** Practice a 90-second spoken script: debug a slow API
-- [ ] <a id="topic-6-8-6"></a> **[6.8.6](#topic-6-8-6)** Practice a 90-second spoken script: how would you monitor X
-- [ ] <a id="topic-6-8-7"></a> **[6.8.7](#topic-6-8-7)** Practice a 90-second spoken script: cut LLM cost
-- [ ] <a id="topic-6-8-8"></a> **[6.8.8](#topic-6-8-8)** Practice a 90-second spoken script: evaluate this RAG app
+- [ ] <a id="topic-6-8-1"></a> **[6.8.1](#topic-6-8-1)** [Instrument one FastAPI or Django app](QA-6.8.1-instrument-a-fastapi-app.md#topic-6-8-1)
+- [ ] <a id="topic-6-8-2"></a> **[6.8.2](#topic-6-8-2)** [Instrument one RAG or LangGraph app](QA-6.8.2-instrument-a-rag-app.md#topic-6-8-2)
+- [ ] <a id="topic-6-8-3"></a> **[6.8.3](#topic-6-8-3)** [Break things on purpose in the exercise environment](QA-6.8.3-break-things-in-the-exercise-environment.md#topic-6-8-3)
+- [ ] <a id="topic-6-8-4"></a> **[6.8.4](#topic-6-8-4)** [Create a public postmortems repository with 4 entries](QA-6.8.4-postmortems-repository.md#topic-6-8-4)
+- [ ] <a id="topic-6-8-5"></a> **[6.8.5](#topic-6-8-5)** [Practice a 90-second spoken script: debug a slow API](QA-6.8.5-spoken-script-debug-a-slow-api.md#topic-6-8-5)
+- [ ] <a id="topic-6-8-6"></a> **[6.8.6](#topic-6-8-6)** [Practice a 90-second spoken script: how would you monitor X](QA-6.8.6-spoken-script-monitor-a-service.md#topic-6-8-6)
+- [ ] <a id="topic-6-8-7"></a> **[6.8.7](#topic-6-8-7)** [Practice a 90-second spoken script: cut LLM cost](QA-6.8.7-spoken-script-cut-llm-cost.md#topic-6-8-7)
+- [ ] <a id="topic-6-8-8"></a> **[6.8.8](#topic-6-8-8)** [Practice a 90-second spoken script: evaluate this RAG app](QA-6.8.8-spoken-script-evaluate-rag.md#topic-6-8-8)
 
 <a id="topic-6-9"></a>
 

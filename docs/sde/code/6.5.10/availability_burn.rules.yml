@@ -1,0 +1,33 @@
+groups:
+  - name: guide_availability
+    interval: 1m
+    rules:
+      - record: guide:availability_burn:ratio_5m
+        expr: |
+          sum(rate(guide_eligible_terminal_attempts_total{result="bad"}[5m]))
+          / sum(rate(guide_eligible_terminal_attempts_total[5m])) / 0.001
+      - record: guide:availability_burn:ratio_30m
+        expr: |
+          sum(rate(guide_eligible_terminal_attempts_total{result="bad"}[30m]))
+          / sum(rate(guide_eligible_terminal_attempts_total[30m])) / 0.001
+      - record: guide:availability_burn:ratio_1h
+        expr: |
+          sum(rate(guide_eligible_terminal_attempts_total{result="bad"}[1h]))
+          / sum(rate(guide_eligible_terminal_attempts_total[1h])) / 0.001
+      - record: guide:availability_burn:ratio_6h
+        expr: |
+          sum(rate(guide_eligible_terminal_attempts_total{result="bad"}[6h]))
+          / sum(rate(guide_eligible_terminal_attempts_total[6h])) / 0.001
+      - alert: GuideAvailabilityBudgetBurn
+        expr: |
+          (guide:availability_burn:ratio_1h > 14.4
+           and guide:availability_burn:ratio_5m > 14.4)
+          or
+          (guide:availability_burn:ratio_6h > 6
+           and guide:availability_burn:ratio_30m > 6)
+        labels:
+          service: guide
+          severity: page
+        annotations:
+          summary: Guide terminal failures are burning the availability budget
+          runbook: guide-availability-burn
