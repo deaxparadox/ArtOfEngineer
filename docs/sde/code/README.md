@@ -62,6 +62,38 @@ python code/check_examples.py --prefix 5.12 --run
 
 Both 5.12 examples calculate hypothetical workload records. They generate no network load and establish neither measured throughput nor a deployed latency objective.
 
+To run the 6.1 latency example and check all three lessons, use the section prefix.
+
+```sh
+python code/check_examples.py --prefix 6.1 --run
+```
+
+The example computes percentiles and timely-success counts from synthetic question outcomes. Units 6.1.1 and 6.1.2 are incident walkthroughs.
+
+Use the 6.2 prefix to check the twist drills and run both examples.
+
+```sh
+python code/check_examples.py --prefix 6.2 --run
+```
+
+Unit 6.2.2 recovers selected values using two in-memory SQLite connections. Unit 6.2.5 reconciles synthetic HTTP statuses and application outcomes. The other drills use worked incident walkthroughs.
+
+Use the 6.3 prefix to check the scenario cards and run the three local examples.
+
+```sh
+python code/check_examples.py --prefix 6.3 --run
+```
+
+The log example uses a temporary directory on Linux. The planner-cost and tool-argument examples use synthetic records and run without provider calls.
+
+Use the 6.4 prefix to check the five debugging lessons and run both examples.
+
+```sh
+python code/check_examples.py --prefix 6.4 --run
+```
+
+The examples score labeled evidence and responses from the hypothetical Guide incident. Both use synthetic records without calls to an index, model, or evaluator.
+
 ## Example index
 
 - 5.3.1: [balancing_trace.py](5.3.1/balancing_trace.py) — [lesson](../QA-5.3.1-l4-vs-l7-load-balancers-and-balancing-algorithms.md).
@@ -145,3 +177,11 @@ Both 5.12 examples calculate hypothetical workload records. They generate no net
 - 5.11.4: [projection_migration.py](5.11.4/projection_migration.py) — [lesson](../QA-5.11.4-migration-path-when-constraints-change.md).
 - 5.12.1: [workload_dimensions.py](5.12.1/workload_dimensions.py) — [lesson](../QA-5.12.1-scale-time-peaks-payloads-concurrency-and-mix.md).
 - 5.12.2: [explicit_scenarios.py](5.12.2/explicit_scenarios.py) — [lesson](../QA-5.12.2-replace-vague-scale-claims-with-explicit-assumptions.md).
+- 6.1.3: [latency_percentiles.py](6.1.3/latency_percentiles.py) — [lesson](../QA-6.1.3-measure-latency-percentiles.md).
+- 6.2.2: [recover_approval_notes.py](6.2.2/recover_approval_notes.py) — [lesson](../QA-6.2.2-destructive-migration.md).
+- 6.2.5: [reconcile_stream_outcomes.py](6.2.5/reconcile_stream_outcomes.py) — [lesson](../QA-6.2.5-flat-error-rate-despite-the-symptom.md).
+- 6.3.16: [open_log_file.py](6.3.16/open_log_file.py) — [lesson](../QA-6.3.16-disk-and-log-growth.md).
+- 6.3.21: [planner_cost_ledger.py](6.3.21/planner_cost_ledger.py) — [lesson](../QA-6.3.21-planner-agent-cost-increases-tenfold.md).
+- 6.3.30: [validate_tool_arguments.py](6.3.30/validate_tool_arguments.py) — [lesson](../QA-6.3.30-tool-call-schema-failures.md).
+- 6.4.2: [context_recall.py](6.4.2/context_recall.py) — [lesson](../QA-6.4.2-diagnose-low-context-recall.md).
+- 6.4.5: [guide_policy_regression.py](6.4.5/guide_policy_regression.py) — [lesson](../QA-6.4.5-add-a-regression-case.md).

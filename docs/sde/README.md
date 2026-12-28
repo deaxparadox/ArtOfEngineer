@@ -643,65 +643,65 @@ Metadata: **P0** (your most-faced interview format)
 
 ### 6.1 Answer shape (use for every scenario)
 
-- [ ] <a id="topic-6-1-1"></a> **[6.1.1](#topic-6-1-1)** Classify (availability / latency / cost / quality) → scope (who, what, since when) → what changed → a first check that splits the problem → ranked hypotheses → mitigate (rollback, flag, scale) → verify → root-cause fix → prevent (tests, alerts, runbook) → communicate
-- [ ] <a id="topic-6-1-2"></a> **[6.1.2](#topic-6-1-2)** Rule-out questions: each check eliminates a class of cause
-- [ ] <a id="topic-6-1-3"></a> **[6.1.3](#topic-6-1-3)** Measure percentiles (p50/p95/p99), not averages
+- [ ] <a id="topic-6-1-1"></a> **[6.1.1](#topic-6-1-1)** [Structure a scenario debugging answer](QA-6.1.1-structure-a-scenario-debugging-answer.md#topic-6-1-1) — classify (availability / latency / cost / quality) → scope (who, what, since when) → what changed → a first check that splits the problem → ranked hypotheses → mitigate (rollback, flag, scale) → verify → root-cause fix → prevent (tests, alerts, runbook) → communicate
+- [ ] <a id="topic-6-1-2"></a> **[6.1.2](#topic-6-1-2)** [Rule-out questions](QA-6.1.2-rule-out-questions.md#topic-6-1-2) — each check eliminates a class of cause
+- [ ] <a id="topic-6-1-3"></a> **[6.1.3](#topic-6-1-3)** [Measure latency percentiles](QA-6.1.3-measure-latency-percentiles.md#topic-6-1-3) — p50, p95, p99, and timely success
 
 <a id="topic-6-2"></a>
 
 ### 6.2 Twist drills
 
-- [ ] <a id="topic-6-2-1"></a> **[6.2.1](#topic-6-2-1)** After answering, change one fact and answer again
-- [ ] <a id="topic-6-2-2"></a> **[6.2.2](#topic-6-2-2)** Destructive migration
-- [ ] <a id="topic-6-2-3"></a> **[6.2.3](#topic-6-2-3)** Incident at 3 a.m.
-- [ ] <a id="topic-6-2-4"></a> **[6.2.4](#topic-6-2-4)** No rollback possible
-- [ ] <a id="topic-6-2-5"></a> **[6.2.5](#topic-6-2-5)** Flat error rate despite the symptom
+- [ ] <a id="topic-6-2-1"></a> **[6.2.1](#topic-6-2-1)** [Change one fact and answer again](QA-6.2.1-change-one-fact-and-answer-again.md#topic-6-2-1)
+- [ ] <a id="topic-6-2-2"></a> **[6.2.2](#topic-6-2-2)** [Destructive migration](QA-6.2.2-destructive-migration.md#topic-6-2-2)
+- [ ] <a id="topic-6-2-3"></a> **[6.2.3](#topic-6-2-3)** [Incident at 3 a.m.](QA-6.2.3-incident-at-3-a-m.md#topic-6-2-3)
+- [ ] <a id="topic-6-2-4"></a> **[6.2.4](#topic-6-2-4)** [No rollback possible](QA-6.2.4-no-rollback-possible.md#topic-6-2-4)
+- [ ] <a id="topic-6-2-5"></a> **[6.2.5](#topic-6-2-5)** [Flat error rate despite the symptom](QA-6.2.5-flat-error-rate-despite-the-symptom.md#topic-6-2-5)
 
 <a id="topic-6-3"></a>
 
 ### 6.3 Scenario card bank (card = symptom, first check, hypotheses, mitigation, fix, prevention)
 
-- [ ] <a id="topic-6-3-1"></a> **[6.3.1](#topic-6-3-1)** Backend/system: emails queued but not delivered
-- [ ] <a id="topic-6-3-2"></a> **[6.3.2](#topic-6-3-2)** Backend/system: same email twice
-- [ ] <a id="topic-6-3-3"></a> **[6.3.3](#topic-6-3-3)** Backend/system: p99 300 ms → 4 s after deploy
-- [ ] <a id="topic-6-3-4"></a> **[6.3.4](#topic-6-3-4)** Backend/system: enqueue-before-commit
-- [ ] <a id="topic-6-3-5"></a> **[6.3.5](#topic-6-3-5)** Backend/system: webhook retries
-- [ ] <a id="topic-6-3-6"></a> **[6.3.6](#topic-6-3-6)** Backend/system: DB CPU 96%
-- [ ] <a id="topic-6-3-7"></a> **[6.3.7](#topic-6-3-7)** Backend/system: pool exhaustion
-- [ ] <a id="topic-6-3-8"></a> **[6.3.8](#topic-6-3-8)** Backend/system: memory growth
-- [ ] <a id="topic-6-3-9"></a> **[6.3.9](#topic-6-3-9)** Backend/system: third-party outage
-- [ ] <a id="topic-6-3-10"></a> **[6.3.10](#topic-6-3-10)** Backend/system: cache stampede
-- [ ] <a id="topic-6-3-11"></a> **[6.3.11](#topic-6-3-11)** Backend/system: deadlocks
-- [ ] <a id="topic-6-3-12"></a> **[6.3.12](#topic-6-3-12)** Backend/system: migration locking a table
-- [ ] <a id="topic-6-3-13"></a> **[6.3.13](#topic-6-3-13)** Backend/system: ack gap
-- [ ] <a id="topic-6-3-14"></a> **[6.3.14](#topic-6-3-14)** Backend/system: concurrent registration race
-- [ ] <a id="topic-6-3-15"></a> **[6.3.15](#topic-6-3-15)** Backend/system: Celery beat running twice
-- [ ] <a id="topic-6-3-16"></a> **[6.3.16](#topic-6-3-16)** Backend/system: disk/log growth
-- [ ] <a id="topic-6-3-17"></a> **[6.3.17](#topic-6-3-17)** Backend/system: safe rollback
-- [ ] <a id="topic-6-3-18"></a> **[6.3.18](#topic-6-3-18)** AI: RAG right chunks, wrong answer
-- [ ] <a id="topic-6-3-19"></a> **[6.3.19](#topic-6-3-19)** AI: RAG missing information
-- [ ] <a id="topic-6-3-20"></a> **[6.3.20](#topic-6-3-20)** AI: agent loops
-- [ ] <a id="topic-6-3-21"></a> **[6.3.21](#topic-6-3-21)** AI: planner agent makes cost 10x
-- [ ] <a id="topic-6-3-22"></a> **[6.3.22](#topic-6-3-22)** AI: hallucination in production
-- [ ] <a id="topic-6-3-23"></a> **[6.3.23](#topic-6-3-23)** AI: LLM latency spike
-- [ ] <a id="topic-6-3-24"></a> **[6.3.24](#topic-6-3-24)** AI: prompt-injection incident
-- [ ] <a id="topic-6-3-25"></a> **[6.3.25](#topic-6-3-25)** AI: eval regression after prompt/model change
-- [ ] <a id="topic-6-3-26"></a> **[6.3.26](#topic-6-3-26)** AI: 429 rate limits
-- [ ] <a id="topic-6-3-27"></a> **[6.3.27](#topic-6-3-27)** AI: context overflow
-- [ ] <a id="topic-6-3-28"></a> **[6.3.28](#topic-6-3-28)** AI: stale vector index
-- [ ] <a id="topic-6-3-29"></a> **[6.3.29](#topic-6-3-29)** AI: inconsistent answers to similar questions
-- [ ] <a id="topic-6-3-30"></a> **[6.3.30](#topic-6-3-30)** AI: tool-call/schema failures
-- [ ] <a id="topic-6-3-31"></a> **[6.3.31](#topic-6-3-31)** Your own: the 3-day rescue (9 root causes), N+1, 167-page memory failure, hallucinated variants
+- [ ] <a id="topic-6-3-1"></a> **[6.3.1](#topic-6-3-1)** Backend/system — [Emails queued but not delivered](QA-6.3.1-emails-queued-but-not-delivered.md#topic-6-3-1)
+- [ ] <a id="topic-6-3-2"></a> **[6.3.2](#topic-6-3-2)** Backend/system — [Same email twice](QA-6.3.2-same-email-twice.md#topic-6-3-2)
+- [ ] <a id="topic-6-3-3"></a> **[6.3.3](#topic-6-3-3)** Backend/system — [p99 rises from 300 ms to 4 seconds after deploy](QA-6.3.3-p99-300-ms-to-4-s-after-deploy.md#topic-6-3-3)
+- [ ] <a id="topic-6-3-4"></a> **[6.3.4](#topic-6-3-4)** Backend/system — [Enqueue before commit](QA-6.3.4-enqueue-before-commit.md#topic-6-3-4)
+- [ ] <a id="topic-6-3-5"></a> **[6.3.5](#topic-6-3-5)** Backend/system — [Webhook retries](QA-6.3.5-webhook-retries.md#topic-6-3-5)
+- [ ] <a id="topic-6-3-6"></a> **[6.3.6](#topic-6-3-6)** Backend/system — [Database CPU at 96%](QA-6.3.6-database-cpu-at-96-percent.md#topic-6-3-6)
+- [ ] <a id="topic-6-3-7"></a> **[6.3.7](#topic-6-3-7)** Backend/system — [Connection pool exhaustion](QA-6.3.7-connection-pool-exhaustion.md#topic-6-3-7)
+- [ ] <a id="topic-6-3-8"></a> **[6.3.8](#topic-6-3-8)** Backend/system — [Worker memory growth](QA-6.3.8-worker-memory-growth.md#topic-6-3-8)
+- [ ] <a id="topic-6-3-9"></a> **[6.3.9](#topic-6-3-9)** Backend/system — [Third-party outage](QA-6.3.9-third-party-outage.md#topic-6-3-9)
+- [ ] <a id="topic-6-3-10"></a> **[6.3.10](#topic-6-3-10)** Backend/system — [Cache stampede](QA-6.3.10-cache-stampede.md#topic-6-3-10)
+- [ ] <a id="topic-6-3-11"></a> **[6.3.11](#topic-6-3-11)** Backend/system — [Deadlocks](QA-6.3.11-deadlocks.md#topic-6-3-11)
+- [ ] <a id="topic-6-3-12"></a> **[6.3.12](#topic-6-3-12)** Backend/system — [Migration locking a table](QA-6.3.12-migration-locking-a-table.md#topic-6-3-12)
+- [ ] <a id="topic-6-3-13"></a> **[6.3.13](#topic-6-3-13)** Backend/system — [Acknowledgement gap](QA-6.3.13-acknowledgement-gap.md#topic-6-3-13)
+- [ ] <a id="topic-6-3-14"></a> **[6.3.14](#topic-6-3-14)** Backend/system — [Concurrent registration race](QA-6.3.14-concurrent-registration-race.md#topic-6-3-14)
+- [ ] <a id="topic-6-3-15"></a> **[6.3.15](#topic-6-3-15)** Backend/system — [Celery beat running twice](QA-6.3.15-celery-beat-running-twice.md#topic-6-3-15)
+- [ ] <a id="topic-6-3-16"></a> **[6.3.16](#topic-6-3-16)** Backend/system — [Disk and log growth](QA-6.3.16-disk-and-log-growth.md#topic-6-3-16)
+- [ ] <a id="topic-6-3-17"></a> **[6.3.17](#topic-6-3-17)** Backend/system — [Safe rollback](QA-6.3.17-safe-rollback.md#topic-6-3-17)
+- [ ] <a id="topic-6-3-18"></a> **[6.3.18](#topic-6-3-18)** AI — [RAG finds the right passages but answers incorrectly](QA-6.3.18-rag-right-chunks-wrong-answer.md#topic-6-3-18)
+- [ ] <a id="topic-6-3-19"></a> **[6.3.19](#topic-6-3-19)** AI — [RAG is missing information](QA-6.3.19-rag-missing-information.md#topic-6-3-19)
+- [ ] <a id="topic-6-3-20"></a> **[6.3.20](#topic-6-3-20)** AI — [Agent loops](QA-6.3.20-agent-loops.md#topic-6-3-20)
+- [ ] <a id="topic-6-3-21"></a> **[6.3.21](#topic-6-3-21)** AI — [Planner agent makes cost 10x higher](QA-6.3.21-planner-agent-cost-increases-tenfold.md#topic-6-3-21)
+- [ ] <a id="topic-6-3-22"></a> **[6.3.22](#topic-6-3-22)** AI — [Hallucination in production](QA-6.3.22-hallucination-in-production.md#topic-6-3-22)
+- [ ] <a id="topic-6-3-23"></a> **[6.3.23](#topic-6-3-23)** AI — [LLM latency spike](QA-6.3.23-llm-latency-spike.md#topic-6-3-23)
+- [ ] <a id="topic-6-3-24"></a> **[6.3.24](#topic-6-3-24)** AI — [Prompt-injection incident](QA-6.3.24-prompt-injection-incident.md#topic-6-3-24)
+- [ ] <a id="topic-6-3-25"></a> **[6.3.25](#topic-6-3-25)** AI — [Evaluation regression after a prompt or model change](QA-6.3.25-eval-regression-after-prompt-model-change.md#topic-6-3-25)
+- [ ] <a id="topic-6-3-26"></a> **[6.3.26](#topic-6-3-26)** AI — [Model API returns HTTP 429](QA-6.3.26-llm-api-429-rate-limits.md#topic-6-3-26)
+- [ ] <a id="topic-6-3-27"></a> **[6.3.27](#topic-6-3-27)** AI — [Context window overflow](QA-6.3.27-context-window-overflow.md#topic-6-3-27)
+- [ ] <a id="topic-6-3-28"></a> **[6.3.28](#topic-6-3-28)** AI — [Stale vector index](QA-6.3.28-stale-vector-index.md#topic-6-3-28)
+- [ ] <a id="topic-6-3-29"></a> **[6.3.29](#topic-6-3-29)** AI — [Inconsistent answers to similar questions](QA-6.3.29-inconsistent-answers-to-similar-questions.md#topic-6-3-29)
+- [ ] <a id="topic-6-3-30"></a> **[6.3.30](#topic-6-3-30)** AI — [Tool-call and schema failures](QA-6.3.30-tool-call-schema-failures.md#topic-6-3-30)
+- [ ] <a id="topic-6-3-31"></a> **[6.3.31](#topic-6-3-31)** Your own — [Your debugging stories from project evidence](QA-6.3.31-your-project-debugging-stories.md#topic-6-3-31) — three-day rescue, N+1, 167-page PDF, and hallucinated variants
 
 <a id="topic-6-4"></a>
 
 ### 6.4 RAG/agent debugging template
 
-- [ ] <a id="topic-6-4-1"></a> **[6.4.1](#topic-6-4-1)** Look at the retrieved chunks first; split retrieval vs generation
-- [ ] <a id="topic-6-4-2"></a> **[6.4.2](#topic-6-4-2)** Low context recall → retrieval (chunking, top-k, reranking, filters, stale index, multi-hop)
-- [ ] <a id="topic-6-4-3"></a> **[6.4.3](#topic-6-4-3)** Recall fine, faithfulness low → generation (context position, noise, conflicting chunks, weak grounding prompt, model priors)
-- [ ] <a id="topic-6-4-4"></a> **[6.4.4](#topic-6-4-4)** Both fine → check the reference answer or the judge; human review
-- [ ] <a id="topic-6-4-5"></a> **[6.4.5](#topic-6-4-5)** Add the failing case to a regression set
+- [ ] <a id="topic-6-4-1"></a> **[6.4.1](#topic-6-4-1)** [Trace retrieval and generation](QA-6.4.1-trace-retrieval-and-generation.md#topic-6-4-1) — candidate passages, final context, and answer claims
+- [ ] <a id="topic-6-4-2"></a> **[6.4.2](#topic-6-4-2)** [Diagnose low context recall](QA-6.4.2-diagnose-low-context-recall.md#topic-6-4-2) — chunking, top-k, reranking, filters, stale indexes, and multi-hop retrieval
+- [ ] <a id="topic-6-4-3"></a> **[6.4.3](#topic-6-4-3)** [Diagnose low faithfulness with adequate recall](QA-6.4.3-diagnose-low-faithfulness.md#topic-6-4-3) — context position, noise, conflicts, grounding instructions, and model priors
+- [ ] <a id="topic-6-4-4"></a> **[6.4.4](#topic-6-4-4)** [Audit the reference answer and judge](QA-6.4.4-audit-the-reference-answer-and-judge.md#topic-6-4-4) — completeness, reference versions, and human review
+- [ ] <a id="topic-6-4-5"></a> **[6.4.5](#topic-6-4-5)** [Add the failing case to a regression set](QA-6.4.5-add-a-regression-case.md#topic-6-4-5)
 
 <a id="topic-6-5"></a>
 
