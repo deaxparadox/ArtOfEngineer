@@ -16,7 +16,8 @@ def main():
     readme = (ROOT/'README.md').read_text()
     sections = ('5.3', '5.4', '5.5', '5.6', '5.7', '5.10', '5.11', '5.12',
                 '6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '6.8', '6.9',
-                '6.10', '6.11', '8.1', '8.2')
+                '6.10', '6.11', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6', '8.7', '8.9', '8.10',
+                '8.11', '8.12', '8.13', '8.14', '8.15', '9.1', '9.2')
     pages = [p for section in sections
              for p in ROOT.glob(f'QA-{section}.*.md')]
     pages.sort(key=lambda p: tuple(map(int, p.name.split('-')[1].split('.'))))

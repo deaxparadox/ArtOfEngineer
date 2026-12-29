@@ -138,6 +138,180 @@ python code/check_examples.py --prefix 8.2 --run
 
 The embedding and reranking examples run on the local CPU. The checker verifies that the SQL example matches its lesson. To execute it against PostgreSQL 18 with pgvector 0.8.7, follow [the vector stores lesson](../QA-8.2.4-vector-stores-pgvector-and-pinecone.md#topic-8-2-4).
 
+Use the 8.3 prefix to run the orchestration examples. In a Python 3.13 virtual environment, install the LangGraph packages used in units 8.3.5 and 8.3.6.
+
+```sh
+python -m pip install 'langgraph==1.3.6' 'langgraph-checkpoint-sqlite==3.2.0'
+python code/check_examples.py --prefix 8.3 --run
+```
+
+Unit 8.3.5 reopens a real checkpoint in a temporary SQLite database. Unit 8.3.6 uses an in-memory saver to exercise graph interruption, resumption, and streaming. The other examples run with the Python standard library and prepared inputs. All examples run locally without model inference or provider requests.
+
+Use the 8.4 prefix to run the MCP examples. In a Python 3.13 virtual environment, install the pinned 1.x SDK used in unit 8.4.2.
+
+```sh
+python -m pip install 'mcp==1.30.0'
+python code/check_examples.py --prefix 8.4 --run
+```
+
+Unit 8.4.2 runs a loopback HTTP fixture and an MCP server subprocess over stdio. The other examples use the Python standard library and prepared tool proposals or records. The labs make no model or remote service calls.
+
+Use the 8.5 prefix to run the agent memory examples. The context projection and SQLite preference labs use the Python 3.13 standard library. The memory scope lab uses the same LangGraph release as 8.3.
+
+```sh
+python -m pip install 'langgraph==1.3.6'
+python code/check_examples.py --prefix 8.5 --run
+```
+
+The examples run locally. The SQLite lab reopens a temporary database to test retention and forgetting. The LangGraph lab checks thread and namespace behavior with in-memory stores.
+
+Use the 8.6 prefix to run the prompting and safety examples. Unit 8.6.4 uses the same JSON Schema validator as 8.1. The other runnable examples use the Python 3.13 standard library.
+
+```sh
+python -m pip install 'jsonschema==4.25.1'
+python code/check_examples.py --prefix 8.6 --run
+```
+
+The examples use synthetic data and prepared model proposals with no live service calls. Units 8.6.6 and 8.6.7 are conceptual walkthroughs.
+
+Use the 8.7 prefix to run the real-time voice examples with the Python 3.13 standard library.
+
+```sh
+python code/check_examples.py --prefix 8.7 --run
+```
+
+The latency lab calculates milestones from supplied durations. The interruption lab tests prepared decisions at a known playout offset. Both use synthetic data and run without a microphone, audio playback, or provider calls.
+
+Use the 8.9 prefix to run the model and mathematics examples. In Python 3.13, install the pinned dependencies for NumPy, the text baseline, the tokenizer, and the CPU training loop. The other runnable examples use the standard library.
+
+```sh
+python -m pip install 'numpy==2.3.5' 'scikit-learn==1.8.0' 'tiktoken==0.12.0'
+python -m pip install 'torch==2.9.1+cpu' --extra-index-url https://download.pytorch.org/whl/cpu
+python code/8.9.10/inspect_token_boundaries.py
+python code/check_examples.py --prefix 8.9 --run
+```
+
+Run the tokenizer lab directly on first use to populate the public vocabulary cache. The examples use synthetic data and run locally. The attention lab checks masked outputs, and the KV-cache lab calculates raw memory and logical attention pairs. Units 8.9.11 and 8.9.13 are conceptual walkthroughs.
+
+Use the 8.10 prefix for the retrieval and index internals examples. Use Python 3.13 and install the pinned CPU dependencies for the Faiss benchmark. The other examples use the standard library. The incremental ingestion example requires SQLite 3.35 or later and was run with SQLite 3.45.1.
+
+```sh
+python -m pip install 'numpy==2.3.5' 'faiss-cpu==1.13.2'
+python code/check_examples.py --prefix 8.10 --run
+```
+
+The benchmark indexes synthetic vectors and reports build time, serialized size, median search time, and exact-neighbor recall. The ingestion, migration, experiment, and tenant-isolation examples use local fixtures and require no search service.
+
+Use the 8.11 prefix for the durable execution examples. They run with the Python 3.13 standard library. The checkpoint and idempotency examples use temporary SQLite databases and were checked with SQLite 3.45.1.
+
+```sh
+python code/check_examples.py --prefix 8.11 --run
+```
+
+The examples use synthetic visit and policy records. They exercise restart recovery, concurrent retries, approval changes, cancellation, parallel timeouts, and deterministic replay without a live model or external writer.
+
+Use the 8.12 prefix for the adaptation and inference labs. The four model labs use Python 3.13, PyTorch 2.9.1 CPU, Transformers 4.57.3, and PEFT 0.18.0. The profile reports Linux process memory units. Other labs use the standard library.
+
+```sh
+python -m pip install 'torch==2.9.1+cpu' --extra-index-url https://download.pytorch.org/whl/cpu
+python -m pip install 'transformers==4.57.3' 'peft==0.18.0'
+```
+
+Fetch the public checkpoint and tokenizer before running the checker, which allows 60 seconds per example. The weights are about 257 MiB on disk and are loaded in float32. Run the model scripts sequentially on a memory-constrained machine. From `docs/sde`:
+
+```sh
+export GUIDE_MODEL_PATH=/tmp/guide-smollm2-135m-8-12
+export GUIDE_ADAPTER_PATH=/tmp/guide-router-adapter-8-12
+HF_HUB_DISABLE_XET=1 hf download HuggingFaceTB/SmolLM2-135M-Instruct \
+    config.json generation_config.json tokenizer.json tokenizer_config.json \
+    special_tokens_map.json model.safetensors \
+    --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --local-dir "$GUIDE_MODEL_PATH"
+python code/8.12.5/train_router.py --save-adapter "$GUIDE_ADAPTER_PATH"
+python code/check_examples.py --prefix 8.12 --run
+```
+
+The checker refits the training example as a standalone exercise and evaluates the saved adapter from `GUIDE_ADAPTER_PATH`. To run only the held-out comparison, use `python code/8.12.6/evaluate_router.py` with both paths set. Without an adapter path, the evaluator fits the same recipe in memory. To run only the CPU profile, use `python code/8.12.10/profile_local_model.py` with the model path set. The measured runs use synthetic case data and local inference. Provider logic is exercised with prepared responses and clocks.
+
+Use the 8.13 prefix for the data lifecycle and security boundary labs. The 11 Python examples use Python 3.13 and synthetic inputs. The lifecycle and cleanup examples use SQLite and were tested with SQLite 3.45.1.
+
+```sh
+python code/check_examples.py --prefix 8.13 --run
+```
+
+The checker verifies the PostgreSQL file against the lesson. To execute it, use a disposable PostgreSQL 16 cluster. The lab was tested with PostgreSQL 16.16. The commands below use installed PostgreSQL server utilities as your regular OS user. The server listens only on a Unix socket in a private temporary directory. Local trust authentication in this fixture is limited by access to that directory.
+
+```sh
+(
+    set -e
+    pg_lab=$(mktemp -d /tmp/guide-8-13-pg.XXXXXX)
+    pg_bin=$(pg_config --bindir)
+    "$pg_bin/initdb" -D "$pg_lab/data" --username=guide_lab \
+        --auth-local=trust --auth-host=scram-sha-256 --no-locale --encoding=UTF8
+    "$pg_bin/pg_ctl" -D "$pg_lab/data" \
+        -o "-c listen_addresses='' -k $pg_lab -p 58413" \
+        -l "$pg_lab/postgres.log" -w start
+    trap '"$pg_bin/pg_ctl" -D "$pg_lab/data" -m fast -w stop' EXIT
+    psql -X -h "$pg_lab" -p 58413 -U guide_lab -d postgres \
+        -f code/8.13.9/verify_tenant_row_policy.sql
+)
+```
+
+The fixture creates and drops its temporary table and test role. The subshell stops the instance. The examples check local application boundaries and PostgreSQL row policy behavior with synthetic evidence and no model service.
+
+Use the 8.14 prefix for the voice and multimodal labs. The voice examples use Python 3.13 with prepared events and no microphone or model service. The session-recovery fixture uses SQLite and was checked with SQLite 3.45.1.
+
+For the two OCR examples, install Tesseract 5 with English language data and ensure DejaVu Sans is available at `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`. The recorded run used Tesseract 5.3.4 and Pillow 12.2.0. If Tesseract is outside your executable search path, set `GUIDE_TESSERACT` to its path and `TESSDATA_PREFIX` to the directory containing `eng.traineddata` when needed.
+
+```sh
+python -m pip install 'Pillow==12.2.0'
+python code/check_examples.py --prefix 8.14 --run
+```
+
+The OCR scripts make a synthetic scan in memory and pass temporary PNG files to the local engine. No source document, customer data, or generated audio is required. Run the examples individually from the index below if installing OCR tooling is impractical.
+
+Use Python 3.13 from the SDE directory to run the 8.15 integrated Guide demo. The lexical demo uses the standard library and SQLite 3.35 or newer. It creates a disposable database and exercises scoped retrieval, a draft retry, and revocation while search is stale.
+
+```sh
+python code/8.15.1/guide_lab.py
+python code/8.15.1/guide_lab.py --ask 'Who approves Saturday entry at Site A?'
+```
+
+Use a separate virtual environment for the local model evaluation so its FastEmbed dependencies can coexist with the OCR lab’s different Pillow version. Fetch the pinned public artifacts once. The evaluator reads those paths locally and runs on CPU.
+
+```sh
+python -m pip install 'torch==2.9.1+cpu' --extra-index-url https://download.pytorch.org/whl/cpu
+python -m pip install 'fastembed==0.7.4' 'onnxruntime==1.32.0' 'numpy==2.3.5' 'transformers==4.57.3'
+
+export GUIDE_BGE_PATH=/tmp/guide-bge-8-15
+export GUIDE_RERANK_PATH=/tmp/guide-minilm-8-15
+export GUIDE_MODEL_PATH=/tmp/guide-smollm2-8-15
+
+HF_HUB_DISABLE_XET=1 hf download Qdrant/bge-small-en-v1.5-onnx-q \
+    config.json model_optimized.onnx special_tokens_map.json tokenizer.json tokenizer_config.json vocab.txt \
+    --revision aa8f8b060edb00e03bfdd08813a2949946c8ba55 --local-dir "$GUIDE_BGE_PATH"
+HF_HUB_DISABLE_XET=1 hf download Xenova/ms-marco-MiniLM-L-6-v2 \
+    config.json onnx/model.onnx special_tokens_map.json tokenizer.json tokenizer_config.json vocab.txt \
+    --revision a09144355adeed5f58c8ed011d209bf8ee5a1fec --local-dir "$GUIDE_RERANK_PATH"
+HF_HUB_DISABLE_XET=1 hf download HuggingFaceTB/SmolLM2-135M-Instruct \
+    config.json generation_config.json tokenizer.json tokenizer_config.json special_tokens_map.json model.safetensors \
+    --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --local-dir "$GUIDE_MODEL_PATH"
+python code/check_examples.py --prefix 8.15 --run
+```
+
+Both programs use synthetic policy and visit data. The model evaluator reports measured CPU and wall time and an illustrative conversion to dollars. No hosted inference, real billing, or actual visit access is involved.
+
+Use the 9.1 prefix for the parcel-dispatch labs. They use the Python 3.13 standard library and synthetic records. Three examples use in-memory SQLite databases and were tested with SQLite 3.45.1. The batch and streaming lab replays a finite arrival schedule without a broker.
+
+```sh
+python code/check_examples.py --prefix 9.1 --run
+```
+
+Use the 9.2 prefix to run the dimensional modelling comparisons. All three scripts use Python 3.13, synthetic dispatch data, and in-memory SQLite, tested with SQLite 3.45.1.
+
+```sh
+python code/check_examples.py --prefix 9.2 --run
+```
+
 ## Example index
 
 - 5.3.1: [balancing_trace.py](5.3.1/balancing_trace.py) — [lesson](../QA-5.3.1-l4-vs-l7-load-balancers-and-balancing-algorithms.md).
@@ -269,3 +443,106 @@ The embedding and reranking examples run on the local CPU. The checker verifies 
 - 8.2.6: [rerank_policy.py](8.2.6/rerank_policy.py) — [lesson](../QA-8.2.6-reranking.md).
 - 8.2.7: [rewrite_query.py](8.2.7/rewrite_query.py) — [lesson](../QA-8.2.7-query-rewriting.md).
 - 8.2.8: [merge_shard_results.py](8.2.8/merge_shard_results.py) — [lesson](../QA-8.2.8-large-document-indexes.md).
+- 8.3.2: [react_access.py](8.3.2/react_access.py) — [lesson](../QA-8.3.2-react.md).
+- 8.3.3: [plan_review.py](8.3.3/plan_review.py) — [lesson](../QA-8.3.3-plan-and-execute.md).
+- 8.3.4: [route_access.py](8.3.4/route_access.py) — [lesson](../QA-8.3.4-router-architectures.md).
+- 8.3.5: [checkpoint_review.py](8.3.5/checkpoint_review.py) — [lesson](../QA-8.3.5-langgraph-state-and-checkpointing.md).
+- 8.3.6: [review_interrupt.py](8.3.6/review_interrupt.py) — [lesson](../QA-8.3.6-langgraph-human-in-the-loop-and-streaming.md).
+- 8.3.7: [draft_contract.py](8.3.7/draft_contract.py) — [lesson](../QA-8.3.7-tool-design.md).
+- 8.3.8: [review_guard.py](8.3.8/review_guard.py) — [lesson](../QA-8.3.8-guardrails.md).
+- 8.3.9: [bounded_review.py](8.3.9/bounded_review.py) — [lesson](../QA-8.3.9-loop-and-budget-limits.md).
+- 8.3.10: [select_executor.py](8.3.10/select_executor.py) — [lesson](../QA-8.3.10-multi-provider-and-agent-routing.md).
+- 8.3.11: [choose_fallback.py](8.3.11/choose_fallback.py) — [lesson](../QA-8.3.11-fallback.md).
+- 8.4.2: [policy_over_mcp.py](8.4.2/policy_over_mcp.py) — [lesson](../QA-8.4.2-mcp-vs-http-and-agent-tools.md).
+- 8.4.3: [score_tool_choices.py](8.4.3/score_tool_choices.py) — [lesson](../QA-8.4.3-how-agents-pick-tools.md).
+- 8.4.5: [admit_catalogue.py](8.4.5/admit_catalogue.py) — [lesson](../QA-8.4.5-tool-allowlists-and-version-pinning.md).
+- 8.4.6: [isolate_policy_and_drafts.py](8.4.6/isolate_policy_and_drafts.py) — [lesson](../QA-8.4.6-isolate-privileged-tools.md).
+- 8.5.1: [thread_context.py](8.5.1/thread_context.py) — [lesson](../QA-8.5.1-short-term-memory.md).
+- 8.5.2: [remember_preference.py](8.5.2/remember_preference.py) — [lesson](../QA-8.5.2-long-term-memory.md).
+- 8.5.3: [verify_memory_scope.py](8.5.3/verify_memory_scope.py) — [lesson](../QA-8.5.3-verify-the-memory-taxonomy.md).
+- 8.6.1: [build_policy_prompt.py](8.6.1/build_policy_prompt.py) — [lesson](../QA-8.6.1-prompting-techniques.md).
+- 8.6.2: [bound_policy_route.py](8.6.2/bound_policy_route.py) — [lesson](../QA-8.6.2-prompt-injection-and-prevention.md).
+- 8.6.3: [project_badge_context.py](8.6.3/project_badge_context.py) — [lesson](../QA-8.6.3-personally-identifiable-information.md).
+- 8.6.4: [validate_policy_output.py](8.6.4/validate_policy_output.py) — [lesson](../QA-8.6.4-output-validation.md).
+- 8.6.5: [versioned_policy_cache.py](8.6.5/versioned_policy_cache.py) — [lesson](../QA-8.6.5-consistent-answers-caching-and-determinism.md).
+- 8.7.1: [voice_latency_budget.py](8.7.1/voice_latency_budget.py) — [lesson](../QA-8.7.1-stt-llm-tts-latency-budget.md).
+- 8.7.2: [interrupted_playout.py](8.7.2/interrupted_playout.py) — [lesson](../QA-8.7.2-interruptions.md).
+- 8.9.1: [score_passages.py](8.9.1/score_passages.py) — [lesson](../QA-8.9.1-vectors-tensors-dot-products-and-norms.md).
+- 8.9.2: [badge_probabilities.py](8.9.2/badge_probabilities.py) — [lesson](../QA-8.9.2-probability-and-conditional-probability.md).
+- 8.9.3: [route_entropy.py](8.9.3/route_entropy.py) — [lesson](../QA-8.9.3-entropy-and-cross-entropy.md).
+- 8.9.4: [fit_latency_slope.py](8.9.4/fit_latency_slope.py) — [lesson](../QA-8.9.4-gradients-and-basic-statistical-estimation.md).
+- 8.9.5: [diagnose_quality.py](8.9.5/diagnose_quality.py) — [lesson](../QA-8.9.5-mathematics-for-retrieval-training-and-evaluation.md).
+- 8.9.6: [audit_split_groups.py](8.9.6/audit_split_groups.py) — [lesson](../QA-8.9.6-train-validation-test-splits-and-leakage.md).
+- 8.9.7: [route_thresholds.py](8.9.7/route_thresholds.py) — [lesson](../QA-8.9.7-overfitting-and-precision-recall.md).
+- 8.9.8: [train_badge_router.py](8.9.8/train_badge_router.py) — [lesson](../QA-8.9.8-supervised-learning-and-optimization.md).
+- 8.9.9: [lexical_router_baseline.py](8.9.9/lexical_router_baseline.py) — [lesson](../QA-8.9.9-implement-a-small-baseline.md).
+- 8.9.10: [inspect_token_boundaries.py](8.9.10/inspect_token_boundaries.py) — [lesson](../QA-8.9.10-tokenization.md).
+- 8.9.12: [size_kv_cache.py](8.9.12/size_kv_cache.py) — [lesson](../QA-8.9.12-prefill-decode-and-kv-cache.md).
+- 8.9.14: [cosine_and_attention.py](8.9.14/cosine_and_attention.py) — [lesson](../QA-8.9.14-implement-cosine-and-attention.md).
+- 8.9.15: [inspect_torch_router.py](8.9.15/inspect_torch_router.py) — [lesson](../QA-8.9.15-tensor-shapes-gradients-and-training-loop.md).
+- 8.10.1: [rank_policy_terms.py](8.10.1/rank_policy_terms.py) — [lesson](../QA-8.10.1-lexical-retrieval-bm25-and-dense-retrieval.md#topic-8-10-1).
+- 8.10.2: [fuse_policy_ranks.py](8.10.2/fuse_policy_ranks.py) — [lesson](../QA-8.10.2-hybrid-fusion.md#topic-8-10-2).
+- 8.10.4: [compare_vector_metrics.py](8.10.4/compare_vector_metrics.py) — [lesson](../QA-8.10.4-embedding-normalization-and-similarity.md#topic-8-10-4).
+- 8.10.8: [benchmark_hnsw.py](8.10.8/benchmark_hnsw.py) — [lesson](../QA-8.10.8-benchmark-approximate-retrieval.md#topic-8-10-8).
+- 8.10.10: [apply_policy_events.py](8.10.10/apply_policy_events.py) — [lesson](../QA-8.10.10-incremental-ingestion-and-deduplication.md#topic-8-10-10).
+- 8.10.12: [switch_embedding_generation.py](8.10.12/switch_embedding_generation.py) — [lesson](../QA-8.10.12-embedding-version-migration-and-rollback.md#topic-8-10-12).
+- 8.10.13: [compare_retrieval_variants.py](8.10.13/compare_retrieval_variants.py) — [lesson](../QA-8.10.13-controlled-retrieval-experiments.md#topic-8-10-13).
+- 8.10.14: [check_scoped_evidence.py](8.10.14/check_scoped_evidence.py) — [lesson](../QA-8.10.14-query-categories-and-tenant-permissions.md#topic-8-10-14).
+- 8.11.1: [load_review_state.py](8.11.1/load_review_state.py) — [lesson](../QA-8.11.1-typed-and-versioned-state.md#topic-8-11-1).
+- 8.11.2: [resume_draft_checkpoint.py](8.11.2/resume_draft_checkpoint.py) — [lesson](../QA-8.11.2-checkpoint-boundaries.md#topic-8-11-2).
+- 8.11.3: [replay_review_decision.py](8.11.3/replay_review_decision.py) — [lesson](../QA-8.11.3-deterministic-logic-and-model-outputs.md#topic-8-11-3).
+- 8.11.4: [cancel_review_run.py](8.11.4/cancel_review_run.py) — [lesson](../QA-8.11.4-resumability-and-cancellation.md#topic-8-11-4).
+- 8.11.5: [reserve_review_budget.py](8.11.5/reserve_review_budget.py) — [lesson](../QA-8.11.5-time-step-and-token-budgets.md#topic-8-11-5).
+- 8.11.6: [validate_draft_arguments.py](8.11.6/validate_draft_arguments.py) — [lesson](../QA-8.11.6-tool-contracts-and-argument-validation.md#topic-8-11-6).
+- 8.11.7: [authorize_review_write.py](8.11.7/authorize_review_write.py) — [lesson](../QA-8.11.7-authorization-in-application-code.md#topic-8-11-7).
+- 8.11.8: [retry_draft_write.py](8.11.8/retry_draft_write.py) — [lesson](../QA-8.11.8-idempotent-side-effects.md#topic-8-11-8).
+- 8.11.9: [reconcile_review_draft.py](8.11.9/reconcile_review_draft.py) — [lesson](../QA-8.11.9-compensation-and-reconciliation.md#topic-8-11-9).
+- 8.11.10: [bind_review_approval.py](8.11.10/bind_review_approval.py) — [lesson](../QA-8.11.10-bind-approval-to-exact-action.md#topic-8-11-10).
+- 8.11.11: [resume_review_proposal.py](8.11.11/resume_review_proposal.py) — [lesson](../QA-8.11.11-resume-with-approved-arguments.md#topic-8-11-11).
+- 8.11.12: [merge_parallel_reads.py](8.11.12/merge_parallel_reads.py) — [lesson](../QA-8.11.12-parallel-tool-failures-and-shared-state.md#topic-8-11-12).
+- 8.11.13: [replay_minimal_history.py](8.11.13/replay_minimal_history.py) — [lesson](../QA-8.11.13-trace-replay-and-sensitive-data.md#topic-8-11-13).
+- 8.11.14: [close_review_run.py](8.11.14/close_review_run.py) — [lesson](../QA-8.11.14-terminal-success-and-failure.md#topic-8-11-14).
+- 8.11.15: [compare_review_paths.py](8.11.15/compare_review_paths.py) — [lesson](../QA-8.11.15-compare-agent-with-fixed-workflow.md#topic-8-11-15).
+- 8.12.2: [routing_cases.py](8.12.2/routing_cases.py) — [lesson](../QA-8.12.2-dataset-quality-task-fit-and-maintenance.md#topic-8-12-2).
+- 8.12.4: [quantize_router_weights.py](8.12.4/quantize_router_weights.py) — [lesson](../QA-8.12.4-quantization-concepts.md#topic-8-12-4).
+- 8.12.5: [train_router.py](8.12.5/train_router.py) — [lesson](../QA-8.12.5-small-accessible-fine-tuning-experiment.md#topic-8-12-5).
+- 8.12.6: [evaluate_router.py](8.12.6/evaluate_router.py) — [lesson](../QA-8.12.6-compare-held-out-model-quality-latency-and-cost.md#topic-8-12-6).
+- 8.12.7: [estimate_serving_memory.py](8.12.7/estimate_serving_memory.py) — [lesson](../QA-8.12.7-weight-and-kv-cache-memory-budgets.md#topic-8-12-7).
+- 8.12.8: [count_batch_padding.py](8.12.8/count_batch_padding.py) — [lesson](../QA-8.12.8-precision-and-batching.md#topic-8-12-8).
+- 8.12.9: [trace_inference_queue.py](8.12.9/trace_inference_queue.py) — [lesson](../QA-8.12.9-throughput-latency-and-concurrency.md#topic-8-12-9).
+- 8.12.10: [profile_local_model.py](8.12.10/profile_local_model.py) — [lesson](../QA-8.12.10-profile-a-small-local-model.md#topic-8-12-10).
+- 8.12.11: [share_request_deadline.py](8.12.11/share_request_deadline.py) — [lesson](../QA-8.12.11-provider-abstraction-and-request-deadlines.md#topic-8-12-11).
+- 8.12.12: [plan_rate_limit_backoff.py](8.12.12/plan_rate_limit_backoff.py) — [lesson](../QA-8.12.12-rate-limits-and-backoff.md#topic-8-12-12).
+- 8.12.13: [normalize_model_response.py](8.12.13/normalize_model_response.py) — [lesson](../QA-8.12.13-model-version-changes-and-schema-compatibility.md#topic-8-12-13).
+- 8.12.14: [choose_qualified_fallback.py](8.12.14/choose_qualified_fallback.py) — [lesson](../QA-8.12.14-quality-aware-fallback.md#topic-8-12-14).
+- 8.12.15: [check_local_runtime_contract.py](8.12.15/check_local_runtime_contract.py) — [lesson](../QA-8.12.15-verify-provider-and-runtime-assumptions.md#topic-8-12-15).
+- 8.13.1: [accept_evidence_reference.py](8.13.1/accept_evidence_reference.py) — [lesson](../QA-8.13.1-retrieved-documents-and-tool-results-as-untrusted-input.md#topic-8-13-1).
+- 8.13.2: [guard_draft_dispatch.py](8.13.2/guard_draft_dispatch.py) — [lesson](../QA-8.13.2-instruction-data-and-application-permission-boundaries.md#topic-8-13-2).
+- 8.13.4: [scope_answer_cache.py](8.13.4/scope_answer_cache.py) — [lesson](../QA-8.13.4-cache-keys-and-authorization-version-scope.md#topic-8-13-4).
+- 8.13.5: [admit_preference_memory.py](8.13.5/admit_preference_memory.py) — [lesson](../QA-8.13.5-memory-write-policy-and-provenance.md#topic-8-13-5).
+- 8.13.6: [apply_memory_lifecycle.py](8.13.6/apply_memory_lifecycle.py) — [lesson](../QA-8.13.6-user-correction-deletion-and-retention.md#topic-8-13-6).
+- 8.13.7: [resolve_memory_candidates.py](8.13.7/resolve_memory_candidates.py) — [lesson](../QA-8.13.7-memory-poisoning-resistance.md#topic-8-13-7).
+- 8.13.8: [propagate_source_deletion.py](8.13.8/propagate_source_deletion.py) — [lesson](../QA-8.13.8-propagate-revocations-and-deletions-to-derived-data.md#topic-8-13-8).
+- 8.13.9: [check_tenant_boundaries.py](8.13.9/check_tenant_boundaries.py) — [lesson](../QA-8.13.9-test-cross-tenant-leakage.md#topic-8-13-9).
+- 8.13.9: [verify_tenant_row_policy.sql](8.13.9/verify_tenant_row_policy.sql) — [lesson](../QA-8.13.9-test-cross-tenant-leakage.md#topic-8-13-9).
+- 8.13.10: [check_untrusted_boundaries.py](8.13.10/check_untrusted_boundaries.py) — [lesson](../QA-8.13.10-test-untrusted-content-and-tool-response-boundaries.md#topic-8-13-10).
+- 8.13.11: [check_draft_argument_gate.py](8.13.11/check_draft_argument_gate.py) — [lesson](../QA-8.13.11-test-unsafe-tool-arguments.md#topic-8-13-11).
+- 8.13.12: [check_response_and_log_projection.py](8.13.12/check_response_and_log_projection.py) — [lesson](../QA-8.13.12-test-sensitive-output-and-log-leakage.md#topic-8-13-12).
+- 8.14.1: [stream_review_turn.py](8.14.1/stream_review_turn.py) — [lesson](../QA-8.14.1-streaming-stt-llm-and-tts.md#topic-8-14-1).
+- 8.14.2: [replay_endpoint_decisions.py](8.14.2/replay_endpoint_decisions.py) — [lesson](../QA-8.14.2-endpointing.md#topic-8-14-2).
+- 8.14.3: [fence_playout_on_interrupt.py](8.14.3/fence_playout_on_interrupt.py) — [lesson](../QA-8.14.3-voice-interruption-and-cancellation.md#topic-8-14-3).
+- 8.14.4: [commit_transcript_segments.py](8.14.4/commit_transcript_segments.py) — [lesson](../QA-8.14.4-partial-transcripts.md#topic-8-14-4).
+- 8.14.5: [resume_committed_voice_turn.py](8.14.5/resume_committed_voice_turn.py) — [lesson](../QA-8.14.5-voice-session-recovery.md#topic-8-14-5).
+- 8.14.6: [grade_voice_turn_budgets.py](8.14.6/grade_voice_turn_budgets.py) — [lesson](../QA-8.14.6-voice-latency-and-error-budgets.md#topic-8-14-6).
+- 8.14.7: [preprocess_review_page.py](8.14.7/preprocess_review_page.py) — [lesson](../QA-8.14.7-image-and-page-preprocessing.md#topic-8-14-7).
+- 8.14.8: [trace_extracted_fields.py](8.14.8/trace_extracted_fields.py) — [lesson](../QA-8.14.8-structured-extraction-and-provenance.md#topic-8-14-8).
+- 8.14.9: [review_multimodal_draft.py](8.14.9/review_multimodal_draft.py) — [lesson](../QA-8.14.9-human-review-of-multimodal-evidence.md#topic-8-14-9).
+- 8.15.1: [guide_lab.py](8.15.1/guide_lab.py) — [lesson](../QA-8.15.1-build-the-permission-aware-genai-system.md#topic-8-15-1).
+- 8.15.2: [evaluate_guide.py](8.15.2/evaluate_guide.py) — [lesson](../QA-8.15.2-defend-model-retrieval-and-orchestration-choices.md#topic-8-15-2).
+- 9.1.2: [compare_dispatch_queries.py](9.1.2/compare_dispatch_queries.py) — [lesson](../QA-9.1.2-oltp-vs-olap.md#topic-9-1-2).
+- 9.1.3: [replay_dispatch_window.py](9.1.3/replay_dispatch_window.py) — [lesson](../QA-9.1.3-batch-vs-streaming.md#topic-9-1-3).
+- 9.1.4: [compare_transform_boundaries.py](9.1.4/compare_transform_boundaries.py) — [lesson](../QA-9.1.4-etl-vs-elt.md#topic-9-1-4).
+- 9.1.6: [publish_dispatch_layers.py](9.1.6/publish_dispatch_layers.py) — [lesson](../QA-9.1.6-medallion-architecture.md#topic-9-1-6).
+- 9.2.1: [compare_dispatch_schemas.py](9.2.1/compare_dispatch_schemas.py) — [lesson](../QA-9.2.1-star-vs-snowflake-schemas.md#topic-9-2-1).
+- 9.2.2: [check_dispatch_grain.py](9.2.2/check_dispatch_grain.py) — [lesson](../QA-9.2.2-facts-dimensions-and-grain.md#topic-9-2-2).
+- 9.2.3: [version_dispatch_sites.py](9.2.3/version_dispatch_sites.py) — [lesson](../QA-9.2.3-slowly-changing-dimensions-scd-types.md#topic-9-2-3).

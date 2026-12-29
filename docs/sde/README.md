@@ -902,55 +902,55 @@ Metadata: baseline 2 · **P0/P1** · Tier A depth
 
 ### 8.3 Agents and orchestration
 
-- [ ] <a id="topic-8-3-1"></a> **[8.3.1](#topic-8-3-1)** Workflow vs agent
-- [ ] <a id="topic-8-3-2"></a> **[8.3.2](#topic-8-3-2)** ReAct
-- [ ] <a id="topic-8-3-3"></a> **[8.3.3](#topic-8-3-3)** Plan-and-execute
-- [ ] <a id="topic-8-3-4"></a> **[8.3.4](#topic-8-3-4)** Router architectures
-- [ ] <a id="topic-8-3-5"></a> **[8.3.5](#topic-8-3-5)** LangGraph state and checkpointing
-- [ ] <a id="topic-8-3-6"></a> **[8.3.6](#topic-8-3-6)** LangGraph human-in-the-loop and streaming
-- [ ] <a id="topic-8-3-7"></a> **[8.3.7](#topic-8-3-7)** Tool design
-- [ ] <a id="topic-8-3-8"></a> **[8.3.8](#topic-8-3-8)** Guardrails
-- [ ] <a id="topic-8-3-9"></a> **[8.3.9](#topic-8-3-9)** Loop and budget limits
-- [ ] <a id="topic-8-3-10"></a> **[8.3.10](#topic-8-3-10)** Multi-provider and agent routing
-- [ ] <a id="topic-8-3-11"></a> **[8.3.11](#topic-8-3-11)** Fallback
+- [ ] <a id="topic-8-3-1"></a> **[8.3.1](#topic-8-3-1)** [Workflow vs agent](QA-8.3.1-workflow-vs-agent.md#topic-8-3-1)
+- [ ] <a id="topic-8-3-2"></a> **[8.3.2](#topic-8-3-2)** [ReAct](QA-8.3.2-react.md#topic-8-3-2)
+- [ ] <a id="topic-8-3-3"></a> **[8.3.3](#topic-8-3-3)** [Plan-and-execute](QA-8.3.3-plan-and-execute.md#topic-8-3-3)
+- [ ] <a id="topic-8-3-4"></a> **[8.3.4](#topic-8-3-4)** [Router architectures](QA-8.3.4-router-architectures.md#topic-8-3-4)
+- [ ] <a id="topic-8-3-5"></a> **[8.3.5](#topic-8-3-5)** [LangGraph state and checkpointing](QA-8.3.5-langgraph-state-and-checkpointing.md#topic-8-3-5)
+- [ ] <a id="topic-8-3-6"></a> **[8.3.6](#topic-8-3-6)** [LangGraph human-in-the-loop and streaming](QA-8.3.6-langgraph-human-in-the-loop-and-streaming.md#topic-8-3-6)
+- [ ] <a id="topic-8-3-7"></a> **[8.3.7](#topic-8-3-7)** [Tool design](QA-8.3.7-tool-design.md#topic-8-3-7)
+- [ ] <a id="topic-8-3-8"></a> **[8.3.8](#topic-8-3-8)** [Guardrails](QA-8.3.8-guardrails.md#topic-8-3-8)
+- [ ] <a id="topic-8-3-9"></a> **[8.3.9](#topic-8-3-9)** [Loop and budget limits](QA-8.3.9-loop-and-budget-limits.md#topic-8-3-9)
+- [ ] <a id="topic-8-3-10"></a> **[8.3.10](#topic-8-3-10)** [Multi-provider and agent routing](QA-8.3.10-multi-provider-and-agent-routing.md#topic-8-3-10)
+- [ ] <a id="topic-8-3-11"></a> **[8.3.11](#topic-8-3-11)** [Fallback](QA-8.3.11-fallback.md#topic-8-3-11)
 
 <a id="topic-8-4"></a>
 
 ### 8.4 Model Context Protocol (MCP)
 
-- [ ] <a id="topic-8-4-1"></a> **[8.4.1](#topic-8-4-1)** What MCP is (concept)
-- [ ] <a id="topic-8-4-2"></a> **[8.4.2](#topic-8-4-2)** MCP vs plain HTTP calls vs agent tools
-- [ ] <a id="topic-8-4-3"></a> **[8.4.3](#topic-8-4-3)** How an agent picks a tool from descriptions in context
-- [ ] <a id="topic-8-4-4"></a> **[8.4.4](#topic-8-4-4)** Tool poisoning as indirect prompt injection
-- [ ] <a id="topic-8-4-5"></a> **[8.4.5](#topic-8-4-5)** Tool allowlists and version pinning
-- [ ] <a id="topic-8-4-6"></a> **[8.4.6](#topic-8-4-6)** Isolate privileged tools from tools that read untrusted content
+- [ ] <a id="topic-8-4-1"></a> **[8.4.1](#topic-8-4-1)** [What MCP is (concept)](QA-8.4.1-what-mcp-is.md#topic-8-4-1)
+- [ ] <a id="topic-8-4-2"></a> **[8.4.2](#topic-8-4-2)** [MCP vs plain HTTP calls vs agent tools](QA-8.4.2-mcp-vs-http-and-agent-tools.md#topic-8-4-2)
+- [ ] <a id="topic-8-4-3"></a> **[8.4.3](#topic-8-4-3)** [How an agent picks a tool from descriptions in context](QA-8.4.3-how-agents-pick-tools.md#topic-8-4-3)
+- [ ] <a id="topic-8-4-4"></a> **[8.4.4](#topic-8-4-4)** [Tool poisoning as indirect prompt injection](QA-8.4.4-tool-poisoning-as-indirect-prompt-injection.md#topic-8-4-4)
+- [ ] <a id="topic-8-4-5"></a> **[8.4.5](#topic-8-4-5)** [Tool allowlists and version pinning](QA-8.4.5-tool-allowlists-and-version-pinning.md#topic-8-4-5)
+- [ ] <a id="topic-8-4-6"></a> **[8.4.6](#topic-8-4-6)** [Isolate privileged tools from tools that read untrusted content](QA-8.4.6-isolate-privileged-tools.md#topic-8-4-6)
 
 <a id="topic-8-5"></a>
 
 ### 8.5 Agent memory
 
-- [ ] <a id="topic-8-5-1"></a> **[8.5.1](#topic-8-5-1)** Short-term memory: types and uses
-- [ ] <a id="topic-8-5-2"></a> **[8.5.2](#topic-8-5-2)** Long-term memory: types and uses
-- [ ] <a id="topic-8-5-3"></a> **[8.5.3](#topic-8-5-3)** Verify the memory taxonomy at study time
+- [ ] <a id="topic-8-5-1"></a> **[8.5.1](#topic-8-5-1)** [Short-term memory: types and uses](QA-8.5.1-short-term-memory.md#topic-8-5-1)
+- [ ] <a id="topic-8-5-2"></a> **[8.5.2](#topic-8-5-2)** [Long-term memory: types and uses](QA-8.5.2-long-term-memory.md#topic-8-5-2)
+- [ ] <a id="topic-8-5-3"></a> **[8.5.3](#topic-8-5-3)** [Verify the memory taxonomy at study time](QA-8.5.3-verify-the-memory-taxonomy.md#topic-8-5-3)
 
 <a id="topic-8-6"></a>
 
 ### 8.6 Prompting and safety
 
-- [ ] <a id="topic-8-6-1"></a> **[8.6.1](#topic-8-6-1)** Prompting techniques
-- [ ] <a id="topic-8-6-2"></a> **[8.6.2](#topic-8-6-2)** Prompt injection and prevention
-- [ ] <a id="topic-8-6-3"></a> **[8.6.3](#topic-8-6-3)** Personally identifiable information (PII)
-- [ ] <a id="topic-8-6-4"></a> **[8.6.4](#topic-8-6-4)** Output validation
-- [ ] <a id="topic-8-6-5"></a> **[8.6.5](#topic-8-6-5)** Consistent answers at scale: caching and determinism
-- [ ] <a id="topic-8-6-6"></a> **[8.6.6](#topic-8-6-6)** Regulated domains such as healthcare (concept)
-- [ ] <a id="topic-8-6-7"></a> **[8.6.7](#topic-8-6-7)** Agent payments flow (concept)
+- [ ] <a id="topic-8-6-1"></a> **[8.6.1](#topic-8-6-1)** [Prompting techniques](QA-8.6.1-prompting-techniques.md#topic-8-6-1)
+- [ ] <a id="topic-8-6-2"></a> **[8.6.2](#topic-8-6-2)** [Prompt injection and prevention](QA-8.6.2-prompt-injection-and-prevention.md#topic-8-6-2)
+- [ ] <a id="topic-8-6-3"></a> **[8.6.3](#topic-8-6-3)** [Personally identifiable information (PII)](QA-8.6.3-personally-identifiable-information.md#topic-8-6-3)
+- [ ] <a id="topic-8-6-4"></a> **[8.6.4](#topic-8-6-4)** [Output validation](QA-8.6.4-output-validation.md#topic-8-6-4)
+- [ ] <a id="topic-8-6-5"></a> **[8.6.5](#topic-8-6-5)** [Consistent answers at scale: caching and determinism](QA-8.6.5-consistent-answers-caching-and-determinism.md#topic-8-6-5)
+- [ ] <a id="topic-8-6-6"></a> **[8.6.6](#topic-8-6-6)** [Regulated domains such as healthcare (concept)](QA-8.6.6-regulated-domains-healthcare.md#topic-8-6-6)
+- [ ] <a id="topic-8-6-7"></a> **[8.6.7](#topic-8-6-7)** [Agent payments flow (concept)](QA-8.6.7-agent-payments-flow.md#topic-8-6-7)
 
 <a id="topic-8-7"></a>
 
 ### 8.7 Real-time voice
 
-- [ ] <a id="topic-8-7-1"></a> **[8.7.1](#topic-8-7-1)** STT → LLM → TTS latency budget
-- [ ] <a id="topic-8-7-2"></a> **[8.7.2](#topic-8-7-2)** Interruptions; relate these to your Staffmind/LiveKit work
+- [ ] <a id="topic-8-7-1"></a> **[8.7.1](#topic-8-7-1)** [STT → LLM → TTS latency budget](QA-8.7.1-stt-llm-tts-latency-budget.md#topic-8-7-1)
+- [ ] <a id="topic-8-7-2"></a> **[8.7.2](#topic-8-7-2)** [Interruptions; relate these to your Staffmind/LiveKit work](QA-8.7.2-interruptions.md#topic-8-7-2)
 
 <a id="topic-8-8"></a>
 
@@ -963,119 +963,119 @@ Metadata: baseline 2 · **P0/P1** · Tier A depth
 
 ### 8.9 Model and mathematical foundations
 
-- [ ] <a id="topic-8-9-1"></a> **[8.9.1](#topic-8-9-1)** Vectors, tensors, dot products, and norms
-- [ ] <a id="topic-8-9-2"></a> **[8.9.2](#topic-8-9-2)** Probability and conditional probability
-- [ ] <a id="topic-8-9-3"></a> **[8.9.3](#topic-8-9-3)** Entropy and cross-entropy
-- [ ] <a id="topic-8-9-4"></a> **[8.9.4](#topic-8-9-4)** Gradients and basic statistical estimation
-- [ ] <a id="topic-8-9-5"></a> **[8.9.5](#topic-8-9-5)** Connect the mathematics to retrieval, model training, and evaluation
-- [ ] <a id="topic-8-9-6"></a> **[8.9.6](#topic-8-9-6)** Train/validation/test splits and leakage
-- [ ] <a id="topic-8-9-7"></a> **[8.9.7](#topic-8-9-7)** Overfitting and precision/recall
-- [ ] <a id="topic-8-9-8"></a> **[8.9.8](#topic-8-9-8)** Supervised learning and optimization
-- [ ] <a id="topic-8-9-9"></a> **[8.9.9](#topic-8-9-9)** Implement a small baseline and interpret its failures
-- [ ] <a id="topic-8-9-10"></a> **[8.9.10](#topic-8-9-10)** Tokenization
-- [ ] <a id="topic-8-9-11"></a> **[8.9.11](#topic-8-9-11)** Transformer attention and positional information
-- [ ] <a id="topic-8-9-12"></a> **[8.9.12](#topic-8-9-12)** Prefill vs decode and KV cache
-- [ ] <a id="topic-8-9-13"></a> **[8.9.13](#topic-8-9-13)** Pretraining vs instruction tuning vs preference optimization: mechanisms and limitations
-- [ ] <a id="topic-8-9-14"></a> **[8.9.14](#topic-8-9-14)** Implement cosine similarity and a small attention example
-- [ ] <a id="topic-8-9-15"></a> **[8.9.15](#topic-8-9-15)** Inspect shapes, gradients, and a simple training loop with a tensor library
+- [ ] <a id="topic-8-9-1"></a> **[8.9.1](#topic-8-9-1)** [Vectors, tensors, dot products, and norms](QA-8.9.1-vectors-tensors-dot-products-and-norms.md#topic-8-9-1)
+- [ ] <a id="topic-8-9-2"></a> **[8.9.2](#topic-8-9-2)** [Probability and conditional probability](QA-8.9.2-probability-and-conditional-probability.md#topic-8-9-2)
+- [ ] <a id="topic-8-9-3"></a> **[8.9.3](#topic-8-9-3)** [Entropy and cross-entropy](QA-8.9.3-entropy-and-cross-entropy.md#topic-8-9-3)
+- [ ] <a id="topic-8-9-4"></a> **[8.9.4](#topic-8-9-4)** [Gradients and basic statistical estimation](QA-8.9.4-gradients-and-basic-statistical-estimation.md#topic-8-9-4)
+- [ ] <a id="topic-8-9-5"></a> **[8.9.5](#topic-8-9-5)** [Connect the mathematics to retrieval, model training, and evaluation](QA-8.9.5-mathematics-for-retrieval-training-and-evaluation.md#topic-8-9-5)
+- [ ] <a id="topic-8-9-6"></a> **[8.9.6](#topic-8-9-6)** [Train/validation/test splits and leakage](QA-8.9.6-train-validation-test-splits-and-leakage.md#topic-8-9-6)
+- [ ] <a id="topic-8-9-7"></a> **[8.9.7](#topic-8-9-7)** [Overfitting and precision/recall](QA-8.9.7-overfitting-and-precision-recall.md#topic-8-9-7)
+- [ ] <a id="topic-8-9-8"></a> **[8.9.8](#topic-8-9-8)** [Supervised learning and optimization](QA-8.9.8-supervised-learning-and-optimization.md#topic-8-9-8)
+- [ ] <a id="topic-8-9-9"></a> **[8.9.9](#topic-8-9-9)** [Implement a small baseline and interpret its failures](QA-8.9.9-implement-a-small-baseline.md#topic-8-9-9)
+- [ ] <a id="topic-8-9-10"></a> **[8.9.10](#topic-8-9-10)** [Tokenization](QA-8.9.10-tokenization.md#topic-8-9-10)
+- [ ] <a id="topic-8-9-11"></a> **[8.9.11](#topic-8-9-11)** [Transformer attention and positional information](QA-8.9.11-transformer-attention-and-positional-information.md#topic-8-9-11)
+- [ ] <a id="topic-8-9-12"></a> **[8.9.12](#topic-8-9-12)** [Prefill vs decode and KV cache](QA-8.9.12-prefill-decode-and-kv-cache.md#topic-8-9-12)
+- [ ] <a id="topic-8-9-13"></a> **[8.9.13](#topic-8-9-13)** [Pretraining vs instruction tuning vs preference optimization: mechanisms and limitations](QA-8.9.13-pretraining-instruction-tuning-and-preference-optimization.md#topic-8-9-13)
+- [ ] <a id="topic-8-9-14"></a> **[8.9.14](#topic-8-9-14)** [Implement cosine similarity and a small attention example](QA-8.9.14-implement-cosine-and-attention.md#topic-8-9-14)
+- [ ] <a id="topic-8-9-15"></a> **[8.9.15](#topic-8-9-15)** [Inspect shapes, gradients, and a simple training loop with a tensor library](QA-8.9.15-tensor-shapes-gradients-and-training-loop.md#topic-8-9-15)
 
 <a id="topic-8-10"></a>
 
 ### 8.10 Retrieval and index internals
 
-- [ ] <a id="topic-8-10-1"></a> **[8.10.1](#topic-8-10-1)** Lexical retrieval and BM25 vs dense retrieval
-- [ ] <a id="topic-8-10-2"></a> **[8.10.2](#topic-8-10-2)** Hybrid fusion
-- [ ] <a id="topic-8-10-3"></a> **[8.10.3](#topic-8-10-3)** Bi-encoder vs cross-encoder
-- [ ] <a id="topic-8-10-4"></a> **[8.10.4](#topic-8-10-4)** Embedding normalization and similarity choice
-- [ ] <a id="topic-8-10-5"></a> **[8.10.5](#topic-8-10-5)** Exact vs approximate nearest-neighbor search
-- [ ] <a id="topic-8-10-6"></a> **[8.10.6](#topic-8-10-6)** HNSW and IVF concepts
-- [ ] <a id="topic-8-10-7"></a> **[8.10.7](#topic-8-10-7)** Index recall, memory, build/update cost, and metadata-filter interactions
-- [ ] <a id="topic-8-10-8"></a> **[8.10.8](#topic-8-10-8)** Benchmark approximate retrieval against exact retrieval on a sample
-- [ ] <a id="topic-8-10-9"></a> **[8.10.9](#topic-8-10-9)** Stable document/chunk IDs, provenance, and citations
-- [ ] <a id="topic-8-10-10"></a> **[8.10.10](#topic-8-10-10)** Incremental ingestion and deduplication
-- [ ] <a id="topic-8-10-11"></a> **[8.10.11](#topic-8-10-11)** Deletions, ACL changes, and index freshness
-- [ ] <a id="topic-8-10-12"></a> **[8.10.12](#topic-8-10-12)** Embedding-version migration with rollback
-- [ ] <a id="topic-8-10-13"></a> **[8.10.13](#topic-8-10-13)** Compare chunking, query rewriting, top-k, and reranking using controlled experiments
-- [ ] <a id="topic-8-10-14"></a> **[8.10.14](#topic-8-10-14)** Evaluate by query category and test per-tenant permissions
+- [ ] <a id="topic-8-10-1"></a> **[8.10.1](#topic-8-10-1)** [Lexical retrieval and BM25 vs dense retrieval](QA-8.10.1-lexical-retrieval-bm25-and-dense-retrieval.md#topic-8-10-1)
+- [ ] <a id="topic-8-10-2"></a> **[8.10.2](#topic-8-10-2)** [Hybrid fusion](QA-8.10.2-hybrid-fusion.md#topic-8-10-2)
+- [ ] <a id="topic-8-10-3"></a> **[8.10.3](#topic-8-10-3)** [Bi-encoder vs cross-encoder](QA-8.10.3-bi-encoder-and-cross-encoder.md#topic-8-10-3)
+- [ ] <a id="topic-8-10-4"></a> **[8.10.4](#topic-8-10-4)** [Embedding normalization and similarity choice](QA-8.10.4-embedding-normalization-and-similarity.md#topic-8-10-4)
+- [ ] <a id="topic-8-10-5"></a> **[8.10.5](#topic-8-10-5)** [Exact vs approximate nearest-neighbor search](QA-8.10.5-exact-and-approximate-nearest-neighbor-search.md#topic-8-10-5)
+- [ ] <a id="topic-8-10-6"></a> **[8.10.6](#topic-8-10-6)** [HNSW and IVF concepts](QA-8.10.6-hnsw-and-ivf-concepts.md#topic-8-10-6)
+- [ ] <a id="topic-8-10-7"></a> **[8.10.7](#topic-8-10-7)** [Index recall, memory, build/update cost, and metadata-filter interactions](QA-8.10.7-index-recall-costs-and-metadata-filters.md#topic-8-10-7)
+- [ ] <a id="topic-8-10-8"></a> **[8.10.8](#topic-8-10-8)** [Benchmark approximate retrieval against exact retrieval on a sample](QA-8.10.8-benchmark-approximate-retrieval.md#topic-8-10-8)
+- [ ] <a id="topic-8-10-9"></a> **[8.10.9](#topic-8-10-9)** [Stable document/chunk IDs, provenance, and citations](QA-8.10.9-stable-identifiers-provenance-and-citations.md#topic-8-10-9)
+- [ ] <a id="topic-8-10-10"></a> **[8.10.10](#topic-8-10-10)** [Incremental ingestion and deduplication](QA-8.10.10-incremental-ingestion-and-deduplication.md#topic-8-10-10)
+- [ ] <a id="topic-8-10-11"></a> **[8.10.11](#topic-8-10-11)** [Deletions, ACL changes, and index freshness](QA-8.10.11-deletions-acl-changes-and-index-freshness.md#topic-8-10-11)
+- [ ] <a id="topic-8-10-12"></a> **[8.10.12](#topic-8-10-12)** [Embedding-version migration with rollback](QA-8.10.12-embedding-version-migration-and-rollback.md#topic-8-10-12)
+- [ ] <a id="topic-8-10-13"></a> **[8.10.13](#topic-8-10-13)** [Compare chunking, query rewriting, top-k, and reranking using controlled experiments](QA-8.10.13-controlled-retrieval-experiments.md#topic-8-10-13)
+- [ ] <a id="topic-8-10-14"></a> **[8.10.14](#topic-8-10-14)** [Evaluate by query category and test per-tenant permissions](QA-8.10.14-query-categories-and-tenant-permissions.md#topic-8-10-14)
 
 <a id="topic-8-11"></a>
 
 ### 8.11 Durable agent execution
 
-- [ ] <a id="topic-8-11-1"></a> **[8.11.1](#topic-8-11-1)** Typed and versioned state
-- [ ] <a id="topic-8-11-2"></a> **[8.11.2](#topic-8-11-2)** Checkpoint boundaries
-- [ ] <a id="topic-8-11-3"></a> **[8.11.3](#topic-8-11-3)** Deterministic application logic around nondeterministic model outputs
-- [ ] <a id="topic-8-11-4"></a> **[8.11.4](#topic-8-11-4)** Resumability and cancellation
-- [ ] <a id="topic-8-11-5"></a> **[8.11.5](#topic-8-11-5)** Time, step, and token budgets
-- [ ] <a id="topic-8-11-6"></a> **[8.11.6](#topic-8-11-6)** Tool contracts and argument validation
-- [ ] <a id="topic-8-11-7"></a> **[8.11.7](#topic-8-11-7)** Authorization in application code
-- [ ] <a id="topic-8-11-8"></a> **[8.11.8](#topic-8-11-8)** Idempotent side effects
-- [ ] <a id="topic-8-11-9"></a> **[8.11.9](#topic-8-11-9)** Compensation and reconciliation after uncertain outcomes
-- [ ] <a id="topic-8-11-10"></a> **[8.11.10](#topic-8-11-10)** Bind approval to the exact proposed action
-- [ ] <a id="topic-8-11-11"></a> **[8.11.11](#topic-8-11-11)** Resume interruptions without silently changing approved arguments
-- [ ] <a id="topic-8-11-12"></a> **[8.11.12](#topic-8-11-12)** Isolate parallel tool failures and control shared state
-- [ ] <a id="topic-8-11-13"></a> **[8.11.13](#topic-8-11-13)** Trace and replay execution with sensitive-data handling
-- [ ] <a id="topic-8-11-14"></a> **[8.11.14](#topic-8-11-14)** Define terminal success and failure states
-- [ ] <a id="topic-8-11-15"></a> **[8.11.15](#topic-8-11-15)** Compare the agent with a simpler fixed workflow
+- [ ] <a id="topic-8-11-1"></a> **[8.11.1](#topic-8-11-1)** [Typed and versioned state](QA-8.11.1-typed-and-versioned-state.md#topic-8-11-1)
+- [ ] <a id="topic-8-11-2"></a> **[8.11.2](#topic-8-11-2)** [Checkpoint boundaries](QA-8.11.2-checkpoint-boundaries.md#topic-8-11-2)
+- [ ] <a id="topic-8-11-3"></a> **[8.11.3](#topic-8-11-3)** [Deterministic application logic around nondeterministic model outputs](QA-8.11.3-deterministic-logic-and-model-outputs.md#topic-8-11-3)
+- [ ] <a id="topic-8-11-4"></a> **[8.11.4](#topic-8-11-4)** [Resumability and cancellation](QA-8.11.4-resumability-and-cancellation.md#topic-8-11-4)
+- [ ] <a id="topic-8-11-5"></a> **[8.11.5](#topic-8-11-5)** [Time, step, and token budgets](QA-8.11.5-time-step-and-token-budgets.md#topic-8-11-5)
+- [ ] <a id="topic-8-11-6"></a> **[8.11.6](#topic-8-11-6)** [Tool contracts and argument validation](QA-8.11.6-tool-contracts-and-argument-validation.md#topic-8-11-6)
+- [ ] <a id="topic-8-11-7"></a> **[8.11.7](#topic-8-11-7)** [Authorization in application code](QA-8.11.7-authorization-in-application-code.md#topic-8-11-7)
+- [ ] <a id="topic-8-11-8"></a> **[8.11.8](#topic-8-11-8)** [Idempotent side effects](QA-8.11.8-idempotent-side-effects.md#topic-8-11-8)
+- [ ] <a id="topic-8-11-9"></a> **[8.11.9](#topic-8-11-9)** [Compensation and reconciliation after uncertain outcomes](QA-8.11.9-compensation-and-reconciliation.md#topic-8-11-9)
+- [ ] <a id="topic-8-11-10"></a> **[8.11.10](#topic-8-11-10)** [Bind approval to the exact proposed action](QA-8.11.10-bind-approval-to-exact-action.md#topic-8-11-10)
+- [ ] <a id="topic-8-11-11"></a> **[8.11.11](#topic-8-11-11)** [Resume interruptions without silently changing approved arguments](QA-8.11.11-resume-with-approved-arguments.md#topic-8-11-11)
+- [ ] <a id="topic-8-11-12"></a> **[8.11.12](#topic-8-11-12)** [Isolate parallel tool failures and control shared state](QA-8.11.12-parallel-tool-failures-and-shared-state.md#topic-8-11-12)
+- [ ] <a id="topic-8-11-13"></a> **[8.11.13](#topic-8-11-13)** [Trace and replay execution with sensitive-data handling](QA-8.11.13-trace-replay-and-sensitive-data.md#topic-8-11-13)
+- [ ] <a id="topic-8-11-14"></a> **[8.11.14](#topic-8-11-14)** [Define terminal success and failure states](QA-8.11.14-terminal-success-and-failure.md#topic-8-11-14)
+- [ ] <a id="topic-8-11-15"></a> **[8.11.15](#topic-8-11-15)** [Compare the agent with a simpler fixed workflow](QA-8.11.15-compare-agent-with-fixed-workflow.md#topic-8-11-15)
 
 <a id="topic-8-12"></a>
 
 ### 8.12 Adaptation and inference
 
-- [ ] <a id="topic-8-12-1"></a> **[8.12.1](#topic-8-12-1)** Prompting vs retrieval vs supervised fine-tuning
-- [ ] <a id="topic-8-12-2"></a> **[8.12.2](#topic-8-12-2)** Dataset quality, task fit, evaluation, and maintenance cost
-- [ ] <a id="topic-8-12-3"></a> **[8.12.3](#topic-8-12-3)** LoRA and QLoRA concepts
-- [ ] <a id="topic-8-12-4"></a> **[8.12.4](#topic-8-12-4)** Quantization concepts
-- [ ] <a id="topic-8-12-5"></a> **[8.12.5](#topic-8-12-5)** Run a small fine-tuning experiment on a suitable accessible model
-- [ ] <a id="topic-8-12-6"></a> **[8.12.6](#topic-8-12-6)** Compare held-out task performance, failures, latency, and cost against the base model
-- [ ] <a id="topic-8-12-7"></a> **[8.12.7](#topic-8-12-7)** GPU/CPU memory budgets: weights vs KV-cache memory
-- [ ] <a id="topic-8-12-8"></a> **[8.12.8](#topic-8-12-8)** Precision and batching
-- [ ] <a id="topic-8-12-9"></a> **[8.12.9](#topic-8-12-9)** Throughput vs latency and concurrency
-- [ ] <a id="topic-8-12-10"></a> **[8.12.10](#topic-8-12-10)** Profile a small local model when resources permit; document hardware limits
-- [ ] <a id="topic-8-12-11"></a> **[8.12.11](#topic-8-12-11)** Provider abstraction and request deadlines
-- [ ] <a id="topic-8-12-12"></a> **[8.12.12](#topic-8-12-12)** Rate limits and backoff
-- [ ] <a id="topic-8-12-13"></a> **[8.12.13](#topic-8-12-13)** Model/version changes and schema compatibility
-- [ ] <a id="topic-8-12-14"></a> **[8.12.14](#topic-8-12-14)** Quality-aware fallback
-- [ ] <a id="topic-8-12-15"></a> **[8.12.15](#topic-8-12-15)** Verify assumptions for the chosen provider and runtime
+- [ ] <a id="topic-8-12-1"></a> **[8.12.1](#topic-8-12-1)** [Prompting vs retrieval vs supervised fine-tuning](QA-8.12.1-prompting-retrieval-and-supervised-fine-tuning.md#topic-8-12-1)
+- [ ] <a id="topic-8-12-2"></a> **[8.12.2](#topic-8-12-2)** [Dataset quality, task fit, evaluation, and maintenance cost](QA-8.12.2-dataset-quality-task-fit-and-maintenance.md#topic-8-12-2)
+- [ ] <a id="topic-8-12-3"></a> **[8.12.3](#topic-8-12-3)** [LoRA and QLoRA concepts](QA-8.12.3-lora-and-qlora-concepts.md#topic-8-12-3)
+- [ ] <a id="topic-8-12-4"></a> **[8.12.4](#topic-8-12-4)** [Quantization concepts](QA-8.12.4-quantization-concepts.md#topic-8-12-4)
+- [ ] <a id="topic-8-12-5"></a> **[8.12.5](#topic-8-12-5)** [Run a small fine-tuning experiment on a suitable accessible model](QA-8.12.5-small-accessible-fine-tuning-experiment.md#topic-8-12-5)
+- [ ] <a id="topic-8-12-6"></a> **[8.12.6](#topic-8-12-6)** [Compare held-out task performance, failures, latency, and cost against the base model](QA-8.12.6-compare-held-out-model-quality-latency-and-cost.md#topic-8-12-6)
+- [ ] <a id="topic-8-12-7"></a> **[8.12.7](#topic-8-12-7)** [GPU/CPU memory budgets: weights vs KV-cache memory](QA-8.12.7-weight-and-kv-cache-memory-budgets.md#topic-8-12-7)
+- [ ] <a id="topic-8-12-8"></a> **[8.12.8](#topic-8-12-8)** [Precision and batching](QA-8.12.8-precision-and-batching.md#topic-8-12-8)
+- [ ] <a id="topic-8-12-9"></a> **[8.12.9](#topic-8-12-9)** [Throughput vs latency and concurrency](QA-8.12.9-throughput-latency-and-concurrency.md#topic-8-12-9)
+- [ ] <a id="topic-8-12-10"></a> **[8.12.10](#topic-8-12-10)** [Profile a small local model when resources permit; document hardware limits](QA-8.12.10-profile-a-small-local-model.md#topic-8-12-10)
+- [ ] <a id="topic-8-12-11"></a> **[8.12.11](#topic-8-12-11)** [Provider abstraction and request deadlines](QA-8.12.11-provider-abstraction-and-request-deadlines.md#topic-8-12-11)
+- [ ] <a id="topic-8-12-12"></a> **[8.12.12](#topic-8-12-12)** [Rate limits and backoff](QA-8.12.12-rate-limits-and-backoff.md#topic-8-12-12)
+- [ ] <a id="topic-8-12-13"></a> **[8.12.13](#topic-8-12-13)** [Model/version changes and schema compatibility](QA-8.12.13-model-version-changes-and-schema-compatibility.md#topic-8-12-13)
+- [ ] <a id="topic-8-12-14"></a> **[8.12.14](#topic-8-12-14)** [Quality-aware fallback](QA-8.12.14-quality-aware-fallback.md#topic-8-12-14)
+- [ ] <a id="topic-8-12-15"></a> **[8.12.15](#topic-8-12-15)** [Verify assumptions for the chosen provider and runtime](QA-8.12.15-verify-provider-and-runtime-assumptions.md#topic-8-12-15)
 
 <a id="topic-8-13"></a>
 
 ### 8.13 GenAI security and data lifecycle
 
-- [ ] <a id="topic-8-13-1"></a> **[8.13.1](#topic-8-13-1)** Treat retrieved documents and tool results as untrusted input
-- [ ] <a id="topic-8-13-2"></a> **[8.13.2](#topic-8-13-2)** Separate instructions from data and enforce permissions independently of model behavior
-- [ ] <a id="topic-8-13-3"></a> **[8.13.3](#topic-8-13-3)** Tenant isolation across retrieval, caches, checkpoints, memory, traces, and tools
-- [ ] <a id="topic-8-13-4"></a> **[8.13.4](#topic-8-13-4)** Cache keys include relevant authorization and version scope
-- [ ] <a id="topic-8-13-5"></a> **[8.13.5](#topic-8-13-5)** Memory write policy and provenance
-- [ ] <a id="topic-8-13-6"></a> **[8.13.6](#topic-8-13-6)** User correction/deletion and retention
-- [ ] <a id="topic-8-13-7"></a> **[8.13.7](#topic-8-13-7)** Memory poisoning resistance
-- [ ] <a id="topic-8-13-8"></a> **[8.13.8](#topic-8-13-8)** Propagate revocations and deletions through derived data
-- [ ] <a id="topic-8-13-9"></a> **[8.13.9](#topic-8-13-9)** Test cross-tenant leakage
-- [ ] <a id="topic-8-13-10"></a> **[8.13.10](#topic-8-13-10)** Test prompt injection and malicious tool responses
-- [ ] <a id="topic-8-13-11"></a> **[8.13.11](#topic-8-13-11)** Test unsafe tool arguments
-- [ ] <a id="topic-8-13-12"></a> **[8.13.12](#topic-8-13-12)** Test sensitive-output and log leakage
-- [ ] <a id="topic-8-13-13"></a> **[8.13.13](#topic-8-13-13)** Document residual limitations
+- [ ] <a id="topic-8-13-1"></a> **[8.13.1](#topic-8-13-1)** [Treat retrieved documents and tool results as untrusted input](QA-8.13.1-retrieved-documents-and-tool-results-as-untrusted-input.md#topic-8-13-1)
+- [ ] <a id="topic-8-13-2"></a> **[8.13.2](#topic-8-13-2)** [Separate instructions from data and enforce permissions independently of model behavior](QA-8.13.2-instruction-data-and-application-permission-boundaries.md#topic-8-13-2)
+- [ ] <a id="topic-8-13-3"></a> **[8.13.3](#topic-8-13-3)** [Tenant isolation across retrieval, caches, checkpoints, memory, traces, and tools](QA-8.13.3-tenant-isolation-across-agent-data-and-tools.md#topic-8-13-3)
+- [ ] <a id="topic-8-13-4"></a> **[8.13.4](#topic-8-13-4)** [Cache keys include relevant authorization and version scope](QA-8.13.4-cache-keys-and-authorization-version-scope.md#topic-8-13-4)
+- [ ] <a id="topic-8-13-5"></a> **[8.13.5](#topic-8-13-5)** [Memory write policy and provenance](QA-8.13.5-memory-write-policy-and-provenance.md#topic-8-13-5)
+- [ ] <a id="topic-8-13-6"></a> **[8.13.6](#topic-8-13-6)** [User correction/deletion and retention](QA-8.13.6-user-correction-deletion-and-retention.md#topic-8-13-6)
+- [ ] <a id="topic-8-13-7"></a> **[8.13.7](#topic-8-13-7)** [Memory poisoning resistance](QA-8.13.7-memory-poisoning-resistance.md#topic-8-13-7)
+- [ ] <a id="topic-8-13-8"></a> **[8.13.8](#topic-8-13-8)** [Propagate revocations and deletions through derived data](QA-8.13.8-propagate-revocations-and-deletions-to-derived-data.md#topic-8-13-8)
+- [ ] <a id="topic-8-13-9"></a> **[8.13.9](#topic-8-13-9)** [Test cross-tenant leakage](QA-8.13.9-test-cross-tenant-leakage.md#topic-8-13-9)
+- [ ] <a id="topic-8-13-10"></a> **[8.13.10](#topic-8-13-10)** [Test prompt injection and malicious tool responses](QA-8.13.10-test-untrusted-content-and-tool-response-boundaries.md#topic-8-13-10)
+- [ ] <a id="topic-8-13-11"></a> **[8.13.11](#topic-8-13-11)** [Test unsafe tool arguments](QA-8.13.11-test-unsafe-tool-arguments.md#topic-8-13-11)
+- [ ] <a id="topic-8-13-12"></a> **[8.13.12](#topic-8-13-12)** [Test sensitive-output and log leakage](QA-8.13.12-test-sensitive-output-and-log-leakage.md#topic-8-13-12)
+- [ ] <a id="topic-8-13-13"></a> **[8.13.13](#topic-8-13-13)** [Document residual limitations](QA-8.13.13-document-residual-limitations.md#topic-8-13-13)
 
 <a id="topic-8-14"></a>
 
 ### 8.14 Voice and multimodal depth for claimed work
 
-- [ ] <a id="topic-8-14-1"></a> **[8.14.1](#topic-8-14-1)** Streaming STT, LLM, and TTS
-- [ ] <a id="topic-8-14-2"></a> **[8.14.2](#topic-8-14-2)** Endpointing
-- [ ] <a id="topic-8-14-3"></a> **[8.14.3](#topic-8-14-3)** Interruption and cancellation
-- [ ] <a id="topic-8-14-4"></a> **[8.14.4](#topic-8-14-4)** Partial transcripts
-- [ ] <a id="topic-8-14-5"></a> **[8.14.5](#topic-8-14-5)** Session recovery
-- [ ] <a id="topic-8-14-6"></a> **[8.14.6](#topic-8-14-6)** Latency and error budgets
-- [ ] <a id="topic-8-14-7"></a> **[8.14.7](#topic-8-14-7)** Image/page preprocessing
-- [ ] <a id="topic-8-14-8"></a> **[8.14.8](#topic-8-14-8)** Structured extraction and provenance
-- [ ] <a id="topic-8-14-9"></a> **[8.14.9](#topic-8-14-9)** Human review
+- [ ] <a id="topic-8-14-1"></a> **[8.14.1](#topic-8-14-1)** [Streaming STT, LLM, and TTS](QA-8.14.1-streaming-stt-llm-and-tts.md#topic-8-14-1)
+- [ ] <a id="topic-8-14-2"></a> **[8.14.2](#topic-8-14-2)** [Endpointing](QA-8.14.2-endpointing.md#topic-8-14-2)
+- [ ] <a id="topic-8-14-3"></a> **[8.14.3](#topic-8-14-3)** [Interruption and cancellation](QA-8.14.3-voice-interruption-and-cancellation.md#topic-8-14-3)
+- [ ] <a id="topic-8-14-4"></a> **[8.14.4](#topic-8-14-4)** [Partial transcripts](QA-8.14.4-partial-transcripts.md#topic-8-14-4)
+- [ ] <a id="topic-8-14-5"></a> **[8.14.5](#topic-8-14-5)** [Session recovery](QA-8.14.5-voice-session-recovery.md#topic-8-14-5)
+- [ ] <a id="topic-8-14-6"></a> **[8.14.6](#topic-8-14-6)** [Latency and error budgets](QA-8.14.6-voice-latency-and-error-budgets.md#topic-8-14-6)
+- [ ] <a id="topic-8-14-7"></a> **[8.14.7](#topic-8-14-7)** [Image/page preprocessing](QA-8.14.7-image-and-page-preprocessing.md#topic-8-14-7)
+- [ ] <a id="topic-8-14-8"></a> **[8.14.8](#topic-8-14-8)** [Structured extraction and provenance](QA-8.14.8-structured-extraction-and-provenance.md#topic-8-14-8)
+- [ ] <a id="topic-8-14-9"></a> **[8.14.9](#topic-8-14-9)** [Human review](QA-8.14.9-human-review-of-multimodal-evidence.md#topic-8-14-9)
 
 <a id="topic-8-15"></a>
 
 ### 8.15 Required evidence
 
-- [ ] <a id="topic-8-15-1"></a> **[8.15.1](#topic-8-15-1)** build the GenAI system in [17.2](#topic-17-2)
-- [ ] <a id="topic-8-15-2"></a> **[8.15.2](#topic-8-15-2)** defend model/retrieval/orchestration choices using versioned experiments, failure cases, and operational measurements
+- [ ] <a id="topic-8-15-1"></a> **[8.15.1](#topic-8-15-1)** [build the GenAI system in 17.2](QA-8.15.1-build-the-permission-aware-genai-system.md#topic-8-15-1) · [17.2 roadmap](#topic-17-2)
+- [ ] <a id="topic-8-15-2"></a> **[8.15.2](#topic-8-15-2)** [defend model/retrieval/orchestration choices using versioned experiments, failure cases, and operational measurements](QA-8.15.2-defend-model-retrieval-and-orchestration-choices.md#topic-8-15-2)
 
 ---
 
@@ -1091,20 +1091,20 @@ Metadata: **P2** (many "Python Developer" postings are pipeline-flavoured)
 
 ### 9.1 Data lifecycle and architectures
 
-- [ ] <a id="topic-9-1-1"></a> **[9.1.1](#topic-9-1-1)** Data lifecycle
-- [ ] <a id="topic-9-1-2"></a> **[9.1.2](#topic-9-1-2)** OLTP vs OLAP
-- [ ] <a id="topic-9-1-3"></a> **[9.1.3](#topic-9-1-3)** Batch vs streaming
-- [ ] <a id="topic-9-1-4"></a> **[9.1.4](#topic-9-1-4)** ETL vs ELT
-- [ ] <a id="topic-9-1-5"></a> **[9.1.5](#topic-9-1-5)** Lake, warehouse, and lakehouse
-- [ ] <a id="topic-9-1-6"></a> **[9.1.6](#topic-9-1-6)** Medallion architecture
+- [ ] <a id="topic-9-1-1"></a> **[9.1.1](#topic-9-1-1)** [Data lifecycle](QA-9.1.1-data-lifecycle.md#topic-9-1-1)
+- [ ] <a id="topic-9-1-2"></a> **[9.1.2](#topic-9-1-2)** [OLTP vs OLAP](QA-9.1.2-oltp-vs-olap.md#topic-9-1-2)
+- [ ] <a id="topic-9-1-3"></a> **[9.1.3](#topic-9-1-3)** [Batch vs streaming](QA-9.1.3-batch-vs-streaming.md#topic-9-1-3)
+- [ ] <a id="topic-9-1-4"></a> **[9.1.4](#topic-9-1-4)** [ETL vs ELT](QA-9.1.4-etl-vs-elt.md#topic-9-1-4)
+- [ ] <a id="topic-9-1-5"></a> **[9.1.5](#topic-9-1-5)** [Lake, warehouse, and lakehouse](QA-9.1.5-lake-warehouse-and-lakehouse.md#topic-9-1-5)
+- [ ] <a id="topic-9-1-6"></a> **[9.1.6](#topic-9-1-6)** [Medallion architecture](QA-9.1.6-medallion-architecture.md#topic-9-1-6)
 
 <a id="topic-9-2"></a>
 
 ### 9.2 Analytical data modelling
 
-- [ ] <a id="topic-9-2-1"></a> **[9.2.1](#topic-9-2-1)** Star vs snowflake schemas
-- [ ] <a id="topic-9-2-2"></a> **[9.2.2](#topic-9-2-2)** Facts, dimensions, and grain
-- [ ] <a id="topic-9-2-3"></a> **[9.2.3](#topic-9-2-3)** Slowly changing dimensions (SCD types)
+- [ ] <a id="topic-9-2-1"></a> **[9.2.1](#topic-9-2-1)** [Star vs snowflake schemas](QA-9.2.1-star-vs-snowflake-schemas.md#topic-9-2-1)
+- [ ] <a id="topic-9-2-2"></a> **[9.2.2](#topic-9-2-2)** [Facts, dimensions, and grain](QA-9.2.2-facts-dimensions-and-grain.md#topic-9-2-2)
+- [ ] <a id="topic-9-2-3"></a> **[9.2.3](#topic-9-2-3)** [Slowly changing dimensions (SCD types)](QA-9.2.3-slowly-changing-dimensions-scd-types.md#topic-9-2-3)
 
 <a id="topic-9-3"></a>
 
