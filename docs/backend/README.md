@@ -288,18 +288,22 @@
 
 ### Chapter 25: Concurrency in LLD
 
-- Thread-safe class design, immutability
-- Locks, semaphores, atomic operations, concurrent collections
-- Race conditions, deadlocks, livelocks, starvation
-- Producer-consumer, reader-writer, thread pools
-- Preventing double booking and lost updates
+[Chapter index](QA-25-concurrency-in-lld.md)
+
+- [25.1 Thread-safe class design, immutability](QA-25.1-thread-safe-classes-and-immutability.md#topic-25-1)
+- [25.2 Locks, semaphores, atomic operations, concurrent collections](QA-25.2-locks-semaphores-and-concurrent-collections.md#topic-25-2)
+- [25.3 Race conditions, deadlocks, livelocks, starvation](QA-25.3-races-deadlocks-livelocks-and-starvation.md#topic-25-3)
+- [25.4 Producer-consumer, reader-writer, thread pools](QA-25.4-producer-consumer-reader-writer-and-thread-pools.md#topic-25-4)
+- [25.5 Preventing double booking and lost updates](QA-25.5-preventing-double-booking-and-lost-updates.md#topic-25-5)
 
 ### Chapter 26: Error Handling, Validation, and Logging in Code
 
-- Exceptions vs error values, failure propagation
-- Input validation, invariants, defensive programming
-- Logging levels, structured logging, correlation IDs
-- Configuration management in code
+[Chapter index](QA-26-error-handling-validation-and-logging.md)
+
+- [26.1 Exceptions vs error values, failure propagation](QA-26.1-exceptions-error-values-and-failure-propagation.md#topic-26-1)
+- [26.2 Input validation, invariants, defensive programming](QA-26.2-input-validation-invariants-and-defensive-programming.md#topic-26-2)
+- [26.3 Logging levels, structured logging, correlation IDs](QA-26.3-logging-structured-logs-and-correlation-ids.md#topic-26-3)
+- [26.4 Configuration management in code](QA-26.4-configuration-management-in-code.md#topic-26-4)
 
 ### Chapter 27: LLD Case Studies
 
