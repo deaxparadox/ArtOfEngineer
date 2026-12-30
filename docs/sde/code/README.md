@@ -312,6 +312,146 @@ Use the 9.2 prefix to run the dimensional modelling comparisons. All three scrip
 python code/check_examples.py --prefix 9.2 --run
 ```
 
+Use Python 3.13 for the 9.3 dispatch export examples. The generator replay uses the standard library. Run all four examples in a virtual environment with the library versions used for verification.
+
+```sh
+python -m venv /tmp/sde-dispatch-9-3
+. /tmp/sde-dispatch-9-3/bin/activate
+python -m pip install 'numpy==2.3.5' 'pandas==3.0.3' 'pyarrow==27.0.0' 'fastavro==1.15.0' \
+    'pydantic==2.13.4' 'pandera[pandas]==0.37.1'
+python code/check_examples.py --prefix 9.3 --run
+```
+
+The formats comparison writes its four files to a temporary directory and removes them on exit. The other examples use synthetic data in memory.
+
+<a id="run-9-4"></a>
+
+The seven 9.4 Spark examples were verified with Python 3.13.11, PySpark 4.1.1, and OpenJDK 21. Use Java 17 or 21 on your executable search path or set `JAVA_HOME` to its installation. Use a dedicated Python environment for the Spark examples. The PySpark 4.1.1 download is about 455 MB and includes Spark's Java archives.
+
+```sh
+python -m venv /tmp/sde-spark-9-4
+. /tmp/sde-spark-9-4/bin/activate
+python -m pip install 'pyspark==4.1.1'
+SPARK_LOCAL_IP=127.0.0.1 python code/check_examples.py --prefix 9.4 --run
+```
+
+Each example starts and stops its own Spark session in `local[2]` and uses synthetic data. The file examples use temporary directories. The results describe local plans, partition row counts, and file layout. Plan metrics and optimization choices on a cluster depend on the workload and settings.
+
+<a id="run-9-5"></a>
+
+Use Python 3.13 for the 9.5 pipeline examples. The retry and backfill scripts use the standard library and were tested with SQLite 3.45.1.
+
+```sh
+python code/check_examples.py --prefix 9.5.2 --run
+python code/check_examples.py --prefix 9.5.3 --run
+```
+
+Use a dedicated environment for Airflow 3.1.8. The example registers a copy of the DAG in its disposable fixture bundle and uses a temporary metadata database. Run from the SDE directory with Python 3.13.
+
+```sh
+(
+    set -e
+    airflow_venv=$(mktemp -d /tmp/sde-airflow-9-5.XXXXXX)
+    python -m venv "$airflow_venv"
+    "$airflow_venv/bin/python" -m pip install 'apache-airflow==3.1.8' \
+        --constraint 'https://raw.githubusercontent.com/apache/airflow/constraints-3.1.8/constraints-3.13.txt'
+    airflow_state=$(mktemp -d /tmp/sde-airflow-state-9-5.XXXXXX)
+    export AIRFLOW_HOME="$airflow_state"
+    export AIRFLOW__DATABASE__SQL_ALCHEMY_CONN="sqlite:///$AIRFLOW_HOME/airflow.db"
+    export AIRFLOW__CORE__DAGS_FOLDER="$AIRFLOW_HOME/dags"
+    export AIRFLOW__CORE__LOAD_EXAMPLES=False
+    mkdir -p "$AIRFLOW__CORE__DAGS_FOLDER"
+    cp code/9.5.1/daily_dispatch_dag.py "$AIRFLOW__CORE__DAGS_FOLDER/"
+    "$airflow_venv/bin/airflow" db migrate
+    "$airflow_venv/bin/python" code/check_examples.py --prefix 9.5.1 --run
+)
+```
+
+The Airflow test executes one run through the local test harness. Its metadata and task logs remain in the temporary Airflow directory. The script does not start a long-running scheduler or API service.
+
+Run the dbt example in a separate environment. It builds both model cases with DuckDB and removes its temporary project and database on exit.
+
+```sh
+(
+    set -e
+    dbt_venv=$(mktemp -d /tmp/sde-dbt-9-5.XXXXXX)
+    python -m venv "$dbt_venv"
+    "$dbt_venv/bin/python" -m pip install 'dbt-core==1.11.11' 'dbt-duckdb==1.11.1' 'duckdb==1.4.4'
+    "$dbt_venv/bin/python" code/check_examples.py --prefix 9.5.4 --run
+)
+```
+
+<a id="run-9-6"></a>
+
+Use Python 3.13 for the 9.6 pipeline reliability examples. The schema compatibility lab uses fastavro 1.15.0. The other four use the standard library. The transactional processing and change capture examples were tested with SQLite 3.45.1.
+
+```sh
+(
+    set -e
+    reliability_venv=$(mktemp -d /tmp/sde-reliability-9-6.XXXXXX)
+    python -m venv "$reliability_venv"
+    "$reliability_venv/bin/python" -m pip install 'fastavro==1.15.0'
+    "$reliability_venv/bin/python" code/check_examples.py --prefix 9.6 --run
+)
+```
+
+The labs use synthetic input, simulated stream progress and positions, actual Avro encoding, and local SQLite transactions.
+
+<a id="run-9-7"></a>
+
+The 9.7.1 example uses a disposable local Kafka broker, tested with the official Kafka 4.1.1 Docker image, Python 3.13.11, and confluent-kafka 2.16.1. Use a running Docker daemon and an available host port 19092. The client connects to a loopback endpoint and uses synthetic data. The container is stopped and automatically removed at the end of the command. Unit 9.7.2 is a documented architecture comparison.
+
+```sh
+(
+    set -e
+    kafka_venv=$(mktemp -d /tmp/sde-kafka-client-9-7.XXXXXX)
+    python -m venv "$kafka_venv"
+    "$kafka_venv/bin/python" -m pip install 'confluent-kafka==2.16.1'
+    docker pull apache/kafka:4.1.1
+
+    kafka_lab_broker=$(docker run --pull=never --rm -d \
+        -p 127.0.0.1:19092:9092 \
+        -e KAFKA_NODE_ID=1 \
+        -e KAFKA_PROCESS_ROLES=broker,controller \
+        -e KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://127.0.0.1:9093 \
+        -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:19092 \
+        -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT \
+        -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
+        -e KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT \
+        -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@127.0.0.1:9093 \
+        -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 \
+        -e KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0 \
+        -e KAFKA_HEAP_OPTS='-Xms256m -Xmx512m' \
+        apache/kafka:4.1.1)
+    trap 'docker stop --time 5 "$kafka_lab_broker" >/dev/null 2>&1 || true' EXIT
+    export ACME_KAFKA_BOOTSTRAP=127.0.0.1:19092
+    "$kafka_venv/bin/python" code/check_examples.py --prefix 9.7 --run
+)
+```
+
+The 9.8 project uses a local SQLite source, PyArrow, DuckDB, and Airflow. Install the pinned dependencies from the [dispatch project README](9.8.1/README.md). From `docs/sde`, `python code/check_examples.py --prefix 9.8 --run` checks the lesson and runs the successful DAG. Use `python -B code/9.8.1/test_dispatch_project.py` to run the replay, rollback, and failed-DAG checks in the same environment.
+
+The 10.1 examples use Python 3.13. The invoice reader needs Tesseract on `PATH`, English recognition data, and Pillow. The verified run used Tesseract 5.3.4 and Pillow 12.2.0. On Ubuntu, the system packages are `tesseract-ocr` and `tesseract-ocr-eng`. Verify that `tesseract --list-langs` includes `eng` before running the examples. From `docs/sde`, use an isolated Python environment.
+
+```sh
+ocr_env=$(mktemp -d /tmp/sde-ocr-venv.XXXXXX)
+python -m venv "$ocr_env"
+"$ocr_env/bin/python" -m pip install 'Pillow==12.2.0'
+"$ocr_env/bin/python" code/check_examples.py --prefix 10.1 --run
+```
+
+The 10.1.2 evidence check also runs on its own with `python -B code/10.1.2/check_invoice_evidence.py`. It uses Python's standard library and fixed examples of recognized spans and model proposals.
+
+For the rest of Chapter 10, keep the Tesseract and Pillow setup above. Use the same Python 3.13 environment for the additional dependencies. The PaddleOCR example runs on a CPU and can download its two pretrained models on first use. The TEDS example uses APTED and the PDF replay example uses pypdfium2.
+
+```sh
+"$ocr_env/bin/python" -m pip install 'apted==1.0.3' 'pypdfium2==5.9.0'
+"$ocr_env/bin/python" -m pip install 'paddlepaddle==3.3.1' 'paddleocr==3.6.0' 'paddlex==3.6.1'
+"$ocr_env/bin/python" code/check_examples.py --prefix 10 --run
+```
+
+Chapter 11 uses Python 3.13 and OpenSSL for the loopback TLS example. The signal-draining example uses POSIX signals and was verified on Linux. Run `python code/check_examples.py --prefix 11 --run` for the Python and structure checks. Run `sh code/11.1.3/verify_lab.sh` for the Docker Compose smoke and replacement drill. The [local freight lab](11.1.3/README.md) explains setup and inspection. The [Terraform state example](../QA-11.6.5-infrastructure-as-code-fundamentals.md#topic-11-6-5) and [Kubernetes rollout rehearsal](../QA-11.9.6-hands-on-kubernetes-depth.md#topic-11-9-6) give their own isolated run commands.
+
 ## Example index
 
 - 5.3.1: [balancing_trace.py](5.3.1/balancing_trace.py) — [lesson](../QA-5.3.1-l4-vs-l7-load-balancers-and-balancing-algorithms.md).
@@ -546,3 +686,46 @@ python code/check_examples.py --prefix 9.2 --run
 - 9.2.1: [compare_dispatch_schemas.py](9.2.1/compare_dispatch_schemas.py) — [lesson](../QA-9.2.1-star-vs-snowflake-schemas.md#topic-9-2-1).
 - 9.2.2: [check_dispatch_grain.py](9.2.2/check_dispatch_grain.py) — [lesson](../QA-9.2.2-facts-dimensions-and-grain.md#topic-9-2-2).
 - 9.2.3: [version_dispatch_sites.py](9.2.3/version_dispatch_sites.py) — [lesson](../QA-9.2.3-slowly-changing-dimensions-scd-types.md#topic-9-2-3).
+- 9.3.1: [summarize_dispatches.py](9.3.1/summarize_dispatches.py) — [lesson](../QA-9.3.1-pandas.md#topic-9-3-1).
+- 9.3.2: [batch_dispatch_rows.py](9.3.2/batch_dispatch_rows.py) — [lesson](../QA-9.3.2-generators.md#topic-9-3-2).
+- 9.3.3: [compare_dispatch_formats.py](9.3.3/compare_dispatch_formats.py) — [lesson](../QA-9.3.3-csv-and-json-vs-parquet-and-avro.md#topic-9-3-3).
+- 9.3.4: [validate_dispatch_batch.py](9.3.4/validate_dispatch_batch.py) — [lesson](../QA-9.3.4-validation-with-pydantic-and-pandera-concept.md#topic-9-3-4).
+- 9.4.1: [trace_dispatch_tasks.py](9.4.1/trace_dispatch_tasks.py) — [lesson](../QA-9.4.1-driver-and-executor.md#topic-9-4-1).
+- 9.4.2: [inspect_lazy_dispatch_query.py](9.4.2/inspect_lazy_dispatch_query.py) — [lesson](../QA-9.4.2-lazy-evaluation.md#topic-9-4-2).
+- 9.4.3: [trace_dispatch_shuffle.py](9.4.3/trace_dispatch_shuffle.py) — [lesson](../QA-9.4.3-shuffle.md#topic-9-4-3).
+- 9.4.4: [compare_dispatch_partitions.py](9.4.4/compare_dispatch_partitions.py) — [lesson](../QA-9.4.4-partitioning.md#topic-9-4-4).
+- 9.4.5: [compare_site_join_plans.py](9.4.5/compare_site_join_plans.py) — [lesson](../QA-9.4.5-broadcast-joins.md#topic-9-4-5).
+- 9.4.6: [split_hot_site.py](9.4.6/split_hot_site.py) — [lesson](../QA-9.4.6-skew.md#topic-9-4-6).
+- 9.4.7: [compact_dispatch_files.py](9.4.7/compact_dispatch_files.py) — [lesson](../QA-9.4.7-small-files.md#topic-9-4-7).
+- 9.5.1: [daily_dispatch_dag.py](9.5.1/daily_dispatch_dag.py) — [lesson](../QA-9.5.1-airflow-dags.md#topic-9-5-1).
+- 9.5.2: [publish_dispatch_once.py](9.5.2/publish_dispatch_once.py) — [lesson](../QA-9.5.2-idempotent-tasks-and-retries.md#topic-9-5-2).
+- 9.5.3: [backfill_dispatch_days.py](9.5.3/backfill_dispatch_days.py) — [lesson](../QA-9.5.3-backfills.md#topic-9-5-3).
+- 9.5.4: [build_dispatch_models.py](9.5.4/build_dispatch_models.py) — [lesson](../QA-9.5.4-dbt-concept.md#topic-9-5-4).
+- 9.6.1: [reconcile_late_dispatches.py](9.6.1/reconcile_late_dispatches.py) — [lesson](../QA-9.6.1-late-arriving-data.md#topic-9-6-1).
+- 9.6.2: [commit_dispatch_and_offset.py](9.6.2/commit_dispatch_and_offset.py) — [lesson](../QA-9.6.2-exactly-once-vs-at-least-once-processing.md#topic-9-6-2).
+- 9.6.3: [check_dispatch_schema_versions.py](9.6.3/check_dispatch_schema_versions.py) — [lesson](../QA-9.6.3-schema-evolution.md#topic-9-6-3).
+- 9.6.4: [gate_dispatch_publication.py](9.6.4/gate_dispatch_publication.py) — [lesson](../QA-9.6.4-data-quality-checks.md#topic-9-6-4).
+- 9.6.5: [mirror_parcels_from_change_log.py](9.6.5/mirror_parcels_from_change_log.py) — [lesson](../QA-9.6.5-change-data-capture-cdc-concept.md#topic-9-6-5).
+- 9.7.1: [replay_kafka_dispatches.py](9.7.1/replay_kafka_dispatches.py) — [lesson](../QA-9.7.1-kafka-basics.md#topic-9-7-1).
+- 9.8.1: [run_dispatch_project.py](9.8.1/run_dispatch_project.py) — [lesson](../QA-9.8.1-build-source-parquet-transform-warehouse-with-airflow.md#topic-9-8-1).
+- 9.8.2: [test_dispatch_project.py](9.8.1/test_dispatch_project.py) — [lesson](../QA-9.8.2-include-tests-and-a-readme.md#topic-9-8-2).
+- 10.1.1: [read_freight_invoice.py](10.1.1/read_freight_invoice.py) — [lesson](../QA-10.1.1-classical-ocr-plus-rules.md#topic-10-1-1).
+- 10.1.2: [check_invoice_evidence.py](10.1.2/check_invoice_evidence.py) — [lesson](../QA-10.1.2-ocr-plus-layout-plus-llm-structuring.md#topic-10-1-2).
+- 10.2.1: [prepare_invoice_scan.py](10.2.1/prepare_invoice_scan.py) — [lesson](../QA-10.2.1-deskew-denoise-and-dpi.md#topic-10-2-1).
+- 10.2.2: [read_tesseract_spans.py](10.2.2/read_tesseract_spans.py) — [lesson](../QA-10.2.2-tesseract.md#topic-10-2-2).
+- 10.2.3: [read_paddle_lines.py](10.2.3/read_paddle_lines.py) — [lesson](../QA-10.2.3-paddleocr.md#topic-10-2-3).
+- 10.2.5: [rebuild_invoice_rows.py](10.2.5/rebuild_invoice_rows.py) — [lesson](../QA-10.2.5-table-and-key-field-extraction.md#topic-10-2-5).
+- 10.3.1: [measure_invoice_text.py](10.3.1/measure_invoice_text.py) — [lesson](../QA-10.3.1-character-error-rate-cer-and-word-error-rate-wer.md#topic-10-3-1).
+- 10.3.2: [match_invoice_regions.py](10.3.2/match_invoice_regions.py) — [lesson](../QA-10.3.2-layout-intersection-over-union-iou.md#topic-10-3-2).
+- 10.3.3: [score_invoice_table.py](10.3.3/score_invoice_table.py) — [lesson](../QA-10.3.3-table-teds.md#topic-10-3-3).
+- 10.4.1: [check_review_cutoffs.py](10.4.1/check_review_cutoffs.py) — [lesson](../QA-10.4.1-confidence-scoring-and-human-review.md#topic-10-4-1).
+- 10.4.2: [cost_invoice_pages.py](10.4.2/cost_invoice_pages.py) — [lesson](../QA-10.4.2-cost-per-page.md#topic-10-4-2).
+- 10.4.4: [process_pdf_pages_once.py](10.4.4/process_pdf_pages_once.py) — [lesson](../QA-10.4.4-large-document-handling-with-lazy-loading-and-queues.md#topic-10-4-4).
+- 11.1.3: [compose.yaml](11.1.3/compose.yaml) — [lesson](../QA-11.1.3-docker-compose.md#topic-11-1-3).
+- 11.3.2: [verify_freight_tls.py](11.3.2/verify_freight_tls.py) — [lesson](../QA-11.3.2-tls.md#topic-11-3-2).
+- 11.4.1: [prometheus.yaml](11.4.1/prometheus.yaml) — [lesson](../QA-11.4.1-prometheus.md#topic-11-4-1).
+- 11.5.1: [routing.py](11.5.1/routing.py) — [lesson](../QA-11.5.1-lint-and-type-checks.md#topic-11-5-1).
+- 11.5.2: [check_schema_change.py](11.5.2/check_schema_change.py) — [lesson](../QA-11.5.2-meaningful-tests-and-migration-checks.md#topic-11-5-2).
+- 11.7.5: [drain_one_job.py](11.7.5/drain_one_job.py) — [lesson](../QA-11.7.5-graceful-shutdown-and-queue-draining.md#topic-11-7-5).
+- 11.8.4: [restore_freight.py](11.8.4/restore_freight.py) — [lesson](../QA-11.8.4-restore-into-a-clean-environment.md#topic-11-8-4).
+- 11.9.5: [freight.yaml](11.9.5/freight.yaml) — [lesson](../QA-11.9.5-kubernetes-deployments-services-probes-and-rollouts.md#topic-11-9-5).

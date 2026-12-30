@@ -1110,55 +1110,55 @@ Metadata: **P2** (many "Python Developer" postings are pipeline-flavoured)
 
 ### 9.3 Python and data formats
 
-- [ ] <a id="topic-9-3-1"></a> **[9.3.1](#topic-9-3-1)** pandas
-- [ ] <a id="topic-9-3-2"></a> **[9.3.2](#topic-9-3-2)** Generators
-- [ ] <a id="topic-9-3-3"></a> **[9.3.3](#topic-9-3-3)** CSV and JSON vs Parquet and Avro
-- [ ] <a id="topic-9-3-4"></a> **[9.3.4](#topic-9-3-4)** Validation with Pydantic and pandera (concept)
+- [ ] <a id="topic-9-3-1"></a> **[9.3.1](#topic-9-3-1)** [pandas](QA-9.3.1-pandas.md#topic-9-3-1)
+- [ ] <a id="topic-9-3-2"></a> **[9.3.2](#topic-9-3-2)** [Generators](QA-9.3.2-generators.md#topic-9-3-2)
+- [ ] <a id="topic-9-3-3"></a> **[9.3.3](#topic-9-3-3)** [CSV and JSON vs Parquet and Avro](QA-9.3.3-csv-and-json-vs-parquet-and-avro.md#topic-9-3-3)
+- [ ] <a id="topic-9-3-4"></a> **[9.3.4](#topic-9-3-4)** [Validation with Pydantic and pandera (concept)](QA-9.3.4-validation-with-pydantic-and-pandera-concept.md#topic-9-3-4)
 
 <a id="topic-9-4"></a>
 
 ### 9.4 Spark concepts
 
-- [ ] <a id="topic-9-4-1"></a> **[9.4.1](#topic-9-4-1)** Driver and executor
-- [ ] <a id="topic-9-4-2"></a> **[9.4.2](#topic-9-4-2)** Lazy evaluation
-- [ ] <a id="topic-9-4-3"></a> **[9.4.3](#topic-9-4-3)** Shuffle
-- [ ] <a id="topic-9-4-4"></a> **[9.4.4](#topic-9-4-4)** Partitioning
-- [ ] <a id="topic-9-4-5"></a> **[9.4.5](#topic-9-4-5)** Broadcast joins
-- [ ] <a id="topic-9-4-6"></a> **[9.4.6](#topic-9-4-6)** Skew
-- [ ] <a id="topic-9-4-7"></a> **[9.4.7](#topic-9-4-7)** Small files
+- [ ] <a id="topic-9-4-1"></a> **[9.4.1](#topic-9-4-1)** [Driver and executor](QA-9.4.1-driver-and-executor.md#topic-9-4-1)
+- [ ] <a id="topic-9-4-2"></a> **[9.4.2](#topic-9-4-2)** [Lazy evaluation](QA-9.4.2-lazy-evaluation.md#topic-9-4-2)
+- [ ] <a id="topic-9-4-3"></a> **[9.4.3](#topic-9-4-3)** [Shuffle](QA-9.4.3-shuffle.md#topic-9-4-3)
+- [ ] <a id="topic-9-4-4"></a> **[9.4.4](#topic-9-4-4)** [Partitioning](QA-9.4.4-partitioning.md#topic-9-4-4)
+- [ ] <a id="topic-9-4-5"></a> **[9.4.5](#topic-9-4-5)** [Broadcast joins](QA-9.4.5-broadcast-joins.md#topic-9-4-5)
+- [ ] <a id="topic-9-4-6"></a> **[9.4.6](#topic-9-4-6)** [Skew](QA-9.4.6-skew.md#topic-9-4-6)
+- [ ] <a id="topic-9-4-7"></a> **[9.4.7](#topic-9-4-7)** [Small files](QA-9.4.7-small-files.md#topic-9-4-7)
 
 <a id="topic-9-5"></a>
 
 ### 9.5 Pipeline orchestration
 
-- [ ] <a id="topic-9-5-1"></a> **[9.5.1](#topic-9-5-1)** Airflow DAGs
-- [ ] <a id="topic-9-5-2"></a> **[9.5.2](#topic-9-5-2)** Idempotent tasks and retries
-- [ ] <a id="topic-9-5-3"></a> **[9.5.3](#topic-9-5-3)** Backfills
-- [ ] <a id="topic-9-5-4"></a> **[9.5.4](#topic-9-5-4)** dbt (concept)
+- [ ] <a id="topic-9-5-1"></a> **[9.5.1](#topic-9-5-1)** [Airflow DAGs](QA-9.5.1-airflow-dags.md#topic-9-5-1)
+- [ ] <a id="topic-9-5-2"></a> **[9.5.2](#topic-9-5-2)** [Idempotent tasks and retries](QA-9.5.2-idempotent-tasks-and-retries.md#topic-9-5-2)
+- [ ] <a id="topic-9-5-3"></a> **[9.5.3](#topic-9-5-3)** [Backfills](QA-9.5.3-backfills.md#topic-9-5-3)
+- [ ] <a id="topic-9-5-4"></a> **[9.5.4](#topic-9-5-4)** [dbt (concept)](QA-9.5.4-dbt-concept.md#topic-9-5-4)
 
 <a id="topic-9-6"></a>
 
 ### 9.6 Data-pipeline reliability
 
-- [ ] <a id="topic-9-6-1"></a> **[9.6.1](#topic-9-6-1)** Late-arriving data
-- [ ] <a id="topic-9-6-2"></a> **[9.6.2](#topic-9-6-2)** Exactly-once vs at-least-once processing
-- [ ] <a id="topic-9-6-3"></a> **[9.6.3](#topic-9-6-3)** Schema evolution
-- [ ] <a id="topic-9-6-4"></a> **[9.6.4](#topic-9-6-4)** Data-quality checks
-- [ ] <a id="topic-9-6-5"></a> **[9.6.5](#topic-9-6-5)** Change data capture (CDC concept)
+- [ ] <a id="topic-9-6-1"></a> **[9.6.1](#topic-9-6-1)** [Late-arriving data](QA-9.6.1-late-arriving-data.md#topic-9-6-1)
+- [ ] <a id="topic-9-6-2"></a> **[9.6.2](#topic-9-6-2)** [Exactly-once vs at-least-once processing](QA-9.6.2-exactly-once-vs-at-least-once-processing.md#topic-9-6-2)
+- [ ] <a id="topic-9-6-3"></a> **[9.6.3](#topic-9-6-3)** [Schema evolution](QA-9.6.3-schema-evolution.md#topic-9-6-3)
+- [ ] <a id="topic-9-6-4"></a> **[9.6.4](#topic-9-6-4)** [Data-quality checks](QA-9.6.4-data-quality-checks.md#topic-9-6-4)
+- [ ] <a id="topic-9-6-5"></a> **[9.6.5](#topic-9-6-5)** [Change data capture (CDC concept)](QA-9.6.5-change-data-capture-cdc-concept.md#topic-9-6-5)
 
 <a id="topic-9-7"></a>
 
 ### 9.7 Streaming and cloud ecosystems
 
-- [ ] <a id="topic-9-7-1"></a> **[9.7.1](#topic-9-7-1)** Kafka basics
-- [ ] <a id="topic-9-7-2"></a> **[9.7.2](#topic-9-7-2)** Cloud data stack equivalents across AWS, Azure, and GCP
+- [ ] <a id="topic-9-7-1"></a> **[9.7.1](#topic-9-7-1)** [Kafka basics](QA-9.7.1-kafka-basics.md#topic-9-7-1)
+- [ ] <a id="topic-9-7-2"></a> **[9.7.2](#topic-9-7-2)** [Cloud data stack equivalents across AWS, Azure, and GCP](QA-9.7.2-cloud-data-stack-equivalents-across-aws-azure-and-gcp.md#topic-9-7-2)
 
 <a id="topic-9-8"></a>
 
 ### 9.8 Optional data-engineering evidence project
 
-- [ ] <a id="topic-9-8-1"></a> **[9.8.1](#topic-9-8-1)** Build source → Parquet → transform → warehouse with Airflow
-- [ ] <a id="topic-9-8-2"></a> **[9.8.2](#topic-9-8-2)** Include tests and a README
+- [ ] <a id="topic-9-8-1"></a> **[9.8.1](#topic-9-8-1)** [Build source → Parquet → transform → warehouse with Airflow](QA-9.8.1-build-source-parquet-transform-warehouse-with-airflow.md#topic-9-8-1)
+- [ ] <a id="topic-9-8-2"></a> **[9.8.2](#topic-9-8-2)** [Include tests and a README](QA-9.8.2-include-tests-and-a-readme.md#topic-9-8-2)
 
 <a id="chapter-10"></a>
 
@@ -1170,37 +1170,37 @@ Metadata: **P1/P2** (depth for StructureIQ claims; breadth for unfamiliar engine
 
 ### 10.1 Document-processing approaches
 
-- [ ] <a id="topic-10-1-1"></a> **[10.1.1](#topic-10-1-1)** Classical OCR plus rules
-- [ ] <a id="topic-10-1-2"></a> **[10.1.2](#topic-10-1-2)** OCR plus layout plus LLM structuring
-- [ ] <a id="topic-10-1-3"></a> **[10.1.3](#topic-10-1-3)** Direct vision-language model processing
+- [ ] <a id="topic-10-1-1"></a> **[10.1.1](#topic-10-1-1)** [Classical OCR plus rules](QA-10.1.1-classical-ocr-plus-rules.md#topic-10-1-1)
+- [ ] <a id="topic-10-1-2"></a> **[10.1.2](#topic-10-1-2)** [OCR plus layout plus LLM structuring](QA-10.1.2-ocr-plus-layout-plus-llm-structuring.md#topic-10-1-2)
+- [ ] <a id="topic-10-1-3"></a> **[10.1.3](#topic-10-1-3)** [Direct vision-language model processing](QA-10.1.3-direct-vision-language-model-processing.md#topic-10-1-3)
 
 <a id="topic-10-2"></a>
 
 ### 10.2 Preprocessing, engines and extraction
 
-- [ ] <a id="topic-10-2-1"></a> **[10.2.1](#topic-10-2-1)** Deskew, denoise, and DPI
-- [ ] <a id="topic-10-2-2"></a> **[10.2.2](#topic-10-2-2)** Tesseract
-- [ ] <a id="topic-10-2-3"></a> **[10.2.3](#topic-10-2-3)** PaddleOCR
-- [ ] <a id="topic-10-2-4"></a> **[10.2.4](#topic-10-2-4)** Cloud OCR services
-- [ ] <a id="topic-10-2-5"></a> **[10.2.5](#topic-10-2-5)** Table and key-field extraction
+- [ ] <a id="topic-10-2-1"></a> **[10.2.1](#topic-10-2-1)** [Deskew, denoise, and DPI](QA-10.2.1-deskew-denoise-and-dpi.md#topic-10-2-1)
+- [ ] <a id="topic-10-2-2"></a> **[10.2.2](#topic-10-2-2)** [Tesseract](QA-10.2.2-tesseract.md#topic-10-2-2)
+- [ ] <a id="topic-10-2-3"></a> **[10.2.3](#topic-10-2-3)** [PaddleOCR](QA-10.2.3-paddleocr.md#topic-10-2-3)
+- [ ] <a id="topic-10-2-4"></a> **[10.2.4](#topic-10-2-4)** [Cloud OCR services](QA-10.2.4-cloud-ocr-services.md#topic-10-2-4)
+- [ ] <a id="topic-10-2-5"></a> **[10.2.5](#topic-10-2-5)** [Table and key-field extraction](QA-10.2.5-table-and-key-field-extraction.md#topic-10-2-5)
 
 <a id="topic-10-3"></a>
 
 ### 10.3 Document AI metrics
 
-- [ ] <a id="topic-10-3-1"></a> **[10.3.1](#topic-10-3-1)** Character error rate (CER) and word error rate (WER)
-- [ ] <a id="topic-10-3-2"></a> **[10.3.2](#topic-10-3-2)** Layout intersection over union (IoU)
-- [ ] <a id="topic-10-3-3"></a> **[10.3.3](#topic-10-3-3)** Table TEDS
-- [ ] <a id="topic-10-3-4"></a> **[10.3.4](#topic-10-3-4)** Why generative parsers break classic metrics
+- [ ] <a id="topic-10-3-1"></a> **[10.3.1](#topic-10-3-1)** [Character error rate (CER) and word error rate (WER)](QA-10.3.1-character-error-rate-cer-and-word-error-rate-wer.md#topic-10-3-1)
+- [ ] <a id="topic-10-3-2"></a> **[10.3.2](#topic-10-3-2)** [Layout intersection over union (IoU)](QA-10.3.2-layout-intersection-over-union-iou.md#topic-10-3-2)
+- [ ] <a id="topic-10-3-3"></a> **[10.3.3](#topic-10-3-3)** [Table TEDS](QA-10.3.3-table-teds.md#topic-10-3-3)
+- [ ] <a id="topic-10-3-4"></a> **[10.3.4](#topic-10-3-4)** [Why generative parsers break classic metrics](QA-10.3.4-why-generative-parsers-break-classic-metrics.md#topic-10-3-4)
 
 <a id="topic-10-4"></a>
 
 ### 10.4 Document AI production decisions
 
-- [ ] <a id="topic-10-4-1"></a> **[10.4.1](#topic-10-4-1)** Confidence scoring and human review
-- [ ] <a id="topic-10-4-2"></a> **[10.4.2](#topic-10-4-2)** Cost per page
-- [ ] <a id="topic-10-4-3"></a> **[10.4.3](#topic-10-4-3)** Engine choice by budget, accuracy, and latency
-- [ ] <a id="topic-10-4-4"></a> **[10.4.4](#topic-10-4-4)** Large-document handling with lazy loading and queues
+- [ ] <a id="topic-10-4-1"></a> **[10.4.1](#topic-10-4-1)** [Confidence scoring and human review](QA-10.4.1-confidence-scoring-and-human-review.md#topic-10-4-1)
+- [ ] <a id="topic-10-4-2"></a> **[10.4.2](#topic-10-4-2)** [Cost per page](QA-10.4.2-cost-per-page.md#topic-10-4-2)
+- [ ] <a id="topic-10-4-3"></a> **[10.4.3](#topic-10-4-3)** [Engine choice by budget, accuracy, and latency](QA-10.4.3-engine-choice-by-budget-accuracy-and-latency.md#topic-10-4-3)
+- [ ] <a id="topic-10-4-4"></a> **[10.4.4](#topic-10-4-4)** [Large-document handling with lazy loading and queues](QA-10.4.4-large-document-handling-with-lazy-loading-and-queues.md#topic-10-4-4)
 
 <a id="chapter-11"></a>
 
@@ -1212,100 +1212,100 @@ Metadata: **P1/P2** (Tier A delivery depth in one stack; breadth across alternat
 
 ### 11.1 Containers
 
-- [ ] <a id="topic-11-1-1"></a> **[11.1.1](#topic-11-1-1)** Why containers
-- [ ] <a id="topic-11-1-2"></a> **[11.1.2](#topic-11-1-2)** Docker images and layers
-- [ ] <a id="topic-11-1-3"></a> **[11.1.3](#topic-11-1-3)** Docker Compose
-- [ ] <a id="topic-11-1-4"></a> **[11.1.4](#topic-11-1-4)** Multi-stage builds
+- [ ] <a id="topic-11-1-1"></a> **[11.1.1](#topic-11-1-1)** [Why containers](QA-11.1.1-why-containers.md#topic-11-1-1)
+- [ ] <a id="topic-11-1-2"></a> **[11.1.2](#topic-11-1-2)** [Docker images and layers](QA-11.1.2-docker-images-and-layers.md#topic-11-1-2)
+- [ ] <a id="topic-11-1-3"></a> **[11.1.3](#topic-11-1-3)** [Docker Compose](QA-11.1.3-docker-compose.md#topic-11-1-3)
+- [ ] <a id="topic-11-1-4"></a> **[11.1.4](#topic-11-1-4)** [Multi-stage builds](QA-11.1.4-multi-stage-builds.md#topic-11-1-4)
 
 <a id="topic-11-2"></a>
 
 ### 11.2 Cloud essentials
 
-- [ ] <a id="topic-11-2-1"></a> **[11.2.1](#topic-11-2-1)** AWS EC2
-- [ ] <a id="topic-11-2-2"></a> **[11.2.2](#topic-11-2-2)** AWS S3
-- [ ] <a id="topic-11-2-3"></a> **[11.2.3](#topic-11-2-3)** AWS RDS
-- [ ] <a id="topic-11-2-4"></a> **[11.2.4](#topic-11-2-4)** AWS IAM
-- [ ] <a id="topic-11-2-5"></a> **[11.2.5](#topic-11-2-5)** AWS CloudWatch
-- [ ] <a id="topic-11-2-6"></a> **[11.2.6](#topic-11-2-6)** Azure equivalents: blob storage and container services; verify service names at study time
+- [ ] <a id="topic-11-2-1"></a> **[11.2.1](#topic-11-2-1)** [AWS EC2](QA-11.2.1-aws-ec2.md#topic-11-2-1)
+- [ ] <a id="topic-11-2-2"></a> **[11.2.2](#topic-11-2-2)** [AWS S3](QA-11.2.2-aws-s3.md#topic-11-2-2)
+- [ ] <a id="topic-11-2-3"></a> **[11.2.3](#topic-11-2-3)** [AWS RDS](QA-11.2.3-aws-rds.md#topic-11-2-3)
+- [ ] <a id="topic-11-2-4"></a> **[11.2.4](#topic-11-2-4)** [AWS IAM](QA-11.2.4-aws-iam.md#topic-11-2-4)
+- [ ] <a id="topic-11-2-5"></a> **[11.2.5](#topic-11-2-5)** [AWS CloudWatch](QA-11.2.5-aws-cloudwatch.md#topic-11-2-5)
+- [ ] <a id="topic-11-2-6"></a> **[11.2.6](#topic-11-2-6)** [Azure equivalents: blob storage and container services; verify service names at study time](QA-11.2.6-azure-equivalents.md#topic-11-2-6)
 
 <a id="topic-11-3"></a>
 
 ### 11.3 Application hosting and engineering tools
 
-- [ ] <a id="topic-11-3-1"></a> **[11.3.1](#topic-11-3-1)** Nginx and reverse proxies
-- [ ] <a id="topic-11-3-2"></a> **[11.3.2](#topic-11-3-2)** TLS
-- [ ] <a id="topic-11-3-3"></a> **[11.3.3](#topic-11-3-3)** Gunicorn and uvicorn
-- [ ] <a id="topic-11-3-4"></a> **[11.3.4](#topic-11-3-4)** CI/CD basics
-- [ ] <a id="topic-11-3-5"></a> **[11.3.5](#topic-11-3-5)** Linux and Git fluency
+- [ ] <a id="topic-11-3-1"></a> **[11.3.1](#topic-11-3-1)** [Nginx and reverse proxies](QA-11.3.1-nginx-and-reverse-proxies.md#topic-11-3-1)
+- [ ] <a id="topic-11-3-2"></a> **[11.3.2](#topic-11-3-2)** [TLS](QA-11.3.2-tls.md#topic-11-3-2)
+- [ ] <a id="topic-11-3-3"></a> **[11.3.3](#topic-11-3-3)** [Gunicorn and uvicorn](QA-11.3.3-gunicorn-and-uvicorn.md#topic-11-3-3)
+- [ ] <a id="topic-11-3-4"></a> **[11.3.4](#topic-11-3-4)** [CI/CD basics](QA-11.3.4-ci-cd-basics.md#topic-11-3-4)
+- [ ] <a id="topic-11-3-5"></a> **[11.3.5](#topic-11-3-5)** [Linux and Git fluency](QA-11.3.5-linux-and-git-fluency.md#topic-11-3-5)
 
 <a id="topic-11-4"></a>
 
 ### 11.4 Monitoring stack
 
-- [ ] <a id="topic-11-4-1"></a> **[11.4.1](#topic-11-4-1)** Prometheus
-- [ ] <a id="topic-11-4-2"></a> **[11.4.2](#topic-11-4-2)** Grafana
-- [ ] <a id="topic-11-4-3"></a> **[11.4.3](#topic-11-4-3)** Loki
-- [ ] <a id="topic-11-4-4"></a> **[11.4.4](#topic-11-4-4)** Where logs are stored
+- [ ] <a id="topic-11-4-1"></a> **[11.4.1](#topic-11-4-1)** [Prometheus](QA-11.4.1-prometheus.md#topic-11-4-1)
+- [ ] <a id="topic-11-4-2"></a> **[11.4.2](#topic-11-4-2)** [Grafana](QA-11.4.2-grafana.md#topic-11-4-2)
+- [ ] <a id="topic-11-4-3"></a> **[11.4.3](#topic-11-4-3)** [Loki](QA-11.4.3-loki.md#topic-11-4-3)
+- [ ] <a id="topic-11-4-4"></a> **[11.4.4](#topic-11-4-4)** [Where logs are stored](QA-11.4.4-where-logs-are-stored.md#topic-11-4-4)
 
 <a id="topic-11-5"></a>
 
 ### 11.5 Reproducible continuous integration
 
-- [ ] <a id="topic-11-5-1"></a> **[11.5.1](#topic-11-5-1)** Lint and type checks
-- [ ] <a id="topic-11-5-2"></a> **[11.5.2](#topic-11-5-2)** Meaningful tests and migration checks
-- [ ] <a id="topic-11-5-3"></a> **[11.5.3](#topic-11-5-3)** Dependency and image scanning
-- [ ] <a id="topic-11-5-4"></a> **[11.5.4](#topic-11-5-4)** Artifact versioning
-- [ ] <a id="topic-11-5-5"></a> **[11.5.5](#topic-11-5-5)** Promotion between environments
+- [ ] <a id="topic-11-5-1"></a> **[11.5.1](#topic-11-5-1)** [Lint and type checks](QA-11.5.1-lint-and-type-checks.md#topic-11-5-1)
+- [ ] <a id="topic-11-5-2"></a> **[11.5.2](#topic-11-5-2)** [Meaningful tests and migration checks](QA-11.5.2-meaningful-tests-and-migration-checks.md#topic-11-5-2)
+- [ ] <a id="topic-11-5-3"></a> **[11.5.3](#topic-11-5-3)** [Dependency and image scanning](QA-11.5.3-dependency-and-image-scanning.md#topic-11-5-3)
+- [ ] <a id="topic-11-5-4"></a> **[11.5.4](#topic-11-5-4)** [Artifact versioning](QA-11.5.4-artifact-versioning.md#topic-11-5-4)
+- [ ] <a id="topic-11-5-5"></a> **[11.5.5](#topic-11-5-5)** [Promotion between environments](QA-11.5.5-promotion-between-environments.md#topic-11-5-5)
 
 <a id="topic-11-6"></a>
 
 ### 11.6 Infrastructure and secrets
 
-- [ ] <a id="topic-11-6-1"></a> **[11.6.1](#topic-11-6-1)** Configuration and secrets lifecycle
-- [ ] <a id="topic-11-6-2"></a> **[11.6.2](#topic-11-6-2)** Least-privilege service identities
-- [ ] <a id="topic-11-6-3"></a> **[11.6.3](#topic-11-6-3)** Networking boundaries
-- [ ] <a id="topic-11-6-4"></a> **[11.6.4](#topic-11-6-4)** Deployment permissions
-- [ ] <a id="topic-11-6-5"></a> **[11.6.5](#topic-11-6-5)** Infrastructure-as-code fundamentals
+- [ ] <a id="topic-11-6-1"></a> **[11.6.1](#topic-11-6-1)** [Configuration and secrets lifecycle](QA-11.6.1-configuration-and-secrets-lifecycle.md#topic-11-6-1)
+- [ ] <a id="topic-11-6-2"></a> **[11.6.2](#topic-11-6-2)** [Least-privilege service identities](QA-11.6.2-least-privilege-service-identities.md#topic-11-6-2)
+- [ ] <a id="topic-11-6-3"></a> **[11.6.3](#topic-11-6-3)** [Networking boundaries](QA-11.6.3-networking-boundaries.md#topic-11-6-3)
+- [ ] <a id="topic-11-6-4"></a> **[11.6.4](#topic-11-6-4)** [Deployment permissions](QA-11.6.4-deployment-permissions.md#topic-11-6-4)
+- [ ] <a id="topic-11-6-5"></a> **[11.6.5](#topic-11-6-5)** [Infrastructure-as-code fundamentals](QA-11.6.5-infrastructure-as-code-fundamentals.md#topic-11-6-5)
 
 <a id="topic-11-7"></a>
 
 ### 11.7 Safe deployment and recovery
 
-- [ ] <a id="topic-11-7-1"></a> **[11.7.1](#topic-11-7-1)** Rolling/canary vs blue-green deployment
-- [ ] <a id="topic-11-7-2"></a> **[11.7.2](#topic-11-7-2)** Feature flags
-- [ ] <a id="topic-11-7-3"></a> **[11.7.3](#topic-11-7-3)** Backward compatibility across mixed versions
-- [ ] <a id="topic-11-7-4"></a> **[11.7.4](#topic-11-7-4)** Readiness vs liveness
-- [ ] <a id="topic-11-7-5"></a> **[11.7.5](#topic-11-7-5)** Graceful shutdown and queue draining
-- [ ] <a id="topic-11-7-6"></a> **[11.7.6](#topic-11-7-6)** Rehearse rollback and roll-forward
+- [ ] <a id="topic-11-7-1"></a> **[11.7.1](#topic-11-7-1)** [Rolling/canary vs blue-green deployment](QA-11.7.1-rolling-canary-vs-blue-green-deployment.md#topic-11-7-1)
+- [ ] <a id="topic-11-7-2"></a> **[11.7.2](#topic-11-7-2)** [Feature flags](QA-11.7.2-feature-flags.md#topic-11-7-2)
+- [ ] <a id="topic-11-7-3"></a> **[11.7.3](#topic-11-7-3)** [Backward compatibility across mixed versions](QA-11.7.3-backward-compatibility-across-mixed-versions.md#topic-11-7-3)
+- [ ] <a id="topic-11-7-4"></a> **[11.7.4](#topic-11-7-4)** [Readiness vs liveness](QA-11.7.4-readiness-vs-liveness.md#topic-11-7-4)
+- [ ] <a id="topic-11-7-5"></a> **[11.7.5](#topic-11-7-5)** [Graceful shutdown and queue draining](QA-11.7.5-graceful-shutdown-and-queue-draining.md#topic-11-7-5)
+- [ ] <a id="topic-11-7-6"></a> **[11.7.6](#topic-11-7-6)** [Rehearse rollback and roll-forward](QA-11.7.6-rehearse-rollback-and-roll-forward.md#topic-11-7-6)
 
 <a id="topic-11-8"></a>
 
 ### 11.8 Backups and restore
 
-- [ ] <a id="topic-11-8-1"></a> **[11.8.1](#topic-11-8-1)** Backup retention and restore
-- [ ] <a id="topic-11-8-2"></a> **[11.8.2](#topic-11-8-2)** Recovery point objective (RPO)
-- [ ] <a id="topic-11-8-3"></a> **[11.8.3](#topic-11-8-3)** Recovery time objective (RTO)
-- [ ] <a id="topic-11-8-4"></a> **[11.8.4](#topic-11-8-4)** Restore into a clean environment
-- [ ] <a id="topic-11-8-5"></a> **[11.8.5](#topic-11-8-5)** Verify application-level consistency
+- [ ] <a id="topic-11-8-1"></a> **[11.8.1](#topic-11-8-1)** [Backup retention and restore](QA-11.8.1-backup-retention-and-restore.md#topic-11-8-1)
+- [ ] <a id="topic-11-8-2"></a> **[11.8.2](#topic-11-8-2)** [Recovery point objective (RPO)](QA-11.8.2-recovery-point-objective-rpo.md#topic-11-8-2)
+- [ ] <a id="topic-11-8-3"></a> **[11.8.3](#topic-11-8-3)** [Recovery time objective (RTO)](QA-11.8.3-recovery-time-objective-rto.md#topic-11-8-3)
+- [ ] <a id="topic-11-8-4"></a> **[11.8.4](#topic-11-8-4)** [Restore into a clean environment](QA-11.8.4-restore-into-a-clean-environment.md#topic-11-8-4)
+- [ ] <a id="topic-11-8-5"></a> **[11.8.5](#topic-11-8-5)** [Verify application-level consistency](QA-11.8.5-verify-application-level-consistency.md#topic-11-8-5)
 
 <a id="topic-11-9"></a>
 
 ### 11.9 Container resources and orchestration
 
-- [ ] <a id="topic-11-9-1"></a> **[11.9.1](#topic-11-9-1)** Container resource requests and limits
-- [ ] <a id="topic-11-9-2"></a> **[11.9.2](#topic-11-9-2)** cgroups and OOM behavior
-- [ ] <a id="topic-11-9-3"></a> **[11.9.3](#topic-11-9-3)** Persistent storage
-- [ ] <a id="topic-11-9-4"></a> **[11.9.4](#topic-11-9-4)** Autoscaling signals
-- [ ] <a id="topic-11-9-5"></a> **[11.9.5](#topic-11-9-5)** Kubernetes deployments, services, probes, and rollouts
-- [ ] <a id="topic-11-9-6"></a> **[11.9.6](#topic-11-9-6)** Hands-on Kubernetes depth when the target environment requires it
+- [ ] <a id="topic-11-9-1"></a> **[11.9.1](#topic-11-9-1)** [Container resource requests and limits](QA-11.9.1-container-resource-requests-and-limits.md#topic-11-9-1)
+- [ ] <a id="topic-11-9-2"></a> **[11.9.2](#topic-11-9-2)** [cgroups and OOM behavior](QA-11.9.2-cgroups-and-oom-behavior.md#topic-11-9-2)
+- [ ] <a id="topic-11-9-3"></a> **[11.9.3](#topic-11-9-3)** [Persistent storage](QA-11.9.3-persistent-storage.md#topic-11-9-3)
+- [ ] <a id="topic-11-9-4"></a> **[11.9.4](#topic-11-9-4)** [Autoscaling signals](QA-11.9.4-autoscaling-signals.md#topic-11-9-4)
+- [ ] <a id="topic-11-9-5"></a> **[11.9.5](#topic-11-9-5)** [Kubernetes deployments, services, probes, and rollouts](QA-11.9.5-kubernetes-deployments-services-probes-and-rollouts.md#topic-11-9-5)
+- [ ] <a id="topic-11-9-6"></a> **[11.9.6](#topic-11-9-6)** [Hands-on Kubernetes depth when the target environment requires it](QA-11.9.6-hands-on-kubernetes-depth.md#topic-11-9-6)
 
 <a id="topic-11-10"></a>
 
 ### 11.10 Deployment evidence
 
-- [ ] <a id="topic-11-10-1"></a> **[11.10.1](#topic-11-10-1)** Deliver the [17](#chapter-17) systems on one coherent stack
-- [ ] <a id="topic-11-10-2"></a> **[11.10.2](#topic-11-10-2)** Document service boundaries, deployment, runbooks, recovery, and measured cost
-- [ ] <a id="topic-11-10-3"></a> **[11.10.3](#topic-11-10-3)** Paid infrastructure is optional; a reproducible local environment can demonstrate failure and recovery
+- [ ] <a id="topic-11-10-1"></a> **[11.10.1](#topic-11-10-1)** [Deliver the Chapter 17 systems on one coherent stack](QA-11.10.1-deliver-the-chapter-17-systems-on-one-coherent-stack.md#topic-11-10-1) · [Chapter 17 exercises](#chapter-17)
+- [ ] <a id="topic-11-10-2"></a> **[11.10.2](#topic-11-10-2)** [Document service boundaries, deployment, runbooks, recovery, and measured cost](QA-11.10.2-document-service-boundaries-deployment-runbooks-recovery-and-measured-cost.md#topic-11-10-2)
+- [ ] <a id="topic-11-10-3"></a> **[11.10.3](#topic-11-10-3)** [Paid infrastructure is optional; a reproducible local environment can demonstrate failure and recovery](QA-11.10.3-paid-infrastructure-is-optional.md#topic-11-10-3)
 
 <a id="chapter-12"></a>
 
