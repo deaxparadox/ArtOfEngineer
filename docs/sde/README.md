@@ -1317,31 +1317,31 @@ Metadata: **P2** (React and Next.js are on your resume)
 
 ### 12.1 JavaScript fundamentals
 
-- [ ] <a id="topic-12-1-1"></a> **[12.1.1](#topic-12-1-1)** var, let, and const
-- [ ] <a id="topic-12-1-2"></a> **[12.1.2](#topic-12-1-2)** Closures
-- [ ] <a id="topic-12-1-3"></a> **[12.1.3](#topic-12-1-3)** Callbacks
-- [ ] <a id="topic-12-1-4"></a> **[12.1.4](#topic-12-1-4)** Promises
-- [ ] <a id="topic-12-1-5"></a> **[12.1.5](#topic-12-1-5)** async/await
-- [ ] <a id="topic-12-1-6"></a> **[12.1.6](#topic-12-1-6)** JavaScript event loop
+- [ ] <a id="topic-12-1-1"></a> **[12.1.1](#topic-12-1-1)** [var, let, and const](QA-12.1.1-var-let-and-const.md#topic-12-1-1)
+- [ ] <a id="topic-12-1-2"></a> **[12.1.2](#topic-12-1-2)** [Closures](QA-12.1.2-closures.md#topic-12-1-2)
+- [ ] <a id="topic-12-1-3"></a> **[12.1.3](#topic-12-1-3)** [Callbacks](QA-12.1.3-callbacks.md#topic-12-1-3)
+- [ ] <a id="topic-12-1-4"></a> **[12.1.4](#topic-12-1-4)** [Promises](QA-12.1.4-promises.md#topic-12-1-4)
+- [ ] <a id="topic-12-1-5"></a> **[12.1.5](#topic-12-1-5)** [async/await](QA-12.1.5-async-await.md#topic-12-1-5)
+- [ ] <a id="topic-12-1-6"></a> **[12.1.6](#topic-12-1-6)** [JavaScript event loop](QA-12.1.6-javascript-event-loop.md#topic-12-1-6)
 
 <a id="topic-12-2"></a>
 
 ### 12.2 React fundamentals
 
-- [ ] <a id="topic-12-2-1"></a> **[12.2.1](#topic-12-2-1)** State vs props
-- [ ] <a id="topic-12-2-2"></a> **[12.2.2](#topic-12-2-2)** Hooks
-- [ ] <a id="topic-12-2-3"></a> **[12.2.3](#topic-12-2-3)** useState
-- [ ] <a id="topic-12-2-4"></a> **[12.2.4](#topic-12-2-4)** useEffect
-- [ ] <a id="topic-12-2-5"></a> **[12.2.5](#topic-12-2-5)** useMemo and useCallback
-- [ ] <a id="topic-12-2-6"></a> **[12.2.6](#topic-12-2-6)** Fetching data from a server
+- [ ] <a id="topic-12-2-1"></a> **[12.2.1](#topic-12-2-1)** [State vs props](QA-12.2.1-state-vs-props.md#topic-12-2-1)
+- [ ] <a id="topic-12-2-2"></a> **[12.2.2](#topic-12-2-2)** [Hooks](QA-12.2.2-hooks.md#topic-12-2-2)
+- [ ] <a id="topic-12-2-3"></a> **[12.2.3](#topic-12-2-3)** [useState](QA-12.2.3-usestate.md#topic-12-2-3)
+- [ ] <a id="topic-12-2-4"></a> **[12.2.4](#topic-12-2-4)** [useEffect](QA-12.2.4-useeffect.md#topic-12-2-4)
+- [ ] <a id="topic-12-2-5"></a> **[12.2.5](#topic-12-2-5)** [useMemo and useCallback](QA-12.2.5-usememo-and-usecallback.md#topic-12-2-5)
+- [ ] <a id="topic-12-2-6"></a> **[12.2.6](#topic-12-2-6)** [Fetching data from a server](QA-12.2.6-fetching-data-from-a-server.md#topic-12-2-6)
 
 <a id="topic-12-3"></a>
 
 ### 12.3 Next.js and frontend integration
 
-- [ ] <a id="topic-12-3-1"></a> **[12.3.1](#topic-12-3-1)** Next.js rendering basics
-- [ ] <a id="topic-12-3-2"></a> **[12.3.2](#topic-12-3-2)** Calling backend APIs
-- [ ] <a id="topic-12-3-3"></a> **[12.3.3](#topic-12-3-3)** Basic Tailwind
+- [ ] <a id="topic-12-3-1"></a> **[12.3.1](#topic-12-3-1)** [Next.js rendering basics](QA-12.3.1-next-js-rendering-basics.md#topic-12-3-1)
+- [ ] <a id="topic-12-3-2"></a> **[12.3.2](#topic-12-3-2)** [Calling backend APIs](QA-12.3.2-calling-backend-apis.md#topic-12-3-2)
+- [ ] <a id="topic-12-3-3"></a> **[12.3.3](#topic-12-3-3)** [Basic Tailwind](QA-12.3.3-basic-tailwind.md#topic-12-3-3)
 
 ---
 

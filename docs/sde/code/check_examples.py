@@ -1,4 +1,4 @@
-"""Check lesson/file equality and structure; optionally execute Python examples."""
+"""Check lesson/file equality and structure and optionally execute examples."""
 import argparse
 from pathlib import Path
 import re
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run', action='store_true', help='execute selected Python examples')
+    parser.add_argument('--run', action='store_true', help='execute selected Python and JavaScript examples')
     parser.add_argument('--prefix', default='', help='unit prefix, for example 5.4 or 5.4.1')
     args = parser.parse_args()
     readme = (ROOT/'README.md').read_text()
@@ -19,7 +19,8 @@ def main():
                 '6.10', '6.11', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6', '8.7', '8.9', '8.10',
                 '8.11', '8.12', '8.13', '8.14', '8.15', '9.1', '9.2', '9.3', '9.4', '9.5', '9.6',
                 '9.7', '9.8', '10.1', '10.2', '10.3', '10.4',
-                '11.1', '11.2', '11.3', '11.4', '11.5', '11.6', '11.7', '11.8', '11.9', '11.10')
+                '11.1', '11.2', '11.3', '11.4', '11.5', '11.6', '11.7', '11.8', '11.9', '11.10',
+                '12.1', '12.2', '12.3')
     pages = [p for section in sections
              for p in ROOT.glob(f'QA-{section}.*.md')]
     pages.sort(key=lambda p: tuple(map(int, p.name.split('-')[1].split('.'))))
@@ -28,6 +29,7 @@ def main():
     if not pages:
         raise SystemExit('No matching lesson pages')
     examples = 0
+    runners = {'python': [sys.executable, '-B'], 'javascript': ['node']}
     for page in pages:
         unit = page.name.split('-')[1]
         text = page.read_text()
@@ -53,16 +55,16 @@ def main():
             if fragment:
                 assert f'id="{fragment}"' in target.read_text(), (page.name, destination)
         for language, name, source in re.findall(
-                r'```(python|yaml|sql) file=([^\n]+)\n(.*?)```', text, re.S):
+                r'```(python|javascript|yaml|sql) file=([^\n]+)\n(.*?)```', text, re.S):
             saved = ROOT/'code'/unit/name
             assert saved.read_text() == source, (page.name, 'inline/file mismatch', name)
             assert f'](code/{unit}/{name})' in text, (page.name, 'missing runnable link')
             examples += 1
-            if language != 'python':
-                continue
-            compile(source, str(saved), 'exec')
-            if args.run:
-                result = subprocess.run([sys.executable, '-B', str(saved)], cwd=ROOT,
+            if language == 'python':
+                compile(source, str(saved), 'exec')
+            runner = runners.get(language)
+            if args.run and runner:
+                result = subprocess.run([*runner, str(saved)], cwd=ROOT,
                                         capture_output=True, text=True, timeout=60)
                 assert result.returncode == 0, (name, result.stdout, result.stderr)
                 print('PASS', unit, name, result.stdout.strip(), flush=True)

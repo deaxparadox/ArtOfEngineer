@@ -452,6 +452,8 @@ For the rest of Chapter 10, keep the Tesseract and Pillow setup above. Use the s
 
 Chapter 11 uses Python 3.13 and OpenSSL for the loopback TLS example. The signal-draining example uses POSIX signals and was verified on Linux. Run `python code/check_examples.py --prefix 11 --run` for the Python and structure checks. Run `sh code/11.1.3/verify_lab.sh` for the Docker Compose smoke and replacement drill. The [local freight lab](11.1.3/README.md) explains setup and inspection. The [Terraform state example](../QA-11.6.5-infrastructure-as-code-fundamentals.md#topic-11-6-5) and [Kubernetes rollout rehearsal](../QA-11.9.6-hands-on-kubernetes-depth.md#topic-11-9-6) give their own isolated run commands.
 
+Chapter 12's JavaScript examples use Node.js 24.18.0. Run `python code/check_examples.py --prefix 12 --run` for the six standalone modules. The [freight monitor lab](12.3.1/README.md) includes pinned Next.js, React and Tailwind dependencies and steps for building the app and running its Chromium tests.
+
 ## Example index
 
 - 5.3.1: [balancing_trace.py](5.3.1/balancing_trace.py) — [lesson](../QA-5.3.1-l4-vs-l7-load-balancers-and-balancing-algorithms.md).
@@ -729,3 +731,10 @@ Chapter 11 uses Python 3.13 and OpenSSL for the loopback TLS example. The signal
 - 11.7.5: [drain_one_job.py](11.7.5/drain_one_job.py) — [lesson](../QA-11.7.5-graceful-shutdown-and-queue-draining.md#topic-11-7-5).
 - 11.8.4: [restore_freight.py](11.8.4/restore_freight.py) — [lesson](../QA-11.8.4-restore-into-a-clean-environment.md#topic-11-8-4).
 - 11.9.5: [freight.yaml](11.9.5/freight.yaml) — [lesson](../QA-11.9.5-kubernetes-deployments-services-probes-and-rollouts.md#topic-11-9-5).
+- 12.1.1: [scope.mjs](12.1.1/scope.mjs) — [lesson](../QA-12.1.1-var-let-and-const.md#topic-12-1-1).
+- 12.1.2: [job-history.mjs](12.1.2/job-history.mjs) — [lesson](../QA-12.1.2-closures.md#topic-12-1-2).
+- 12.1.3: [status-callbacks.mjs](12.1.3/status-callbacks.mjs) — [lesson](../QA-12.1.3-callbacks.md#topic-12-1-3).
+- 12.1.4: [status-promises.mjs](12.1.4/status-promises.mjs) — [lesson](../QA-12.1.4-promises.md#topic-12-1-4).
+- 12.1.5: [read-job-status.mjs](12.1.5/read-job-status.mjs) — [lesson](../QA-12.1.5-async-await.md#topic-12-1-5).
+- 12.1.6: [task-order.mjs](12.1.6/task-order.mjs) — [lesson](../QA-12.1.6-javascript-event-loop.md#topic-12-1-6).
+- 12.3.1–12.3.3: [Freight monitor and browser checks](12.3.1/README.md) — [rendering lesson](../QA-12.3.1-next-js-rendering-basics.md#topic-12-3-1).
