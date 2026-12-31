@@ -1,6 +1,7 @@
 import threading
 import unittest
 
+from move import CannotMove, move
 from stm import TVar, atomically
 
 
@@ -30,6 +31,17 @@ class StmTests(unittest.TestCase):
             atomically(fail)
         self.assertIsNone(seat.value)
 
+
+    def test_one_failed_move_abandons_both(self):
+        a, b, c, d = TVar("x"), TVar("y"), TVar(None), TVar("z")
+
+        def both(tx):
+            move(tx, a, c)
+            move(tx, b, d)
+
+        with self.assertRaises(CannotMove):
+            atomically(both)
+        self.assertEqual((a.value, c.value), ("x", None))
 
 if __name__ == "__main__":
     unittest.main()

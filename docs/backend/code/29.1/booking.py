@@ -17,7 +17,12 @@ def book(buyer, seat, reply_after):
     def finish(outcome):
         loop.remove_reader(ours)
         ours.close()
-        seats[seat] = buyer if outcome == "approved" else None
+        if outcome == "approved":
+            seats[seat] = buyer
+        elif outcome == "declined":
+            seats[seat] = None
+        else:                             # we do not know yet
+            seats[seat] = f"unknown for {buyer}"
         print(f"{buyer}: {seat} {outcome}")
 
     def on_reply():
@@ -25,11 +30,12 @@ def book(buyer, seat, reply_after):
 
     def on_deadline():
         if ours.fileno() != -1:           # still waiting
-            finish("timed out")
+            finish("unknown")
         network.close()
 
     def answer():                         # plays the card network
-        network.send(b"approved")
+        if network.fileno() != -1:        # too late if closed
+            network.send(b"approved")
 
     loop.add_reader(ours, on_reply)
     loop.call_later(0.3, on_deadline)

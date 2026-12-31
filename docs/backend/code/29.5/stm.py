@@ -9,8 +9,8 @@ class TVar:
         self.value, self.version = value, 0
 
 
-class Conflict(Exception):
-    pass
+class Conflict(BaseException):
+    """Not an Exception, so `except Exception` cannot swallow it."""
 
 
 class Transaction:

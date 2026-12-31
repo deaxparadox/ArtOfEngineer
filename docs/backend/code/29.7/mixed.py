@@ -12,31 +12,32 @@ async def desk(requests):                 # single owner of the seats
     seats = {}
     while True:
         buyer, seat, reply = await requests.get()
-        reply.set_result(seats.setdefault(seat, buyer) == buyer)
+        if not reply.done():              # skip a client who left
+            reply.set_result(seats.setdefault(seat, buyer) == buyer)
 
 
-async def book(requests, pool, buyer, seat):
-    loop = asyncio.get_running_loop()
-    reply = loop.create_future()
-    try:
-        requests.put_nowait((buyer, seat, reply))
-    except asyncio.QueueFull:             # backpressure at the edge
+async def book(requests, slots, pool, buyer, seat):
+    if slots.locked():                    # backpressure at the edge
         return f"{buyer}: busy, try again"
-    if not await reply:
-        return f"{buyer}: {seat} is taken"
-    ticket = await loop.run_in_executor(pool, render, seat)
-    return f"{buyer}: {seat} ticket {ticket}"
+    async with slots:                     # held until the ticket exists
+        loop = asyncio.get_running_loop()
+        reply = loop.create_future()
+        requests.put_nowait((buyer, seat, reply))
+        if not await reply:
+            return f"{buyer}: {seat} is taken"
+        ticket = await loop.run_in_executor(pool, render, seat)
+        return f"{buyer}: {seat} ticket {ticket}"
 
 
 async def main():
-    requests = asyncio.Queue(maxsize=3)
+    requests, slots = asyncio.Queue(), asyncio.Semaphore(3)
     owner = asyncio.create_task(desk(requests))
     with ThreadPoolExecutor(2) as pool:
         results = await asyncio.gather(
-            book(requests, pool, "asha", "A1"),
-            book(requests, pool, "ben", "A1"),
-            book(requests, pool, "chen", "A2"),
-            book(requests, pool, "dana", "A3"))
+            book(requests, slots, pool, "asha", "A1"),
+            book(requests, slots, pool, "ben", "A1"),
+            book(requests, slots, pool, "chen", "A2"),
+            book(requests, slots, pool, "dana", "A3"))
     owner.cancel()
     print(*results, sep="\n")
 

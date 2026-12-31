@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 
 from miniloop import MiniLoop
@@ -24,6 +26,15 @@ class LoopTests(unittest.TestCase):
         loop.run()
         self.assertEqual(seen, ["first", "second", "added"])
 
+
+class BookingTests(unittest.TestCase):
+    def test_reply_after_the_deadline_does_not_crash(self):
+        import booking
+        booking.seats["A2"] = None
+        booking.loop.call_soon(booking.book, "chen", "A2", 0.4)
+        with contextlib.redirect_stdout(io.StringIO()):
+            booking.loop.run()
+        self.assertEqual(booking.seats["A2"], "unknown for chen")
 
 if __name__ == "__main__":
     unittest.main()

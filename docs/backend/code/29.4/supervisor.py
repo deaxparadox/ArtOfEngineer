@@ -16,3 +16,20 @@ async def supervise(actor, max_restarts=2, window=5.0):
                 raise
             print(f"supervisor: restarting after {error}")
             actor.start()
+
+
+class Supervisor:
+    """Watches several children. It can itself be supervised."""
+
+    def __init__(self, *children, max_restarts=2):
+        self.children = children
+        self.max_restarts = max_restarts
+
+    def start(self):
+        for child in self.children:
+            child.start()
+
+    async def run(self):
+        async with asyncio.TaskGroup() as group:
+            for child in self.children:
+                group.create_task(supervise(child, self.max_restarts))

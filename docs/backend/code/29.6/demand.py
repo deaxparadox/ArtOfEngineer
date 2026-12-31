@@ -9,6 +9,8 @@ class Subscription:
         self.changed = asyncio.Event()
 
     def request(self, n):
+        if n <= 0:
+            raise ValueError("request a positive number")
         self.wanted += n
         self.changed.set()
 

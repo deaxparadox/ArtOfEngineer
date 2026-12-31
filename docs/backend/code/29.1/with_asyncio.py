@@ -15,13 +15,20 @@ async def book(buyer, seat, reply_after):
         print(f"{buyer}: {seat} is taken")
         return
     seats[seat] = f"held for {buyer}"
+    outcome = "unknown"
     try:
         async with asyncio.timeout(0.3):
             outcome = await card_network(reply_after)
     except TimeoutError:
-        outcome = "timed out"
-    seats[seat] = buyer if outcome == "approved" else None
-    print(f"{buyer}: {seat} {outcome}")
+        pass
+    finally:                              # also on errors and cancel
+        if outcome == "approved":
+            seats[seat] = buyer
+        elif outcome == "declined":
+            seats[seat] = None
+        else:
+            seats[seat] = f"unknown for {buyer}"
+        print(f"{buyer}: {seat} {outcome}")
 
 
 async def main():
