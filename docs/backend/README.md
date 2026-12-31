@@ -321,9 +321,11 @@
 
 ### Chapter 28: Concurrency vs Parallelism, Sync vs Async
 
-- Blocking vs non-blocking, CPU-bound vs I/O-bound work
-- Processes vs threads vs coroutines vs green/virtual threads
-- Context switching costs
+[Chapter index](QA-28-concurrency-parallelism-sync-and-async.md)
+
+- [28.1 Blocking vs non-blocking, CPU-bound vs I/O-bound work](QA-28.1-blocking-nonblocking-cpu-bound-and-io-bound.md#topic-28-1)
+- [28.2 Processes vs threads vs coroutines vs green/virtual threads](QA-28.2-processes-threads-coroutines-and-green-threads.md#topic-28-2)
+- [28.3 Context switching costs](QA-28.3-context-switching-costs.md#topic-28-3)
 
 ### Chapter 29: Concurrency Models
 
