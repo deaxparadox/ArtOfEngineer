@@ -1357,60 +1357,60 @@ Metadata: **P1**
 
 ### 13.1 Processes and concurrency
 
-- [ ] <a id="topic-13-1-1"></a> **[13.1.1](#topic-13-1-1)** Process and thread lifecycle
-- [ ] <a id="topic-13-1-2"></a> **[13.1.2](#topic-13-1-2)** Scheduling and context switches
-- [ ] <a id="topic-13-1-3"></a> **[13.1.3](#topic-13-1-3)** Race conditions
-- [ ] <a id="topic-13-1-4"></a> **[13.1.4](#topic-13-1-4)** Mutexes and semaphores
-- [ ] <a id="topic-13-1-5"></a> **[13.1.5](#topic-13-1-5)** Deadlock conditions
-- [ ] <a id="topic-13-1-6"></a> **[13.1.6](#topic-13-1-6)** Inter-process communication
+- [ ] <a id="topic-13-1-1"></a> **[13.1.1](#topic-13-1-1)** [Process and thread lifecycle](QA-13.1.1-process-and-thread-lifecycle.md#topic-13-1-1)
+- [ ] <a id="topic-13-1-2"></a> **[13.1.2](#topic-13-1-2)** [Scheduling and context switches](QA-13.1.2-scheduling-and-context-switches.md#topic-13-1-2)
+- [ ] <a id="topic-13-1-3"></a> **[13.1.3](#topic-13-1-3)** [Race conditions](QA-13.1.3-race-conditions.md#topic-13-1-3)
+- [ ] <a id="topic-13-1-4"></a> **[13.1.4](#topic-13-1-4)** [Mutexes and semaphores](QA-13.1.4-mutexes-and-semaphores.md#topic-13-1-4)
+- [ ] <a id="topic-13-1-5"></a> **[13.1.5](#topic-13-1-5)** [Deadlock conditions](QA-13.1.5-deadlock-conditions.md#topic-13-1-5)
+- [ ] <a id="topic-13-1-6"></a> **[13.1.6](#topic-13-1-6)** [Inter-process communication](QA-13.1.6-inter-process-communication.md#topic-13-1-6)
 
 <a id="topic-13-2"></a>
 
 ### 13.2 Memory and I/O
 
-- [ ] <a id="topic-13-2-1"></a> **[13.2.1](#topic-13-2-1)** Stack and heap
-- [ ] <a id="topic-13-2-2"></a> **[13.2.2](#topic-13-2-2)** Virtual memory and paging
-- [ ] <a id="topic-13-2-3"></a> **[13.2.3](#topic-13-2-3)** RSS vs allocated memory
-- [ ] <a id="topic-13-2-4"></a> **[13.2.4](#topic-13-2-4)** Out-of-memory behavior
-- [ ] <a id="topic-13-2-5"></a> **[13.2.5](#topic-13-2-5)** File descriptors and sockets
-- [ ] <a id="topic-13-2-6"></a> **[13.2.6](#topic-13-2-6)** Buffered I/O
-- [ ] <a id="topic-13-2-7"></a> **[13.2.7](#topic-13-2-7)** Blocking vs nonblocking I/O
-- [ ] <a id="topic-13-2-8"></a> **[13.2.8](#topic-13-2-8)** Readiness multiplexing
+- [ ] <a id="topic-13-2-1"></a> **[13.2.1](#topic-13-2-1)** [Stack and heap](QA-13.2.1-stack-and-heap.md#topic-13-2-1)
+- [ ] <a id="topic-13-2-2"></a> **[13.2.2](#topic-13-2-2)** [Virtual memory and paging](QA-13.2.2-virtual-memory-and-paging.md#topic-13-2-2)
+- [ ] <a id="topic-13-2-3"></a> **[13.2.3](#topic-13-2-3)** [RSS vs allocated memory](QA-13.2.3-rss-vs-allocated-memory.md#topic-13-2-3)
+- [ ] <a id="topic-13-2-4"></a> **[13.2.4](#topic-13-2-4)** [Out-of-memory behavior](QA-13.2.4-out-of-memory-behavior.md#topic-13-2-4)
+- [ ] <a id="topic-13-2-5"></a> **[13.2.5](#topic-13-2-5)** [File descriptors and sockets](QA-13.2.5-file-descriptors-and-sockets.md#topic-13-2-5)
+- [ ] <a id="topic-13-2-6"></a> **[13.2.6](#topic-13-2-6)** [Buffered I/O](QA-13.2.6-buffered-io.md#topic-13-2-6)
+- [ ] <a id="topic-13-2-7"></a> **[13.2.7](#topic-13-2-7)** [Blocking vs nonblocking I/O](QA-13.2.7-blocking-vs-nonblocking-io.md#topic-13-2-7)
+- [ ] <a id="topic-13-2-8"></a> **[13.2.8](#topic-13-2-8)** [Readiness multiplexing](QA-13.2.8-readiness-multiplexing.md#topic-13-2-8)
 
 <a id="topic-13-3"></a>
 
 ### 13.3 Linux operation
 
-- [ ] <a id="topic-13-3-1"></a> **[13.3.1](#topic-13-3-1)** Permissions
-- [ ] <a id="topic-13-3-2"></a> **[13.3.2](#topic-13-3-2)** Signals and process termination
-- [ ] <a id="topic-13-3-3"></a> **[13.3.3](#topic-13-3-3)** Resource limits
-- [ ] <a id="topic-13-3-4"></a> **[13.3.4](#topic-13-3-4)** Disk and inode exhaustion
-- [ ] <a id="topic-13-3-5"></a> **[13.3.5](#topic-13-3-5)** Container namespaces and cgroups
-- [ ] <a id="topic-13-3-6"></a> **[13.3.6](#topic-13-3-6)** Use ps, top, free, df, du, lsof, and ss as hypotheses require
+- [ ] <a id="topic-13-3-1"></a> **[13.3.1](#topic-13-3-1)** [Permissions](QA-13.3.1-permissions.md#topic-13-3-1)
+- [ ] <a id="topic-13-3-2"></a> **[13.3.2](#topic-13-3-2)** [Signals and process termination](QA-13.3.2-signals-and-process-termination.md#topic-13-3-2)
+- [ ] <a id="topic-13-3-3"></a> **[13.3.3](#topic-13-3-3)** [Resource limits](QA-13.3.3-resource-limits.md#topic-13-3-3)
+- [ ] <a id="topic-13-3-4"></a> **[13.3.4](#topic-13-3-4)** [Disk and inode exhaustion](QA-13.3.4-disk-and-inode-exhaustion.md#topic-13-3-4)
+- [ ] <a id="topic-13-3-5"></a> **[13.3.5](#topic-13-3-5)** [Container namespaces and cgroups](QA-13.3.5-container-namespaces-and-cgroups.md#topic-13-3-5)
+- [ ] <a id="topic-13-3-6"></a> **[13.3.6](#topic-13-3-6)** [Use ps, top, free, df, du, lsof, and ss as hypotheses require](QA-13.3.6-use-ps-top-free-df-du-lsof-and-ss-as-hypotheses-require.md#topic-13-3-6)
 
 <a id="topic-13-4"></a>
 
 ### 13.4 Networking depth
 
-- [ ] <a id="topic-13-4-1"></a> **[13.4.1](#topic-13-4-1)** DNS caching and TTL
-- [ ] <a id="topic-13-4-2"></a> **[13.4.2](#topic-13-4-2)** TCP establishment, retransmission, and flow control
-- [ ] <a id="topic-13-4-3"></a> **[13.4.3](#topic-13-4-3)** Connection reuse
-- [ ] <a id="topic-13-4-4"></a> **[13.4.4](#topic-13-4-4)** TLS handshake and certificates
-- [ ] <a id="topic-13-4-5"></a> **[13.4.5](#topic-13-4-5)** Proxies
-- [ ] <a id="topic-13-4-6"></a> **[13.4.6](#topic-13-4-6)** HTTP multiplexing
-- [ ] <a id="topic-13-4-7"></a> **[13.4.7](#topic-13-4-7)** Layered timeouts: connection, read, and total-request deadlines
+- [ ] <a id="topic-13-4-1"></a> **[13.4.1](#topic-13-4-1)** [DNS caching and TTL](QA-13.4.1-dns-caching-and-ttl.md#topic-13-4-1)
+- [ ] <a id="topic-13-4-2"></a> **[13.4.2](#topic-13-4-2)** [TCP establishment, retransmission, and flow control](QA-13.4.2-tcp-establishment-retransmission-and-flow-control.md#topic-13-4-2)
+- [ ] <a id="topic-13-4-3"></a> **[13.4.3](#topic-13-4-3)** [Connection reuse](QA-13.4.3-connection-reuse.md#topic-13-4-3)
+- [ ] <a id="topic-13-4-4"></a> **[13.4.4](#topic-13-4-4)** [TLS handshake and certificates](QA-13.4.4-tls-handshake-and-certificates.md#topic-13-4-4)
+- [ ] <a id="topic-13-4-5"></a> **[13.4.5](#topic-13-4-5)** [Proxies](QA-13.4.5-proxies.md#topic-13-4-5)
+- [ ] <a id="topic-13-4-6"></a> **[13.4.6](#topic-13-4-6)** [HTTP multiplexing](QA-13.4.6-http-multiplexing.md#topic-13-4-6)
+- [ ] <a id="topic-13-4-7"></a> **[13.4.7](#topic-13-4-7)** [Layered timeouts: connection, read, and total-request deadlines](QA-13.4.7-layered-timeouts-connection-read-and-total-request-deadlines.md#topic-13-4-7)
 
 <a id="topic-13-5"></a>
 
 ### 13.5 OS and networking drills
 
-- [ ] <a id="topic-13-5-1"></a> **[13.5.1](#topic-13-5-1)** Investigate a refused connection
-- [ ] <a id="topic-13-5-2"></a> **[13.5.2](#topic-13-5-2)** Investigate DNS failure
-- [ ] <a id="topic-13-5-3"></a> **[13.5.3](#topic-13-5-3)** Investigate exhausted file-descriptor limits
-- [ ] <a id="topic-13-5-4"></a> **[13.5.4](#topic-13-5-4)** Investigate a slow downstream
-- [ ] <a id="topic-13-5-5"></a> **[13.5.5](#topic-13-5-5)** Investigate an OOM kill
-- [ ] <a id="topic-13-5-6"></a> **[13.5.6](#topic-13-5-6)** Investigate shutdown during a request
-- [ ] <a id="topic-13-5-7"></a> **[13.5.7](#topic-13-5-7)** Use curl, process/socket inspection, logs, and traces to narrow the cause
+- [ ] <a id="topic-13-5-1"></a> **[13.5.1](#topic-13-5-1)** [Investigate a refused connection](QA-13.5.1-investigate-a-refused-connection.md#topic-13-5-1)
+- [ ] <a id="topic-13-5-2"></a> **[13.5.2](#topic-13-5-2)** [Investigate DNS failure](QA-13.5.2-investigate-dns-failure.md#topic-13-5-2)
+- [ ] <a id="topic-13-5-3"></a> **[13.5.3](#topic-13-5-3)** [Investigate exhausted file-descriptor limits](QA-13.5.3-investigate-exhausted-file-descriptor-limits.md#topic-13-5-3)
+- [ ] <a id="topic-13-5-4"></a> **[13.5.4](#topic-13-5-4)** [Investigate a slow downstream](QA-13.5.4-investigate-a-slow-downstream.md#topic-13-5-4)
+- [ ] <a id="topic-13-5-5"></a> **[13.5.5](#topic-13-5-5)** [Investigate an OOM kill](QA-13.5.5-investigate-an-oom-kill.md#topic-13-5-5)
+- [ ] <a id="topic-13-5-6"></a> **[13.5.6](#topic-13-5-6)** [Investigate shutdown during a request](QA-13.5.6-investigate-shutdown-during-a-request.md#topic-13-5-6)
+- [ ] <a id="topic-13-5-7"></a> **[13.5.7](#topic-13-5-7)** [Use curl, process/socket inspection, logs, and traces to narrow the cause](QA-13.5.7-use-curl-process-socket-inspection-logs-and-traces-to-narrow-the-cause.md#topic-13-5-7)
 
 <a id="chapter-14"></a>
 
@@ -1418,72 +1418,74 @@ Metadata: **P1**
 
 Metadata: **P1**
 
+Follow one freight order from submission through persistence, delivery, and recovery. The lessons use that order to show how to choose a test, verify an invariant, and evaluate a model proposal before it can trigger an action.
+
 <a id="topic-14-1"></a>
 
 ### 14.1 Test design
 
-- [ ] <a id="topic-14-1-1"></a> **[14.1.1](#topic-14-1-1)** Choose unit, integration, API, contract, end-to-end, and load tests by the risk being checked
-- [ ] <a id="topic-14-1-2"></a> **[14.1.2](#topic-14-1-2)** Define observable behavior
-- [ ] <a id="topic-14-1-3"></a> **[14.1.3](#topic-14-1-3)** Avoid tests that only mirror implementation
+- [ ] <a id="topic-14-1-1"></a> **[14.1.1](#topic-14-1-1)** [Choose unit, integration, API, contract, end-to-end, and load tests by the risk being checked](QA-14.1.1-choose-tests-by-the-risk-being-checked.md#topic-14-1-1)
+- [ ] <a id="topic-14-1-2"></a> **[14.1.2](#topic-14-1-2)** [Define observable behavior](QA-14.1.2-define-observable-behavior.md#topic-14-1-2)
+- [ ] <a id="topic-14-1-3"></a> **[14.1.3](#topic-14-1-3)** [Avoid tests that only mirror implementation](QA-14.1.3-avoid-tests-that-only-mirror-implementation.md#topic-14-1-3)
 
 <a id="topic-14-2"></a>
 
 ### 14.2 Tests with real dependencies
 
-- [ ] <a id="topic-14-2-1"></a> **[14.2.1](#topic-14-2-1)** Database-backed tests with migrations, constraints, and transactions
-- [ ] <a id="topic-14-2-2"></a> **[14.2.2](#topic-14-2-2)** Queue-worker integration tests
-- [ ] <a id="topic-14-2-3"></a> **[14.2.3](#topic-14-2-3)** Authorization matrices
-- [ ] <a id="topic-14-2-4"></a> **[14.2.4](#topic-14-2-4)** Deterministic setup and cleanup
-- [ ] <a id="topic-14-2-5"></a> **[14.2.5](#topic-14-2-5)** Isolated parallel test execution
+- [ ] <a id="topic-14-2-1"></a> **[14.2.1](#topic-14-2-1)** [Database-backed tests with migrations, constraints, and transactions](QA-14.2.1-database-backed-tests-with-migrations-constraints-and-transactions.md#topic-14-2-1)
+- [ ] <a id="topic-14-2-2"></a> **[14.2.2](#topic-14-2-2)** [Queue-worker integration tests](QA-14.2.2-queue-worker-integration-tests.md#topic-14-2-2)
+- [ ] <a id="topic-14-2-3"></a> **[14.2.3](#topic-14-2-3)** [Authorization matrices](QA-14.2.3-authorization-matrices.md#topic-14-2-3)
+- [ ] <a id="topic-14-2-4"></a> **[14.2.4](#topic-14-2-4)** [Deterministic setup and cleanup](QA-14.2.4-deterministic-setup-and-cleanup.md#topic-14-2-4)
+- [ ] <a id="topic-14-2-5"></a> **[14.2.5](#topic-14-2-5)** [Isolated parallel test execution](QA-14.2.5-isolated-parallel-test-execution.md#topic-14-2-5)
 
 <a id="topic-14-3"></a>
 
 ### 14.3 Failure and concurrency tests
 
-- [ ] <a id="topic-14-3-1"></a> **[14.3.1](#topic-14-3-1)** Duplicate requests and competing writes
-- [ ] <a id="topic-14-3-2"></a> **[14.3.2](#topic-14-3-2)** Delayed and out-of-order events
-- [ ] <a id="topic-14-3-3"></a> **[14.3.3](#topic-14-3-3)** Crash boundaries
-- [ ] <a id="topic-14-3-4"></a> **[14.3.4](#topic-14-3-4)** Cancellation
-- [ ] <a id="topic-14-3-5"></a> **[14.3.5](#topic-14-3-5)** Partial failures and dependency outages
-- [ ] <a id="topic-14-3-6"></a> **[14.3.6](#topic-14-3-6)** Replay
+- [ ] <a id="topic-14-3-1"></a> **[14.3.1](#topic-14-3-1)** [Duplicate requests and competing writes](QA-14.3.1-duplicate-requests-and-competing-writes.md#topic-14-3-1)
+- [ ] <a id="topic-14-3-2"></a> **[14.3.2](#topic-14-3-2)** [Delayed and out-of-order events](QA-14.3.2-delayed-and-out-of-order-events.md#topic-14-3-2)
+- [ ] <a id="topic-14-3-3"></a> **[14.3.3](#topic-14-3-3)** [Crash boundaries](QA-14.3.3-crash-boundaries.md#topic-14-3-3)
+- [ ] <a id="topic-14-3-4"></a> **[14.3.4](#topic-14-3-4)** [Cancellation](QA-14.3.4-cancellation.md#topic-14-3-4)
+- [ ] <a id="topic-14-3-5"></a> **[14.3.5](#topic-14-3-5)** [Partial failures and dependency outages](QA-14.3.5-partial-failures-and-dependency-outages.md#topic-14-3-5)
+- [ ] <a id="topic-14-3-6"></a> **[14.3.6](#topic-14-3-6)** [Replay](QA-14.3.6-replay.md#topic-14-3-6)
 
 <a id="topic-14-4"></a>
 
 ### 14.4 Mocking boundaries and reliability
 
-- [ ] <a id="topic-14-4-1"></a> **[14.4.1](#topic-14-4-1)** Stubs vs mocks vs fakes
-- [ ] <a id="topic-14-4-2"></a> **[14.4.2](#topic-14-4-2)** Use real dependencies where semantics matter
-- [ ] <a id="topic-14-4-3"></a> **[14.4.3](#topic-14-4-3)** Detect flaky timing assumptions
-- [ ] <a id="topic-14-4-4"></a> **[14.4.4](#topic-14-4-4)** Test cleanup and resource leaks
+- [ ] <a id="topic-14-4-1"></a> **[14.4.1](#topic-14-4-1)** [Stubs vs mocks vs fakes](QA-14.4.1-stubs-vs-mocks-vs-fakes.md#topic-14-4-1)
+- [ ] <a id="topic-14-4-2"></a> **[14.4.2](#topic-14-4-2)** [Use real dependencies where semantics matter](QA-14.4.2-use-real-dependencies-where-semantics-matter.md#topic-14-4-2)
+- [ ] <a id="topic-14-4-3"></a> **[14.4.3](#topic-14-4-3)** [Detect flaky timing assumptions](QA-14.4.3-detect-flaky-timing-assumptions.md#topic-14-4-3)
+- [ ] <a id="topic-14-4-4"></a> **[14.4.4](#topic-14-4-4)** [Test cleanup and resource leaks](QA-14.4.4-test-cleanup-and-resource-leaks.md#topic-14-4-4)
 
 <a id="topic-14-5"></a>
 
 ### 14.5 Property-based and state-machine testing
 
-- [ ] <a id="topic-14-5-1"></a> **[14.5.1](#topic-14-5-1)** Express no-negative-inventory invariants
-- [ ] <a id="topic-14-5-2"></a> **[14.5.2](#topic-14-5-2)** Express no-duplicate-charge invariants
-- [ ] <a id="topic-14-5-3"></a> **[14.5.3](#topic-14-5-3)** Express balanced-ledger invariants
-- [ ] <a id="topic-14-5-4"></a> **[14.5.4](#topic-14-5-4)** Generate operation sequences
-- [ ] <a id="topic-14-5-5"></a> **[14.5.5](#topic-14-5-5)** Explain counterexamples
+- [ ] <a id="topic-14-5-1"></a> **[14.5.1](#topic-14-5-1)** [Express no-negative-inventory invariants](QA-14.5.1-express-no-negative-inventory-invariants.md#topic-14-5-1)
+- [ ] <a id="topic-14-5-2"></a> **[14.5.2](#topic-14-5-2)** [Express no-duplicate-charge invariants](QA-14.5.2-express-no-duplicate-charge-invariants.md#topic-14-5-2)
+- [ ] <a id="topic-14-5-3"></a> **[14.5.3](#topic-14-5-3)** [Express balanced-ledger invariants](QA-14.5.3-express-balanced-ledger-invariants.md#topic-14-5-3)
+- [ ] <a id="topic-14-5-4"></a> **[14.5.4](#topic-14-5-4)** [Generate operation sequences](QA-14.5.4-generate-operation-sequences.md#topic-14-5-4)
+- [ ] <a id="topic-14-5-5"></a> **[14.5.5](#topic-14-5-5)** [Explain counterexamples](QA-14.5.5-explain-counterexamples.md#topic-14-5-5)
 
 <a id="topic-14-6"></a>
 
 ### 14.6 GenAI test layers
 
-- [ ] <a id="topic-14-6-1"></a> **[14.6.1](#topic-14-6-1)** Deterministic orchestration, authorization, and schema checks
-- [ ] <a id="topic-14-6-2"></a> **[14.6.2](#topic-14-6-2)** Provider contract tests
-- [ ] <a id="topic-14-6-3"></a> **[14.6.3](#topic-14-6-3)** Dataset-based quality evaluation
-- [ ] <a id="topic-14-6-4"></a> **[14.6.4](#topic-14-6-4)** Adversarial tests
-- [ ] <a id="topic-14-6-5"></a> **[14.6.5](#topic-14-6-5)** Track stochastic variability separately from application correctness
+- [ ] <a id="topic-14-6-1"></a> **[14.6.1](#topic-14-6-1)** [Deterministic orchestration, authorization, and schema checks](QA-14.6.1-deterministic-orchestration-authorization-and-schema-checks.md#topic-14-6-1)
+- [ ] <a id="topic-14-6-2"></a> **[14.6.2](#topic-14-6-2)** [Provider contract tests](QA-14.6.2-provider-contract-tests.md#topic-14-6-2)
+- [ ] <a id="topic-14-6-3"></a> **[14.6.3](#topic-14-6-3)** [Dataset-based quality evaluation](QA-14.6.3-dataset-based-quality-evaluation.md#topic-14-6-3)
+- [ ] <a id="topic-14-6-4"></a> **[14.6.4](#topic-14-6-4)** [Adversarial tests](QA-14.6.4-adversarial-tests.md#topic-14-6-4)
+- [ ] <a id="topic-14-6-5"></a> **[14.6.5](#topic-14-6-5)** [Track stochastic variability separately from application correctness](QA-14.6.5-track-stochastic-variability-separately-from-application-correctness.md#topic-14-6-5)
 
 <a id="topic-14-7"></a>
 
 ### 14.7 Drills
 
-- [ ] <a id="topic-14-7-1"></a> **[14.7.1](#topic-14-7-1)** prove concurrent retries create one logical order
-- [ ] <a id="topic-14-7-2"></a> **[14.7.2](#topic-14-7-2)** expose a tenant-authorization bug
-- [ ] <a id="topic-14-7-3"></a> **[14.7.3](#topic-14-7-3)** verify a worker crash does not lose accepted work or silently duplicate an external action
-- [ ] <a id="topic-14-7-4"></a> **[14.7.4](#topic-14-7-4)** state unresolved external guarantees explicitly
+- [ ] <a id="topic-14-7-1"></a> **[14.7.1](#topic-14-7-1)** [prove concurrent retries create one logical order](QA-14.7.1-prove-concurrent-retries-create-one-logical-order.md#topic-14-7-1)
+- [ ] <a id="topic-14-7-2"></a> **[14.7.2](#topic-14-7-2)** [expose a tenant-authorization bug](QA-14.7.2-expose-a-tenant-authorization-bug.md#topic-14-7-2)
+- [ ] <a id="topic-14-7-3"></a> **[14.7.3](#topic-14-7-3)** [verify a worker crash does not lose accepted work or silently duplicate an external action](QA-14.7.3-verify-a-worker-crash-does-not-lose-accepted-work-or-silently-duplicate-an-external-action.md#topic-14-7-3)
+- [ ] <a id="topic-14-7-4"></a> **[14.7.4](#topic-14-7-4)** [state unresolved external guarantees explicitly](QA-14.7.4-state-unresolved-external-guarantees-explicitly.md#topic-14-7-4)
 
 <a id="chapter-15"></a>
 
@@ -1491,70 +1493,72 @@ Metadata: **P1**
 
 Metadata: **P1**
 
+Measure the freight path through a morning rush. Follow queueing and stage timing to make one capacity change, then test where the service saturates again and apply the same reasoning to model-assisted invoice review.
+
 <a id="topic-15-1"></a>
 
 ### 15.1 Performance measurement
 
-- [ ] <a id="topic-15-1-1"></a> **[15.1.1](#topic-15-1-1)** Define workload, payload distribution, concurrency, and arrival rate
-- [ ] <a id="topic-15-1-2"></a> **[15.1.2](#topic-15-1-2)** Define warm/cold state, environment, and service objective before benchmarking
-- [ ] <a id="topic-15-1-3"></a> **[15.1.3](#topic-15-1-3)** Distinguish throughput, response time, and queue wait
+- [ ] <a id="topic-15-1-1"></a> **[15.1.1](#topic-15-1-1)** [Define workload, payload distribution, concurrency, and arrival rate](QA-15.1.1-define-workload-payload-distribution-concurrency-and-arrival-rate.md#topic-15-1-1)
+- [ ] <a id="topic-15-1-2"></a> **[15.1.2](#topic-15-1-2)** [Define warm/cold state, environment, and service objective before benchmarking](QA-15.1.2-define-warm-cold-state-environment-and-service-objective-before-benchmarking.md#topic-15-1-2)
+- [ ] <a id="topic-15-1-3"></a> **[15.1.3](#topic-15-1-3)** [Distinguish throughput, response time, and queue wait](QA-15.1.3-distinguish-throughput-response-time-and-queue-wait.md#topic-15-1-3)
 
 <a id="topic-15-2"></a>
 
 ### 15.2 Profiling
 
-- [ ] <a id="topic-15-2-1"></a> **[15.2.1](#topic-15-2-1)** CPU vs wall-clock time
-- [ ] <a id="topic-15-2-2"></a> **[15.2.2](#topic-15-2-2)** Allocation and memory growth
-- [ ] <a id="topic-15-2-3"></a> **[15.2.3](#topic-15-2-3)** Event-loop blocking
-- [ ] <a id="topic-15-2-4"></a> **[15.2.4](#topic-15-2-4)** Database query plans
-- [ ] <a id="topic-15-2-5"></a> **[15.2.5](#topic-15-2-5)** Connection pools
-- [ ] <a id="topic-15-2-6"></a> **[15.2.6](#topic-15-2-6)** Downstream spans
-- [ ] <a id="topic-15-2-7"></a> **[15.2.7](#topic-15-2-7)** Serialization overhead
-- [ ] <a id="topic-15-2-8"></a> **[15.2.8](#topic-15-2-8)** Profile before optimizing
+- [ ] <a id="topic-15-2-1"></a> **[15.2.1](#topic-15-2-1)** [CPU vs wall-clock time](QA-15.2.1-cpu-vs-wall-clock-time.md#topic-15-2-1)
+- [ ] <a id="topic-15-2-2"></a> **[15.2.2](#topic-15-2-2)** [Allocation and memory growth](QA-15.2.2-allocation-and-memory-growth.md#topic-15-2-2)
+- [ ] <a id="topic-15-2-3"></a> **[15.2.3](#topic-15-2-3)** [Event-loop blocking](QA-15.2.3-event-loop-blocking.md#topic-15-2-3)
+- [ ] <a id="topic-15-2-4"></a> **[15.2.4](#topic-15-2-4)** [Database query plans](QA-15.2.4-database-query-plans.md#topic-15-2-4)
+- [ ] <a id="topic-15-2-5"></a> **[15.2.5](#topic-15-2-5)** [Connection pools](QA-15.2.5-connection-pools.md#topic-15-2-5)
+- [ ] <a id="topic-15-2-6"></a> **[15.2.6](#topic-15-2-6)** [Downstream spans](QA-15.2.6-downstream-spans.md#topic-15-2-6)
+- [ ] <a id="topic-15-2-7"></a> **[15.2.7](#topic-15-2-7)** [Serialization overhead](QA-15.2.7-serialization-overhead.md#topic-15-2-7)
+- [ ] <a id="topic-15-2-8"></a> **[15.2.8](#topic-15-2-8)** [Profile before optimizing](QA-15.2.8-profile-before-optimizing.md#topic-15-2-8)
 
 <a id="topic-15-3"></a>
 
 ### 15.3 Load behavior
 
-- [ ] <a id="topic-15-3-1"></a> **[15.3.1](#topic-15-3-1)** Little's law under its assumptions
-- [ ] <a id="topic-15-3-2"></a> **[15.3.2](#topic-15-3-2)** Utilization and queueing
-- [ ] <a id="topic-15-3-3"></a> **[15.3.3](#topic-15-3-3)** Saturation
-- [ ] <a id="topic-15-3-4"></a> **[15.3.4](#topic-15-3-4)** Bottleneck migration
-- [ ] <a id="topic-15-3-5"></a> **[15.3.5](#topic-15-3-5)** Retry amplification
-- [ ] <a id="topic-15-3-6"></a> **[15.3.6](#topic-15-3-6)** Coordinated omission
-- [ ] <a id="topic-15-3-7"></a> **[15.3.7](#topic-15-3-7)** Overload protection
+- [ ] <a id="topic-15-3-1"></a> **[15.3.1](#topic-15-3-1)** [Little's law under its assumptions](QA-15.3.1-little-s-law-under-its-assumptions.md#topic-15-3-1)
+- [ ] <a id="topic-15-3-2"></a> **[15.3.2](#topic-15-3-2)** [Utilization and queueing](QA-15.3.2-utilization-and-queueing.md#topic-15-3-2)
+- [ ] <a id="topic-15-3-3"></a> **[15.3.3](#topic-15-3-3)** [Saturation](QA-15.3.3-saturation.md#topic-15-3-3)
+- [ ] <a id="topic-15-3-4"></a> **[15.3.4](#topic-15-3-4)** [Bottleneck migration](QA-15.3.4-bottleneck-migration.md#topic-15-3-4)
+- [ ] <a id="topic-15-3-5"></a> **[15.3.5](#topic-15-3-5)** [Retry amplification](QA-15.3.5-retry-amplification.md#topic-15-3-5)
+- [ ] <a id="topic-15-3-6"></a> **[15.3.6](#topic-15-3-6)** [Coordinated omission](QA-15.3.6-coordinated-omission.md#topic-15-3-6)
+- [ ] <a id="topic-15-3-7"></a> **[15.3.7](#topic-15-3-7)** [Overload protection](QA-15.3.7-overload-protection.md#topic-15-3-7)
 
 <a id="topic-15-4"></a>
 
 ### 15.4 Capacity controls
 
-- [ ] <a id="topic-15-4-1"></a> **[15.4.1](#topic-15-4-1)** Bounded queues and concurrency
-- [ ] <a id="topic-15-4-2"></a> **[15.4.2](#topic-15-4-2)** Backpressure
-- [ ] <a id="topic-15-4-3"></a> **[15.4.3](#topic-15-4-3)** Admission control
-- [ ] <a id="topic-15-4-4"></a> **[15.4.4](#topic-15-4-4)** Per-tenant fairness and quotas
-- [ ] <a id="topic-15-4-5"></a> **[15.4.5](#topic-15-4-5)** Load shedding
-- [ ] <a id="topic-15-4-6"></a> **[15.4.6](#topic-15-4-6)** Autoscaling limits
-- [ ] <a id="topic-15-4-7"></a> **[15.4.7](#topic-15-4-7)** Show behavior when dependencies cannot keep up
+- [ ] <a id="topic-15-4-1"></a> **[15.4.1](#topic-15-4-1)** [Bounded queues and concurrency](QA-15.4.1-bounded-queues-and-concurrency.md#topic-15-4-1)
+- [ ] <a id="topic-15-4-2"></a> **[15.4.2](#topic-15-4-2)** [Backpressure](QA-15.4.2-backpressure.md#topic-15-4-2)
+- [ ] <a id="topic-15-4-3"></a> **[15.4.3](#topic-15-4-3)** [Admission control](QA-15.4.3-admission-control.md#topic-15-4-3)
+- [ ] <a id="topic-15-4-4"></a> **[15.4.4](#topic-15-4-4)** [Per-tenant fairness and quotas](QA-15.4.4-per-tenant-fairness-and-quotas.md#topic-15-4-4)
+- [ ] <a id="topic-15-4-5"></a> **[15.4.5](#topic-15-4-5)** [Load shedding](QA-15.4.5-load-shedding.md#topic-15-4-5)
+- [ ] <a id="topic-15-4-6"></a> **[15.4.6](#topic-15-4-6)** [Autoscaling limits](QA-15.4.6-autoscaling-limits.md#topic-15-4-6)
+- [ ] <a id="topic-15-4-7"></a> **[15.4.7](#topic-15-4-7)** [Show behavior when dependencies cannot keep up](QA-15.4.7-show-behavior-when-dependencies-cannot-keep-up.md#topic-15-4-7)
 
 <a id="topic-15-5"></a>
 
 ### 15.5 GenAI performance
 
-- [ ] <a id="topic-15-5-1"></a> **[15.5.1](#topic-15-5-1)** Time to first token
-- [ ] <a id="topic-15-5-2"></a> **[15.5.2](#topic-15-5-2)** Inter-token latency
-- [ ] <a id="topic-15-5-3"></a> **[15.5.3](#topic-15-5-3)** Total task latency
-- [ ] <a id="topic-15-5-4"></a> **[15.5.4](#topic-15-5-4)** Retrieval, reranker, and tool time
-- [ ] <a id="topic-15-5-5"></a> **[15.5.5](#topic-15-5-5)** Token throughput
-- [ ] <a id="topic-15-5-6"></a> **[15.5.6](#topic-15-5-6)** Concurrent sessions
-- [ ] <a id="topic-15-5-7"></a> **[15.5.7](#topic-15-5-7)** Cancellation waste
-- [ ] <a id="topic-15-5-8"></a> **[15.5.8](#topic-15-5-8)** Evaluate quality and cost with performance
+- [ ] <a id="topic-15-5-1"></a> **[15.5.1](#topic-15-5-1)** [Time to first token](QA-15.5.1-time-to-first-token.md#topic-15-5-1)
+- [ ] <a id="topic-15-5-2"></a> **[15.5.2](#topic-15-5-2)** [Inter-token latency](QA-15.5.2-inter-token-latency.md#topic-15-5-2)
+- [ ] <a id="topic-15-5-3"></a> **[15.5.3](#topic-15-5-3)** [Total task latency](QA-15.5.3-total-task-latency.md#topic-15-5-3)
+- [ ] <a id="topic-15-5-4"></a> **[15.5.4](#topic-15-5-4)** [Retrieval, reranker, and tool time](QA-15.5.4-retrieval-reranker-and-tool-time.md#topic-15-5-4)
+- [ ] <a id="topic-15-5-5"></a> **[15.5.5](#topic-15-5-5)** [Token throughput](QA-15.5.5-token-throughput.md#topic-15-5-5)
+- [ ] <a id="topic-15-5-6"></a> **[15.5.6](#topic-15-5-6)** [Concurrent sessions](QA-15.5.6-concurrent-sessions.md#topic-15-5-6)
+- [ ] <a id="topic-15-5-7"></a> **[15.5.7](#topic-15-5-7)** [Cancellation waste](QA-15.5.7-cancellation-waste.md#topic-15-5-7)
+- [ ] <a id="topic-15-5-8"></a> **[15.5.8](#topic-15-5-8)** [Evaluate quality and cost with performance](QA-15.5.8-evaluate-quality-and-cost-with-performance.md#topic-15-5-8)
 
 <a id="topic-15-6"></a>
 
 ### 15.6 Drill
 
-- [ ] <a id="topic-15-6-1"></a> **[15.6.1](#topic-15-6-1)** publish a reproducible baseline, locate one bottleneck, make one justified change, and compare throughput, p95/p99, error rate, resource use, quality, and cost
-- [ ] <a id="topic-15-6-2"></a> **[15.6.2](#topic-15-6-2)** identify the next saturation point
+- [ ] <a id="topic-15-6-1"></a> **[15.6.1](#topic-15-6-1)** [publish a reproducible baseline, locate one bottleneck, make one justified change, and compare throughput, p95/p99, error rate, resource use, quality, and cost](QA-15.6.1-publish-a-reproducible-baseline-and-compare-one-change.md#topic-15-6-1)
+- [ ] <a id="topic-15-6-2"></a> **[15.6.2](#topic-15-6-2)** [identify the next saturation point](QA-15.6.2-identify-the-next-saturation-point.md#topic-15-6-2)
 
 <a id="chapter-16"></a>
 
@@ -1562,82 +1566,84 @@ Metadata: **P1**
 
 Metadata: **P0/P1**
 
+Take an unfamiliar freight repository from a reproducible bug to a reviewed feature release. Use the same change to practice design judgment, cross-version compatibility, recovery, and a clear handoff.
+
 <a id="topic-16-1"></a>
 
 ### 16.1 Working in an unfamiliar codebase
 
-- [ ] <a id="topic-16-1-1"></a> **[16.1.1](#topic-16-1-1)** Set up an existing project
-- [ ] <a id="topic-16-1-2"></a> **[16.1.2](#topic-16-1-2)** Trace a request or job through its layers
-- [ ] <a id="topic-16-1-3"></a> **[16.1.3](#topic-16-1-3)** Inspect history and tests
-- [ ] <a id="topic-16-1-4"></a> **[16.1.4](#topic-16-1-4)** Reproduce a bug
-- [ ] <a id="topic-16-1-5"></a> **[16.1.5](#topic-16-1-5)** Make a narrow compatibility-preserving fix
+- [ ] <a id="topic-16-1-1"></a> **[16.1.1](#topic-16-1-1)** [Set up an existing project](QA-16.1.1-set-up-an-existing-project.md#topic-16-1-1)
+- [ ] <a id="topic-16-1-2"></a> **[16.1.2](#topic-16-1-2)** [Trace a request or job through its layers](QA-16.1.2-trace-a-request-or-job-through-its-layers.md#topic-16-1-2)
+- [ ] <a id="topic-16-1-3"></a> **[16.1.3](#topic-16-1-3)** [Inspect history and tests](QA-16.1.3-inspect-history-and-tests.md#topic-16-1-3)
+- [ ] <a id="topic-16-1-4"></a> **[16.1.4](#topic-16-1-4)** [Reproduce a bug](QA-16.1.4-reproduce-a-bug.md#topic-16-1-4)
+- [ ] <a id="topic-16-1-5"></a> **[16.1.5](#topic-16-1-5)** [Make a narrow compatibility-preserving fix](QA-16.1.5-make-a-narrow-compatibility-preserving-fix.md#topic-16-1-5)
 
 <a id="topic-16-2"></a>
 
 ### 16.2 Maintainable design
 
-- [ ] <a id="topic-16-2-1"></a> **[16.2.1](#topic-16-2-1)** Cohesive modules and domain boundaries
-- [ ] <a id="topic-16-2-2"></a> **[16.2.2](#topic-16-2-2)** Dependency direction
-- [ ] <a id="topic-16-2-3"></a> **[16.2.3](#topic-16-2-3)** Explicit interfaces
-- [ ] <a id="topic-16-2-4"></a> **[16.2.4](#topic-16-2-4)** Error handling
-- [ ] <a id="topic-16-2-5"></a> **[16.2.5](#topic-16-2-5)** Incremental refactoring
-- [ ] <a id="topic-16-2-6"></a> **[16.2.6](#topic-16-2-6)** Useful abstraction vs speculative generality
+- [ ] <a id="topic-16-2-1"></a> **[16.2.1](#topic-16-2-1)** [Cohesive modules and domain boundaries](QA-16.2.1-cohesive-modules-and-domain-boundaries.md#topic-16-2-1)
+- [ ] <a id="topic-16-2-2"></a> **[16.2.2](#topic-16-2-2)** [Dependency direction](QA-16.2.2-dependency-direction.md#topic-16-2-2)
+- [ ] <a id="topic-16-2-3"></a> **[16.2.3](#topic-16-2-3)** [Explicit interfaces](QA-16.2.3-explicit-interfaces.md#topic-16-2-3)
+- [ ] <a id="topic-16-2-4"></a> **[16.2.4](#topic-16-2-4)** [Error handling](QA-16.2.4-error-handling.md#topic-16-2-4)
+- [ ] <a id="topic-16-2-5"></a> **[16.2.5](#topic-16-2-5)** [Incremental refactoring](QA-16.2.5-incremental-refactoring.md#topic-16-2-5)
+- [ ] <a id="topic-16-2-6"></a> **[16.2.6](#topic-16-2-6)** [Useful abstraction vs speculative generality](QA-16.2.6-useful-abstraction-vs-speculative-generality.md#topic-16-2-6)
 
 <a id="topic-16-3"></a>
 
 ### 16.3 Design proposals
 
-- [ ] <a id="topic-16-3-1"></a> **[16.3.1](#topic-16-3-1)** User problem, requirements, and invariants
-- [ ] <a id="topic-16-3-2"></a> **[16.3.2](#topic-16-3-2)** Assumptions and options
-- [ ] <a id="topic-16-3-3"></a> **[16.3.3](#topic-16-3-3)** Decision and rationale
-- [ ] <a id="topic-16-3-4"></a> **[16.3.4](#topic-16-3-4)** Rollout and migration
-- [ ] <a id="topic-16-3-5"></a> **[16.3.5](#topic-16-3-5)** Observability and cost
-- [ ] <a id="topic-16-3-6"></a> **[16.3.6](#topic-16-3-6)** Risks and unresolved questions
-- [ ] <a id="topic-16-3-7"></a> **[16.3.7](#topic-16-3-7)** Why a simpler option is sufficient or insufficient
+- [ ] <a id="topic-16-3-1"></a> **[16.3.1](#topic-16-3-1)** [User problem, requirements, and invariants](QA-16.3.1-user-problem-requirements-and-invariants.md#topic-16-3-1)
+- [ ] <a id="topic-16-3-2"></a> **[16.3.2](#topic-16-3-2)** [Assumptions and options](QA-16.3.2-assumptions-and-options.md#topic-16-3-2)
+- [ ] <a id="topic-16-3-3"></a> **[16.3.3](#topic-16-3-3)** [Decision and rationale](QA-16.3.3-decision-and-rationale.md#topic-16-3-3)
+- [ ] <a id="topic-16-3-4"></a> **[16.3.4](#topic-16-3-4)** [Rollout and migration](QA-16.3.4-rollout-and-migration.md#topic-16-3-4)
+- [ ] <a id="topic-16-3-5"></a> **[16.3.5](#topic-16-3-5)** [Observability and cost](QA-16.3.5-observability-and-cost.md#topic-16-3-5)
+- [ ] <a id="topic-16-3-6"></a> **[16.3.6](#topic-16-3-6)** [Risks and unresolved questions](QA-16.3.6-risks-and-unresolved-questions.md#topic-16-3-6)
+- [ ] <a id="topic-16-3-7"></a> **[16.3.7](#topic-16-3-7)** [Why a simpler option is sufficient or insufficient](QA-16.3.7-why-a-simpler-option-is-sufficient-or-insufficient.md#topic-16-3-7)
 
 <a id="topic-16-4"></a>
 
 ### 16.4 Collaboration
 
-- [ ] <a id="topic-16-4-1"></a> **[16.4.1](#topic-16-4-1)** Readable pull requests
-- [ ] <a id="topic-16-4-2"></a> **[16.4.2](#topic-16-4-2)** Substantive code review
-- [ ] <a id="topic-16-4-3"></a> **[16.4.3](#topic-16-4-3)** API and schema contracts
-- [ ] <a id="topic-16-4-4"></a> **[16.4.4](#topic-16-4-4)** Version compatibility
-- [ ] <a id="topic-16-4-5"></a> **[16.4.5](#topic-16-4-5)** Git conflicts, reverts, and bisect
-- [ ] <a id="topic-16-4-6"></a> **[16.4.6](#topic-16-4-6)** Dependency upgrades
-- [ ] <a id="topic-16-4-7"></a> **[16.4.7](#topic-16-4-7)** Communicate blockers early
+- [ ] <a id="topic-16-4-1"></a> **[16.4.1](#topic-16-4-1)** [Readable pull requests](QA-16.4.1-readable-pull-requests.md#topic-16-4-1)
+- [ ] <a id="topic-16-4-2"></a> **[16.4.2](#topic-16-4-2)** [Substantive code review](QA-16.4.2-substantive-code-review.md#topic-16-4-2)
+- [ ] <a id="topic-16-4-3"></a> **[16.4.3](#topic-16-4-3)** [API and schema contracts](QA-16.4.3-api-and-schema-contracts.md#topic-16-4-3)
+- [ ] <a id="topic-16-4-4"></a> **[16.4.4](#topic-16-4-4)** [Version compatibility](QA-16.4.4-version-compatibility.md#topic-16-4-4)
+- [ ] <a id="topic-16-4-5"></a> **[16.4.5](#topic-16-4-5)** [Git conflicts, reverts, and bisect](QA-16.4.5-git-conflicts-reverts-and-bisect.md#topic-16-4-5)
+- [ ] <a id="topic-16-4-6"></a> **[16.4.6](#topic-16-4-6)** [Dependency upgrades](QA-16.4.6-dependency-upgrades.md#topic-16-4-6)
+- [ ] <a id="topic-16-4-7"></a> **[16.4.7](#topic-16-4-7)** [Communicate blockers early](QA-16.4.7-communicate-blockers-early.md#topic-16-4-7)
 
 <a id="topic-16-5"></a>
 
 ### 16.5 Speaking and interview reasoning
 
-- [ ] <a id="topic-16-5-1"></a> **[16.5.1](#topic-16-5-1)** Concise headline → reasoning/evidence → trade-off
-- [ ] <a id="topic-16-5-2"></a> **[16.5.2](#topic-16-5-2)** Ask clarifying questions
-- [ ] <a id="topic-16-5-3"></a> **[16.5.3](#topic-16-5-3)** Think aloud
-- [ ] <a id="topic-16-5-4"></a> **[16.5.4](#topic-16-5-4)** Recover from a blank
-- [ ] <a id="topic-16-5-5"></a> **[16.5.5](#topic-16-5-5)** Distinguish what you know from what you would investigate
-- [ ] <a id="topic-16-5-6"></a> **[16.5.6](#topic-16-5-6)** Use recorded explanations and realistic mocks to identify conditions affecting fluency
+- [ ] <a id="topic-16-5-1"></a> **[16.5.1](#topic-16-5-1)** [Concise headline → reasoning/evidence → trade-off](QA-16.5.1-concise-headline-reasoning-evidence-trade-off.md#topic-16-5-1)
+- [ ] <a id="topic-16-5-2"></a> **[16.5.2](#topic-16-5-2)** [Ask clarifying questions](QA-16.5.2-ask-clarifying-questions.md#topic-16-5-2)
+- [ ] <a id="topic-16-5-3"></a> **[16.5.3](#topic-16-5-3)** [Think aloud](QA-16.5.3-think-aloud.md#topic-16-5-3)
+- [ ] <a id="topic-16-5-4"></a> **[16.5.4](#topic-16-5-4)** [Recover from a blank](QA-16.5.4-recover-from-a-blank.md#topic-16-5-4)
+- [ ] <a id="topic-16-5-5"></a> **[16.5.5](#topic-16-5-5)** [Distinguish what you know from what you would investigate](QA-16.5.5-distinguish-what-you-know-from-what-you-would-investigate.md#topic-16-5-5)
+- [ ] <a id="topic-16-5-6"></a> **[16.5.6](#topic-16-5-6)** [Use recorded explanations and realistic mocks to identify conditions affecting fluency](QA-16.5.6-use-recorded-explanations-and-realistic-mocks-to-identify-conditions-affecting-fluency.md#topic-16-5-6)
 
 <a id="topic-16-6"></a>
 
 ### 16.6 Ownership under ambiguity
 
-- [ ] <a id="topic-16-6-1"></a> **[16.6.1](#topic-16-6-1)** Decompose a feature
-- [ ] <a id="topic-16-6-2"></a> **[16.6.2](#topic-16-6-2)** Identify risky assumptions and dependencies
-- [ ] <a id="topic-16-6-3"></a> **[16.6.3](#topic-16-6-3)** Estimate with uncertainty
-- [ ] <a id="topic-16-6-4"></a> **[16.6.4](#topic-16-6-4)** Negotiate scope
-- [ ] <a id="topic-16-6-5"></a> **[16.6.5](#topic-16-6-5)** Communicate incident status: impact, mitigation, and next update
+- [ ] <a id="topic-16-6-1"></a> **[16.6.1](#topic-16-6-1)** [Decompose a feature](QA-16.6.1-decompose-a-feature.md#topic-16-6-1)
+- [ ] <a id="topic-16-6-2"></a> **[16.6.2](#topic-16-6-2)** [Identify risky assumptions and dependencies](QA-16.6.2-identify-risky-assumptions-and-dependencies.md#topic-16-6-2)
+- [ ] <a id="topic-16-6-3"></a> **[16.6.3](#topic-16-6-3)** [Estimate with uncertainty](QA-16.6.3-estimate-with-uncertainty.md#topic-16-6-3)
+- [ ] <a id="topic-16-6-4"></a> **[16.6.4](#topic-16-6-4)** [Negotiate scope](QA-16.6.4-negotiate-scope.md#topic-16-6-4)
+- [ ] <a id="topic-16-6-5"></a> **[16.6.5](#topic-16-6-5)** [Communicate incident status: impact, mitigation, and next update](QA-16.6.5-communicate-incident-status-impact-mitigation-and-next-update.md#topic-16-6-5)
 
 <a id="topic-16-7"></a>
 
 ### 16.7 Feature-delivery drill in an unfamiliar repository
 
-- [ ] <a id="topic-16-7-1"></a> **[16.7.1](#topic-16-7-1)** Write a short design note
-- [ ] <a id="topic-16-7-2"></a> **[16.7.2](#topic-16-7-2)** Implement the feature with targeted tests
-- [ ] <a id="topic-16-7-3"></a> **[16.7.3](#topic-16-7-3)** Explain migration and compatibility decisions
-- [ ] <a id="topic-16-7-4"></a> **[16.7.4](#topic-16-7-4)** Produce a reviewable diff
-- [ ] <a id="topic-16-7-5"></a> **[16.7.5](#topic-16-7-5)** Provide deployment and recovery instructions
-- [ ] <a id="topic-16-7-6"></a> **[16.7.6](#topic-16-7-6)** Explain the change to another engineer
+- [ ] <a id="topic-16-7-1"></a> **[16.7.1](#topic-16-7-1)** [Write a short design note](QA-16.7.1-write-a-short-design-note.md#topic-16-7-1)
+- [ ] <a id="topic-16-7-2"></a> **[16.7.2](#topic-16-7-2)** [Implement the feature with targeted tests](QA-16.7.2-implement-the-feature-with-targeted-tests.md#topic-16-7-2)
+- [ ] <a id="topic-16-7-3"></a> **[16.7.3](#topic-16-7-3)** [Explain migration and compatibility decisions](QA-16.7.3-explain-migration-and-compatibility-decisions.md#topic-16-7-3)
+- [ ] <a id="topic-16-7-4"></a> **[16.7.4](#topic-16-7-4)** [Produce a reviewable diff](QA-16.7.4-produce-a-reviewable-diff.md#topic-16-7-4)
+- [ ] <a id="topic-16-7-5"></a> **[16.7.5](#topic-16-7-5)** [Provide deployment and recovery instructions](QA-16.7.5-provide-deployment-and-recovery-instructions.md#topic-16-7-5)
+- [ ] <a id="topic-16-7-6"></a> **[16.7.6](#topic-16-7-6)** [Explain the change to another engineer](QA-16.7.6-explain-the-change-to-another-engineer.md#topic-16-7-6)
 
 <a id="chapter-17"></a>
 

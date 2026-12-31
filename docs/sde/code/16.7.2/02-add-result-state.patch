@@ -1,0 +1,155 @@
+diff --git a/README.md b/README.md
+index 5de7a9c..aec2277 100644
+--- a/README.md
++++ b/README.md
+@@ -11,3 +11,9 @@ SQLite fixture. The temporary server uses only the supplied demo identities.
+ The order summary is the default response.
+
+ Invoice F-1042 belongs to Acme in the demo data.
++
++Start with `python -B serve.py --result-state` to enable the opt-in query
++`?include=result_state`. A matching committed result row means `ready`;
++without that row the response says `pending`. This describes result
++availability. It does not report queue position or guarantee a completion
++time. The summary route retains its original response shape in either mode.
+diff --git a/freight/api.py b/freight/api.py
+index 2c48d79..2fee370 100644
+--- a/freight/api.py
++++ b/freight/api.py
+@@ -14,7 +14,7 @@ def respond(start_response, status, value, extra_headers=()):
+     return [encoded]
+
+
+-def create_app(path):
++def create_app(path, *, result_state_enabled=False):
+     def app(environ, start_response):
+         tenant = IDENTITIES.get(environ.get("HTTP_AUTHORIZATION"))
+         if tenant is None:
+@@ -28,11 +28,15 @@ def create_app(path):
+                            [("Allow", "GET")])
+
+         fields = parse_qs(environ["QUERY_STRING"], keep_blank_values=True).get("include", [])
+-        if fields not in ([], [""]):
++        include_result = result_state_enabled and fields == ["result_state"]
++        if fields not in ([], [""]) and not include_result:
+             return respond(start_response, "400 Bad Request", {"error": "Unsupported include"})
+-        order = read_order(path, tenant, parts[2])
++        order = read_order(path, tenant, parts[2], include_result=include_result)
+         if order is None:
+             return respond(start_response, "404 Not Found", {"error": "Not found"})
+-        return respond(start_response, "200 OK", {"order_id": order.order_id, "invoice": order.invoice})
++        payload = {"order_id": order.order_id, "invoice": order.invoice}
++        if order.result_ready is not None:
++            payload["result_state"] = "ready" if order.result_ready else "pending"
++        return respond(start_response, "200 OK", payload)
+
+     return app
+diff --git a/freight/store.py b/freight/store.py
+index 4e2edc0..602ba24 100644
+--- a/freight/store.py
++++ b/freight/store.py
+@@ -7,6 +7,7 @@ import sqlite3
+ class Order:
+     order_id: str
+     invoice: str
++    result_ready: bool | None = None
+
+
+ def seed(path):
+@@ -34,9 +35,17 @@ def seed(path):
+         """)
+
+
+-def read_order(path, tenant, order_id):
++def read_order(path, tenant, order_id, *, include_result=False):
+     with closing(sqlite3.connect(path)) as db:
+         row = db.execute("""
+-            SELECT id, invoice FROM orders WHERE tenant = ? AND id = ?
+-        """, (tenant, order_id)).fetchone()
+-    return Order(*row) if row is not None else None
++            SELECT o.id, o.invoice,
++                   CASE WHEN ? THEN EXISTS (
++                       SELECT 1 FROM results AS r
++                       WHERE r.tenant = o.tenant AND r.order_id = o.id
++                   ) END
++            FROM orders AS o WHERE o.tenant = ? AND o.id = ?
++        """, (include_result, tenant, order_id)).fetchone()
++    if row is None:
++        return None
++    resolved_id, invoice, ready = row
++    return Order(resolved_id, invoice, None if ready is None else bool(ready))
+diff --git a/serve.py b/serve.py
+index a2f0287..16785df 100644
+--- a/serve.py
++++ b/serve.py
+@@ -10,11 +10,13 @@ from freight.store import seed
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--port", type=int, default=0)
++    parser.add_argument("--result-state", action="store_true")
+     config = parser.parse_args()
+     with TemporaryDirectory() as directory:
+         path = Path(directory) / "orders.db"
+         seed(path)
+-        with make_server("127.0.0.1", config.port, create_app(path)) as server:
++        app = create_app(path, result_state_enabled=config.result_state)
++        with make_server("127.0.0.1", config.port, app) as server:
+             print(f"http://127.0.0.1:{server.server_port}", flush=True)
+             try:
+                 server.serve_forever()
+diff --git a/test_orders.py b/test_orders.py
+index 00ab30e..a3c2157 100644
+--- a/test_orders.py
++++ b/test_orders.py
+@@ -1,6 +1,7 @@
+-from contextlib import contextmanager
++from contextlib import closing, contextmanager
+ import json
+ from pathlib import Path
++import sqlite3
+ from tempfile import TemporaryDirectory
+ from threading import Thread
+ import unittest
+@@ -68,5 +69,42 @@ class OrderReadTests(unittest.TestCase):
+                          (401, {"error": "Authentication required"}))
+
+
++    def test_result_state_disabled_by_default(self):
++        self.assertEqual(request(self.base, "/orders/ord-1?include=result_state"),
++                         (400, {"error": "Unsupported include"}))
++
++    def test_enabled_preserves_summary_contract(self):
++        with fixture(create_app(self.path, result_state_enabled=True)) as enabled:
++            for suffix in ("", "?include="):
++                with self.subTest(suffix=suffix):
++                    self.assertEqual(request(enabled, "/orders/ord-1" + suffix),
++                                     (200, {"order_id": "ord-1", "invoice": "F-1042"}))
++            self.assertEqual(request(enabled, "/orders/ord-1?include=&include=result_state"),
++                             (400, {"error": "Unsupported include"}))
++
++    def test_result_state_uses_each_tenants_result(self):
++        with fixture(create_app(self.path, result_state_enabled=True)) as enabled:
++            for tenant, invoice, state in (("acme", "F-1042", "ready"),
++                                           ("beacon", "F-8042", "pending")):
++                with self.subTest(tenant=tenant):
++                    self.assertEqual(request(enabled, "/orders/ord-1?include=result_state", tenant),
++                                     (200, {"order_id": "ord-1", "invoice": invoice,
++                                            "result_state": state}))
++            self.assertEqual(request(enabled, "/orders/ord-3?include=result_state"),
++                             (404, {"error": "Not found"}))
++
++    def test_result_becomes_visible_after_commit(self):
++        route = "/orders/ord-2?include=result_state"
++        with fixture(create_app(self.path, result_state_enabled=True)) as enabled:
++            summary = {"order_id": "ord-2", "invoice": "F-1043"}
++            self.assertEqual(request(enabled, route),
++                             (200, dict(summary, result_state="pending")))
++            with closing(sqlite3.connect(self.path)) as db, db:
++                db.execute("PRAGMA foreign_keys = ON")
++                db.execute("INSERT INTO results VALUES ('acme', 'ord-2')")
++            self.assertEqual(request(enabled, route), (200, dict(summary, result_state="ready")))
++            self.assertEqual(request(self.base, "/orders/ord-2"), (200, summary))
++
++
+ if __name__ == "__main__":
+     unittest.main()

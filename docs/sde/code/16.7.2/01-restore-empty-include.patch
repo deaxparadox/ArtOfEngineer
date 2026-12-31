@@ -1,0 +1,29 @@
+diff --git a/freight/api.py b/freight/api.py
+index 2969d97..2c48d79 100644
+--- a/freight/api.py
++++ b/freight/api.py
+@@ -28,7 +28,7 @@ def create_app(path):
+                            [("Allow", "GET")])
+
+         fields = parse_qs(environ["QUERY_STRING"], keep_blank_values=True).get("include", [])
+-        if fields:
++        if fields not in ([], [""]):
+             return respond(start_response, "400 Bad Request", {"error": "Unsupported include"})
+         order = read_order(path, tenant, parts[2])
+         if order is None:
+diff --git a/test_orders.py b/test_orders.py
+index ed4a9bf..00ab30e 100644
+--- a/test_orders.py
++++ b/test_orders.py
+@@ -50,6 +50,11 @@ class OrderReadTests(unittest.TestCase):
+         self.assertEqual(request(self.base, "/orders/ord-1"),
+                          (200, {"order_id": "ord-1", "invoice": "F-1042"}))
+
++    def test_blank_include_matches_omission(self):
++        omitted = request(self.base, "/orders/ord-1")
++        self.assertEqual(omitted, (200, {"order_id": "ord-1", "invoice": "F-1042"}))
++        self.assertEqual(request(self.base, "/orders/ord-1?include="), omitted)
++
+     def test_unknown_include(self):
+         self.assertEqual(request(self.base, "/orders/ord-1?include=detail"),
+                          (400, {"error": "Unsupported include"}))

@@ -454,6 +454,14 @@ Chapter 11 uses Python 3.13 and OpenSSL for the loopback TLS example. The signal
 
 Chapter 12's JavaScript examples use Node.js 24.18.0. Run `python code/check_examples.py --prefix 12 --run` for the six standalone modules. The [freight monitor lab](12.3.1/README.md) includes pinned Next.js, React and Tailwind dependencies and steps for building the app and running its Chromium tests.
 
+Chapter 13 uses Linux, Python 3.13 and Node.js 24.18.0. The loopback drills use `curl`, `ss`, `dig` and `dnsmasq` as described in the [freight troubleshooting lab](13.5.7/README.md). Run `python code/check_examples.py --prefix 13 --run` for the standalone examples. The same guide has optional Docker commands for the bounded filesystem, namespace and OOM demonstrations.
+
+Chapter 14 uses Python 3.13. Install `hypothesis==6.165.7` in an isolated environment before running `python code/check_examples.py --prefix 14 --run`. The [freight correctness lab](14.2.1/README.md) has separate commands for the five PostgreSQL and RabbitMQ integration tests.
+
+Chapter 15 uses Python 3.13 on Linux. Run `python code/check_examples.py --prefix 15 --run` for the standalone checks. Run the [freight capacity lab](15.6.1/README.md) for the timed comparison and saturation sweep. The [query-plan runner](15.2.4/run_plan.sh) uses disposable PostgreSQL 17 and Docker.
+
+Chapter 16 uses Python 3.13 and Git. The [freight feature-delivery lab](16.7.2/README.md) generates a disposable repository and provides commands for the baseline, regression, patches, mixed-version check, and recovery.
+
 ## Example index
 
 - 5.3.1: [balancing_trace.py](5.3.1/balancing_trace.py) — [lesson](../QA-5.3.1-l4-vs-l7-load-balancers-and-balancing-algorithms.md).
@@ -738,3 +746,44 @@ Chapter 12's JavaScript examples use Node.js 24.18.0. Run `python code/check_exa
 - 12.1.5: [read-job-status.mjs](12.1.5/read-job-status.mjs) — [lesson](../QA-12.1.5-async-await.md#topic-12-1-5).
 - 12.1.6: [task-order.mjs](12.1.6/task-order.mjs) — [lesson](../QA-12.1.6-javascript-event-loop.md#topic-12-1-6).
 - 12.3.1–12.3.3: [Freight monitor and browser checks](12.3.1/README.md) — [rendering lesson](../QA-12.3.1-next-js-rendering-basics.md#topic-12-3-1).
+- 13.1.1: [inspect_worker_lifecycle.py](13.1.1/inspect_worker_lifecycle.py) — [lesson](../QA-13.1.1-process-and-thread-lifecycle.md#topic-13-1-1).
+- 13.1.2: [observe_worker_wait.py](13.1.2/observe_worker_wait.py) — [lesson](../QA-13.1.2-scheduling-and-context-switches.md#topic-13-1-2).
+- 13.1.3: [lost_completion.py](13.1.3/lost_completion.py) — [lesson](../QA-13.1.3-race-conditions.md#topic-13-1-3).
+- 13.1.4: [render_slots.py](13.1.4/render_slots.py) — [lesson](../QA-13.1.4-mutexes-and-semaphores.md#topic-13-1-4).
+- 13.1.5: [lock_order.py](13.1.5/lock_order.py) — [lesson](../QA-13.1.5-deadlock-conditions.md#topic-13-1-5).
+- 13.1.6: [send_job_to_renderer.py](13.1.6/send_job_to_renderer.py) — [lesson](../QA-13.1.6-inter-process-communication.md#topic-13-1-6).
+- 13.2.2: [touch_page_memory.py](13.2.2/touch_page_memory.py) — [lesson](../QA-13.2.2-virtual-memory-and-paging.md#topic-13-2-2).
+- 13.2.5: [share_file_offset.py](13.2.5/share_file_offset.py) — [lesson](../QA-13.2.5-file-descriptors-and-sockets.md#topic-13-2-5).
+- 13.2.6: [flush_acceptance.py](13.2.6/flush_acceptance.py) — [lesson](../QA-13.2.6-buffered-io.md#topic-13-2-6).
+- 13.2.8: [watch_renderer_channels.py](13.2.8/watch_renderer_channels.py) — [lesson](../QA-13.2.8-readiness-multiplexing.md#topic-13-2-8).
+- 13.4.3: [reuse_status_connection.py](13.4.3/reuse_status_connection.py) — [lesson](../QA-13.4.3-connection-reuse.md#topic-13-4-3).
+- 13.4.6: [multiplex-freight.mjs](13.4.6/multiplex-freight.mjs) — [lesson](../QA-13.4.6-http-multiplexing.md#topic-13-4-6).
+- 13.5.1: [refused_then_listening.py](13.5.1/refused_then_listening.py) — [lesson](../QA-13.5.1-investigate-a-refused-connection.md#topic-13-5-1).
+- 13.5.2: [check_freight_dns.py](13.5.2/check_freight_dns.py) — [lesson](../QA-13.5.2-investigate-dns-failure.md#topic-13-5-2).
+- 13.5.3: [exhaust_open_files.py](13.5.3/exhaust_open_files.py) — [lesson](../QA-13.5.3-investigate-exhausted-file-descriptor-limits.md#topic-13-5-3).
+- 13.5.4: [inspect_slow_renderer.py](13.5.4/inspect_slow_renderer.py) — [lesson](../QA-13.5.4-investigate-a-slow-downstream.md#topic-13-5-4).
+- 13.5.6: [shutdown_during_request.py](13.5.6/shutdown_during_request.py) — [lesson](../QA-13.5.6-investigate-shutdown-during-a-request.md#topic-13-5-6).
+- 13.5.7: [Freight troubleshooting lab](13.5.7/README.md) — [lesson](../QA-13.5.7-use-curl-process-socket-inspection-logs-and-traces-to-narrow-the-cause.md#topic-13-5-7).
+- 14.2.1: [Freight correctness lab](14.2.1/README.md) — [lesson](../QA-14.2.1-database-backed-tests-with-migrations-constraints-and-transactions.md#topic-14-2-1).
+- 14.3.2: [apply_status_events.py](14.3.2/apply_status_events.py) — [lesson](../QA-14.3.2-delayed-and-out-of-order-events.md#topic-14-3-2).
+- 14.3.4: [check_cancellation_boundary.py](14.3.4/check_cancellation_boundary.py) — [lesson](../QA-14.3.4-cancellation.md#topic-14-3-4).
+- 14.3.5: [check_retry_budget.py](14.3.5/check_retry_budget.py) — [lesson](../QA-14.3.5-partial-failures-and-dependency-outages.md#topic-14-3-5).
+- 14.4.4: [check_setup_cleanup.py](14.4.4/check_setup_cleanup.py) — [lesson](../QA-14.4.4-test-cleanup-and-resource-leaks.md#topic-14-4-4).
+- 14.5.4: [freight_state_machine.py](14.5.4/freight_state_machine.py) — [lesson](../QA-14.5.4-generate-operation-sequences.md#topic-14-5-4).
+- 14.5.5: [shrink_inventory_failure.py](14.5.5/shrink_inventory_failure.py) — [lesson](../QA-14.5.5-explain-counterexamples.md#topic-14-5-5).
+- 14.6.1: [check_orchestration.py](14.6.1/check_orchestration.py) — [lesson](../QA-14.6.1-deterministic-orchestration-authorization-and-schema-checks.md#topic-14-6-1).
+- 14.6.2: [check_provider_contract.py](14.6.2/check_provider_contract.py) — [lesson](../QA-14.6.2-provider-contract-tests.md#topic-14-6-2).
+- 14.6.3: [score_freight_outputs.py](14.6.3/score_freight_outputs.py) — [lesson](../QA-14.6.3-dataset-based-quality-evaluation.md#topic-14-6-3).
+- 15.2.1: [measure_invoice_time.py](15.2.1/measure_invoice_time.py) — [lesson](../QA-15.2.1-cpu-vs-wall-clock-time.md#topic-15-2-1).
+- 15.2.2: [find_retained_invoices.py](15.2.2/find_retained_invoices.py) — [lesson](../QA-15.2.2-allocation-and-memory-growth.md#topic-15-2-2).
+- 15.2.3: [probe_invoice_event_loop.py](15.2.3/probe_invoice_event_loop.py) — [lesson](../QA-15.2.3-event-loop-blocking.md#topic-15-2-3).
+- 15.2.4: [inspect_invoice_plan.sql](15.2.4/inspect_invoice_plan.sql) — [lesson](../QA-15.2.4-database-query-plans.md#topic-15-2-4).
+- 15.2.7: [measure_invoice_json.py](15.2.7/measure_invoice_json.py) — [lesson](../QA-15.2.7-serialization-overhead.md#topic-15-2-7).
+- 15.3.1: [invoice_queue_area.py](15.3.1/invoice_queue_area.py) — [lesson](../QA-15.3.1-little-s-law-under-its-assumptions.md#topic-15-3-1).
+- 15.3.2: [estimate_queue_delay.py](15.3.2/estimate_queue_delay.py) — [lesson](../QA-15.3.2-utilization-and-queueing.md#topic-15-3-2).
+- 15.3.5: [count_retry_attempts.py](15.3.5/count_retry_attempts.py) — [lesson](../QA-15.3.5-retry-amplification.md#topic-15-3-5).
+- 15.3.6: [replay_freight_arrivals.py](15.3.6/replay_freight_arrivals.py) — [lesson](../QA-15.3.6-coordinated-omission.md#topic-15-3-6).
+- 15.5.2: [measure_invoice_stream.py](15.5.2/measure_invoice_stream.py) — [lesson](../QA-15.5.2-inter-token-latency.md#topic-15-5-2).
+- 15.5.7: [account_for_cancelled_stream.py](15.5.7/account_for_cancelled_stream.py) — [lesson](../QA-15.5.7-cancellation-waste.md#topic-15-5-7).
+- 15.6.1: [Freight capacity lab](15.6.1/README.md) — [lesson](../QA-15.6.1-publish-a-reproducible-baseline-and-compare-one-change.md#topic-15-6-1).
+- 16.7.2: [Freight feature-delivery lab](16.7.2/README.md) — [lesson](../QA-16.7.2-implement-the-feature-with-targeted-tests.md#topic-16-7-2).
