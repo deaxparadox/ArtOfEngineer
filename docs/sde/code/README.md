@@ -462,6 +462,8 @@ Chapter 15 uses Python 3.13 on Linux. Run `python code/check_examples.py --prefi
 
 Chapter 16 uses Python 3.13 and Git. The [freight feature-delivery lab](16.7.2/README.md) generates a disposable repository and provides commands for the baseline, regression, patches, mixed-version check, and recovery.
 
+Chapter 17 uses Python 3.13, SQLite, and disposable PostgreSQL and RabbitMQ containers. The [integrated evidence guide](17.3.1/README.md) links the recovery and assistant exercises, benchmark and evaluation data, and the local check script.
+
 ## Example index
 
 - 5.3.1: [balancing_trace.py](5.3.1/balancing_trace.py) — [lesson](../QA-5.3.1-l4-vs-l7-load-balancers-and-balancing-algorithms.md).
@@ -787,3 +789,7 @@ Chapter 16 uses Python 3.13 and Git. The [freight feature-delivery lab](16.7.2/R
 - 15.5.7: [account_for_cancelled_stream.py](15.5.7/account_for_cancelled_stream.py) — [lesson](../QA-15.5.7-cancellation-waste.md#topic-15-5-7).
 - 15.6.1: [Freight capacity lab](15.6.1/README.md) — [lesson](../QA-15.6.1-publish-a-reproducible-baseline-and-compare-one-change.md#topic-15-6-1).
 - 16.7.2: [Freight feature-delivery lab](16.7.2/README.md) — [lesson](../QA-16.7.2-implement-the-feature-with-targeted-tests.md#topic-16-7-2).
+- 17.1.2: [Freight backend recovery lab](17.1.2/README.md) — [lesson](../QA-17.1.2-implement-the-multi-tenant-worker.md#topic-17-1-2).
+- 17.2.1: [Permission-aware freight assistant](17.2.1/README.md) — [lesson](../QA-17.2.1-build-permission-aware-document-retrieval.md#topic-17-2-1).
+- 17.3.1: [Integrated evidence guide](17.3.1/README.md) — [lesson](../QA-17.3.1-publish-reproducible-setup-and-contracts.md#topic-17-3-1).
+- 17.3.2: [Local integration checks](17.3.2/check_labs.sh) — [lesson](../QA-17.3.2-run-ci-and-publish-reproducible-evidence.md#topic-17-3-2).

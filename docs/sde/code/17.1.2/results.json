@@ -1,0 +1,17 @@
+[
+  {
+    "snapshot_orders": 3,
+    "restored_results": 3,
+    "lost_snapshot_orders": 0,
+    "duplicate_effects": 0,
+    "archive_bytes": 10464
+  },
+  {
+    "orders": 12,
+    "http_clients": 4,
+    "rejected": 0,
+    "http_median_ms": 18.2,
+    "http_max_ms": 21.75,
+    "wall_s_with_drain": 1.701
+  }
+]

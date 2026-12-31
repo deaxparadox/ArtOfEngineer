@@ -1,0 +1,21 @@
+{
+  "dataset": "freight-v1",
+  "candidates": [
+    {
+      "lexical_weight": 0.4,
+      "label_matches": 3,
+      "development_cases": 3
+    },
+    {
+      "lexical_weight": 0.25,
+      "label_matches": 3,
+      "development_cases": 3
+    },
+    {
+      "lexical_weight": 0.75,
+      "label_matches": 3,
+      "development_cases": 3
+    }
+  ],
+  "selected": 0.4
+}

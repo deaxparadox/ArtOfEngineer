@@ -158,6 +158,29 @@ Choose a subject below, expand a chapter, and open a lesson directly. This index
   - [Procedural vs object-oriented thinking](docs/backend/p2c21.md#8-procedural-versus-object-oriented-thinking)
 
   </details>
+  <details>
+  <summary>Chapter 25: Concurrency in LLD</summary>
+
+  [Chapter index](docs/backend/QA-25-concurrency-in-lld.md)
+
+  - [25.1 Thread-safe classes and immutability](docs/backend/QA-25.1-thread-safe-classes-and-immutability.md)
+  - [25.2 Locks, semaphores, and concurrent collections](docs/backend/QA-25.2-locks-semaphores-and-concurrent-collections.md)
+  - [25.3 Races, deadlocks, livelocks, and starvation](docs/backend/QA-25.3-races-deadlocks-livelocks-and-starvation.md)
+  - [25.4 Producer-consumer, reader-writer, and thread pools](docs/backend/QA-25.4-producer-consumer-reader-writer-and-thread-pools.md)
+  - [25.5 Preventing double booking and lost updates](docs/backend/QA-25.5-preventing-double-booking-and-lost-updates.md)
+
+  </details>
+  <details>
+  <summary>Chapter 26: Error Handling, Validation, and Logging in Code</summary>
+
+  [Chapter index](docs/backend/QA-26-error-handling-validation-and-logging.md)
+
+  - [26.1 Exceptions vs error values, failure propagation](docs/backend/QA-26.1-exceptions-error-values-and-failure-propagation.md)
+  - [26.2 Input validation, invariants, defensive programming](docs/backend/QA-26.2-input-validation-invariants-and-defensive-programming.md)
+  - [26.3 Logging levels, structured logging, correlation IDs](docs/backend/QA-26.3-logging-structured-logs-and-correlation-ids.md)
+  - [26.4 Configuration management in code](docs/backend/QA-26.4-configuration-management-in-code.md)
+
+  </details>
   </blockquote>
   </details>
   </blockquote>

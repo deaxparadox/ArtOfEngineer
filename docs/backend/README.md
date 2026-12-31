@@ -329,13 +329,15 @@
 
 ### Chapter 29: Concurrency Models
 
-- Single-threaded event loop
-- Shared-memory threads with locks
-- Communicating Sequential Processes (CSP / channels)
-- Actor model, supervision trees
-- Software Transactional Memory
-- Reactive streams and backpressure
-- Choosing and mixing models
+[Chapter index](QA-29-concurrency-models.md)
+
+- [29.1 Single-threaded event loop](QA-29.1-event-loop.md#topic-29-1)
+- [29.2 Shared-memory threads with locks](QA-29.2-shared-memory-threads-and-locks.md#topic-29-2)
+- [29.3 Communicating Sequential Processes (CSP / channels)](QA-29.3-csp-and-channels.md#topic-29-3)
+- [29.4 Actor model, supervision trees](QA-29.4-actors-and-supervision-trees.md#topic-29-4)
+- [29.5 Software Transactional Memory](QA-29.5-software-transactional-memory.md#topic-29-5)
+- [29.6 Reactive streams and backpressure](QA-29.6-reactive-streams-and-backpressure.md#topic-29-6)
+- [29.7 Choosing and mixing models](QA-29.7-choosing-and-mixing-models.md#topic-29-7)
 
 ### Chapter 30: Async Programming Mechanics
 

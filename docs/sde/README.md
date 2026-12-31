@@ -1657,29 +1657,29 @@ Metadata: **P1**
 
 ### 17.1 Backend system: multi-tenant asynchronous processing
 
-- [ ] <a id="topic-17-1-1"></a> **[17.1.1](#topic-17-1-1)** Define a concrete domain (orders, bookings, notifications, or document jobs), business invariants, workload, API contract, state transitions, and service objectives
-- [ ] <a id="topic-17-1-2"></a> **[17.1.2](#topic-17-1-2)** Implement authentication/tenant authorization, relational schema/migrations, idempotent APIs, transactional job publication, workers, retries, deduplication, replay, and reconciliation
-- [ ] <a id="topic-17-1-3"></a> **[17.1.3](#topic-17-1-3)** Add real-database/worker integration tests, concurrency/failure tests, structured logs, metrics, traces, load tests, and a reproducible deployment
-- [ ] <a id="topic-17-1-4"></a> **[17.1.4](#topic-17-1-4)** Crash after commit but before publish, and after a side effect but before ack; introduce a slow dependency, duplicate delivery, tenant-access attempt, and a schema change under traffic
-- [ ] <a id="topic-17-1-5"></a> **[17.1.5](#topic-17-1-5)** Mitigate and recover; execute rollback or roll-forward and restore a backup into a clean environment; verify invariants and quantify any loss/duplication within the stated guarantees
-- [ ] <a id="topic-17-1-6"></a> **[17.1.6](#topic-17-1-6)** Keep architecture/decision notes, benchmark conditions/results, runbook, recovery evidence, and one postmortem
+- [ ] <a id="topic-17-1-1"></a> **[17.1.1](#topic-17-1-1)** [Define a concrete domain (orders, bookings, notifications, or document jobs), business invariants, workload, API contract, state transitions, and service objectives](QA-17.1.1-define-the-freight-domain-and-contract.md#topic-17-1-1)
+- [ ] <a id="topic-17-1-2"></a> **[17.1.2](#topic-17-1-2)** [Implement authentication/tenant authorization, relational schema/migrations, idempotent APIs, transactional job publication, workers, retries, deduplication, replay, and reconciliation](QA-17.1.2-implement-the-multi-tenant-worker.md#topic-17-1-2)
+- [ ] <a id="topic-17-1-3"></a> **[17.1.3](#topic-17-1-3)** [Add real-database/worker integration tests, concurrency/failure tests, structured logs, metrics, traces, load tests, and a reproducible deployment](QA-17.1.3-test-and-observe-the-real-dependencies.md#topic-17-1-3)
+- [ ] <a id="topic-17-1-4"></a> **[17.1.4](#topic-17-1-4)** [Crash after commit but before publish, and after a side effect but before ack; introduce a slow dependency, duplicate delivery, tenant-access attempt, and a schema change under traffic](QA-17.1.4-inject-failures-and-change-the-schema.md#topic-17-1-4)
+- [ ] <a id="topic-17-1-5"></a> **[17.1.5](#topic-17-1-5)** [Mitigate and recover; execute rollback or roll-forward and restore a backup into a clean environment; verify invariants and quantify any loss/duplication within the stated guarantees](QA-17.1.5-recover-and-restore-into-a-clean-environment.md#topic-17-1-5)
+- [ ] <a id="topic-17-1-6"></a> **[17.1.6](#topic-17-1-6)** [Keep architecture/decision notes, benchmark conditions/results, runbook, recovery evidence, and one postmortem](QA-17.1.6-keep-decisions-evidence-and-a-postmortem.md#topic-17-1-6)
 
 <a id="topic-17-2"></a>
 
 ### 17.2 GenAI system: permission-aware retrieval plus durable actions
 
-- [ ] <a id="topic-17-2-1"></a> **[17.2.1](#topic-17-2-1)** Build document ingestion and a retrieval baseline with provenance/citations, incremental updates/deletions, tenant/document ACLs, and explicit unanswerable-question behavior
-- [ ] <a id="topic-17-2-2"></a> **[17.2.2](#topic-17-2-2)** Compare lexical/dense/hybrid retrieval and reranking on a versioned dataset; tune on development examples and report held-out retrieval, answer-quality, permission, latency, and cost results
-- [ ] <a id="topic-17-2-3"></a> **[17.2.3](#topic-17-2-3)** Add one justified tool workflow with typed state, validated/authorized tools, persisted execution, bounded retries/budgets, and approval for a consequential action
-- [ ] <a id="topic-17-2-4"></a> **[17.2.4](#topic-17-2-4)** Interrupt and resume execution; change document permissions; simulate stale indexes, provider outage, malformed tool arguments, malicious retrieved instructions, and partial streams
-- [ ] <a id="topic-17-2-5"></a> **[17.2.5](#topic-17-2-5)** Demonstrate that revocation is enforced even before re-indexing completes, tool retries preserve defined side-effect guarantees, and caches/checkpoints/traces respect tenant boundaries
-- [ ] <a id="topic-17-2-6"></a> **[17.2.6](#topic-17-2-6)** Compare the agent with a fixed workflow; publish failure analysis, trade-offs, limitations, operating instructions, and measured cost per successful task
+- [ ] <a id="topic-17-2-1"></a> **[17.2.1](#topic-17-2-1)** [Build document ingestion and a retrieval baseline with provenance/citations, incremental updates/deletions, tenant/document ACLs, and explicit unanswerable-question behavior](QA-17.2.1-build-permission-aware-document-retrieval.md#topic-17-2-1)
+- [ ] <a id="topic-17-2-2"></a> **[17.2.2](#topic-17-2-2)** [Compare lexical/dense/hybrid retrieval and reranking on a versioned dataset; tune on development examples and report held-out retrieval, answer-quality, permission, latency, and cost results](QA-17.2.2-compare-and-evaluate-retrieval-strategies.md#topic-17-2-2)
+- [ ] <a id="topic-17-2-3"></a> **[17.2.3](#topic-17-2-3)** [Add one justified tool workflow with typed state, validated/authorized tools, persisted execution, bounded retries/budgets, and approval for a consequential action](QA-17.2.3-build-an-approved-durable-tool-workflow.md#topic-17-2-3)
+- [ ] <a id="topic-17-2-4"></a> **[17.2.4](#topic-17-2-4)** [Interrupt and resume execution; change document permissions; simulate stale indexes, provider outage, malformed tool arguments, malicious retrieved instructions, and partial streams](QA-17.2.4-interrupt-resume-and-test-degraded-inputs.md#topic-17-2-4)
+- [ ] <a id="topic-17-2-5"></a> **[17.2.5](#topic-17-2-5)** [Demonstrate that revocation is enforced even before re-indexing completes, tool retries preserve defined side-effect guarantees, and caches/checkpoints/traces respect tenant boundaries](QA-17.2.5-verify-revocation-effects-and-tenant-isolation.md#topic-17-2-5)
+- [ ] <a id="topic-17-2-6"></a> **[17.2.6](#topic-17-2-6)** [Compare the agent with a fixed workflow; publish failure analysis, trade-offs, limitations, operating instructions, and measured cost per successful task](QA-17.2.6-compare-adaptive-and-fixed-workflows.md#topic-17-2-6)
 
 <a id="topic-17-3"></a>
 
 ### 17.3 Evidence shared across both exercises
 
-- [ ] <a id="topic-17-3-1"></a> **[17.3.1](#topic-17-3-1)** README with reproducible setup, pinned environment, architecture, threat model, API/schema contracts, and explicit assumptions
-- [ ] <a id="topic-17-3-2"></a> **[17.3.2](#topic-17-3-2)** CI plus meaningful tests/evaluations; design decisions and alternatives; deployment/recovery instructions; reproducible performance/quality reports with data provenance
-- [ ] <a id="topic-17-3-3"></a> **[17.3.3](#topic-17-3-3)** Explain the system without notes, change one requirement live, identify what breaks first at higher load, and defend what you would simplify or redesign
-- [ ] <a id="topic-17-3-4"></a> **[17.3.4](#topic-17-3-4)** Label demonstrations and simulated scale honestly; a local load test or prototype is evidence of that experiment, not production operating experience
+- [ ] <a id="topic-17-3-1"></a> **[17.3.1](#topic-17-3-1)** [README with reproducible setup, pinned environment, architecture, threat model, API/schema contracts, and explicit assumptions](QA-17.3.1-publish-reproducible-setup-and-contracts.md#topic-17-3-1)
+- [ ] <a id="topic-17-3-2"></a> **[17.3.2](#topic-17-3-2)** [CI plus meaningful tests/evaluations; design decisions and alternatives; deployment/recovery instructions; reproducible performance/quality reports with data provenance](QA-17.3.2-run-ci-and-publish-reproducible-evidence.md#topic-17-3-2)
+- [ ] <a id="topic-17-3-3"></a> **[17.3.3](#topic-17-3-3)** [Explain the system without notes, change one requirement live, identify what breaks first at higher load, and defend what you would simplify or redesign](QA-17.3.3-defend-the-system-and-adapt-a-requirement.md#topic-17-3-3)
+- [ ] <a id="topic-17-3-4"></a> **[17.3.4](#topic-17-3-4)** [Label demonstrations and simulated scale honestly; a local load test or prototype is evidence of that experiment, not production operating experience](QA-17.3.4-label-demonstrations-and-simulated-scale-honestly.md#topic-17-3-4)
