@@ -307,11 +307,13 @@
 
 ### Chapter 27: LLD Case Studies
 
-- Parking lot, elevator system, library management
-- Movie ticket booking, ATM, vending machine
-- Rate limiter, cache (LRU), logger framework
-- Chess/board game, splitwise-style expense sharing
-- Notification service, task scheduler, in-memory file system
+[Chapter index](QA-27-lld-case-studies.md)
+
+- 27.1 Parking lot, elevator system, library management: [Parking lot](QA-27.1.1-parking-lot.md#topic-27-1-1), [Elevator system](QA-27.1.2-elevator-system.md#topic-27-1-2), [Library management](QA-27.1.3-library-management.md#topic-27-1-3)
+- 27.2 Movie ticket booking, ATM, vending machine: [Movie ticket booking](QA-27.2.1-movie-ticket-booking.md#topic-27-2-1), [ATM](QA-27.2.2-atm.md#topic-27-2-2), [Vending machine](QA-27.2.3-vending-machine.md#topic-27-2-3)
+- 27.3 Rate limiter, cache (LRU), logger framework: [Rate limiter](QA-27.3.1-rate-limiter.md#topic-27-3-1), [LRU cache](QA-27.3.2-lru-cache.md#topic-27-3-2), [Logger framework](QA-27.3.3-logger-framework.md#topic-27-3-3)
+- 27.4 Chess/board game, splitwise-style expense sharing: [Chess and board games](QA-27.4.1-chess-board-game.md#topic-27-4-1), [Expense sharing](QA-27.4.2-expense-sharing.md#topic-27-4-2)
+- 27.5 Notification service, task scheduler, in-memory file system: [Notification service](QA-27.5.1-notification-service.md#topic-27-5-1), [Task scheduler](QA-27.5.2-task-scheduler.md#topic-27-5-2), [In-memory file system](QA-27.5.3-in-memory-file-system.md#topic-27-5-3)
 
 ---
 
